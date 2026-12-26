@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { BarChart3, Flame, Gamepad2, Map, Mic, Zap } from 'lucide-react';
+import { BarChart3, Flame, Gamepad2, Map, Mic, Volume2, VolumeX, Zap } from 'lucide-react';
 import { useApp, effectiveStreak } from './state/AppContext';
 import { feedback } from './engines/feedback';
+import { AnimatedNumber } from './utils/AnimatedNumber';
 import { HomePath } from './pages/HomePath';
 import { DailySession } from './pages/DailySession';
 import { Arcade } from './pages/Arcade';
@@ -42,7 +43,7 @@ function BrandMark() {
 }
 
 export default function App() {
-  const { stats, profile, refresh } = useApp();
+  const { stats, profile, refresh, settings, updateSettings } = useApp();
   const [tab, setTab] = useState<Tab>('home');
   const [session, setSession] = useState<{ day: number; mode: 'full' | 'rescue' } | null>(null);
   const streak = effectiveStreak(stats);
@@ -50,13 +51,30 @@ export default function App() {
 
   const startSession = (day: number, mode: 'full' | 'rescue') => {
     feedback.unlock();
+    feedback.whoosh();
     setSession({ day, mode });
   };
 
   const switchTab = (next: Tab) => {
+    if (next === tab) {
+      void refresh();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    feedback.whoosh();
     setTab(next);
     void refresh();
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const toggleSound = () => {
+    const next = !settings.sound;
+    feedback.setEnabled(next);
+    updateSettings({ sound: next });
+    if (next) {
+      feedback.unlock();
+      feedback.snap();
+    }
   };
 
   return (
@@ -66,8 +84,10 @@ export default function App() {
         <div className="glass relative overflow-hidden border-b-2 border-line">
           <div className="pointer-events-none absolute inset-x-0 -top-20 h-28 bg-gradient-to-b from-brandOrange/25 to-transparent" />
           <div className="relative mx-auto flex h-16 w-full max-w-md items-center justify-between gap-2 px-4">
-            <button type="button" onClick={() => switchTab('home')} className="flex items-center gap-2.5 transition-transform active:scale-[0.98]">
-              <BrandMark />
+            <button type="button" onClick={() => switchTab('home')} className="flex items-center gap-2.5 transition-transform active:scale-[0.97]">
+              <motion.span whileTap={{ rotate: -8, scale: 0.94 }} transition={{ type: 'spring', stiffness: 400, damping: 15 }}>
+                <BrandMark />
+              </motion.span>
               <span className="text-left leading-tight">
                 <span className="block text-[18px] font-black tracking-tight text-ink">
                   Oranje<span className="text-brandOrange">Sprint</span>
@@ -78,23 +98,35 @@ export default function App() {
             <div className="flex items-center gap-1.5">
               <motion.span
                 key={`streak-${streak}`}
-                initial={{ scale: 0.8 }}
+                initial={{ scale: 0.7 }}
                 animate={{ scale: 1 }}
-                transition={{ type: 'spring', stiffness: 520, damping: 16 }}
+                transition={{ type: 'spring', stiffness: 520, damping: 15 }}
+                title={`${streak}-day streak`}
                 className="inline-flex items-center gap-1 rounded-full border-2 border-orange-300 bg-orange-50 px-2.5 py-1 text-xs font-black text-brandOrange shadow-sm dark:border-orange-500/40 dark:bg-orange-500/15"
               >
-                <Flame size={13} className="fill-brandOrange text-brandOrange" />
+                <Flame size={13} className={`fill-brandOrange text-brandOrange ${streak > 0 ? 'animate-pulse' : ''}`} />
                 {streak}
               </motion.span>
+              <button
+                type="button"
+                onClick={toggleSound}
+                aria-label={settings.sound ? 'Turn sound effects off' : 'Turn sound effects on'}
+                title={settings.sound ? 'Sound effects: on' : 'Sound effects: off'}
+                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-line bg-surface transition-colors active:scale-90 ${
+                  settings.sound ? 'text-brandSky' : 'text-muted'
+                }`}
+              >
+                {settings.sound ? <Volume2 size={14} /> : <VolumeX size={14} />}
+              </button>
               <motion.span
-                key={`xp-${stats.xp}`}
-                initial={{ scale: 0.8 }}
+                key={`xp-${Math.floor(stats.xp / 10)}`}
+                initial={{ scale: 0.82 }}
                 animate={{ scale: 1 }}
-                transition={{ type: 'spring', stiffness: 520, damping: 16 }}
+                transition={{ type: 'spring', stiffness: 520, damping: 15 }}
                 className="inline-flex items-center gap-1 rounded-full border-2 border-line bg-surface px-2.5 py-1 text-xs font-black text-ink shadow-sm"
               >
                 <Zap size={12} className="fill-brandOrange text-brandOrange" />
-                {stats.xp} XP
+                <AnimatedNumber value={stats.xp} /> XP
               </motion.span>
             </div>
           </div>
@@ -102,11 +134,17 @@ export default function App() {
           <div className="relative mx-auto w-full max-w-md px-4 pb-2">
             <div className="h-1.5 overflow-hidden rounded-full bg-surface2" title={`${profile.completedDays}/90 days`}>
               <motion.div
-                className="h-full rounded-full bg-gradient-to-r from-brandOrange via-amber-400 to-duolingo"
+                className="relative h-full rounded-full bg-gradient-to-r from-brandOrange via-amber-400 to-duolingo"
                 initial={false}
                 animate={{ width: `${pathPct}%` }}
                 transition={{ type: 'spring', stiffness: 140, damping: 24 }}
-              />
+              >
+                {pathPct > 0 && pathPct < 100 && (
+                  <span className="absolute inset-0 overflow-hidden rounded-full">
+                    <span className="absolute -top-1 bottom-[-4px] w-1/3 animate-shimmer bg-gradient-to-r from-transparent via-white/50 to-transparent" />
+                  </span>
+                )}
+              </motion.div>
             </div>
           </div>
         </div>
@@ -116,10 +154,10 @@ export default function App() {
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={tab}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2, ease: 'easeOut' }}
+            initial={{ opacity: 0, y: 14, scale: 0.99 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, scale: 0.99 }}
+            transition={{ duration: 0.22, ease: 'easeOut' }}
           >
             {tab === 'home' && <HomePath onStart={startSession} />}
             {tab === 'arcade' && <Arcade />}
@@ -139,6 +177,7 @@ export default function App() {
               <button
                 key={t.id}
                 type="button"
+                aria-current={active ? 'page' : undefined}
                 onClick={() => {
                   feedback.tap();
                   switchTab(t.id);
@@ -153,7 +192,11 @@ export default function App() {
                   />
                 )}
                 <span className={`relative flex flex-col items-center gap-0.5 transition-colors ${active ? 'text-brandSky' : 'text-muted'}`}>
-                  <motion.span animate={active ? { scale: 1.12, y: -2 } : { scale: 1, y: 0 }} transition={{ type: 'spring', stiffness: 500, damping: 20 }}>
+                  <motion.span
+                    animate={active ? { scale: 1.14, y: -2 } : { scale: 1, y: 0 }}
+                    whileTap={{ scale: 0.86 }}
+                    transition={{ type: 'spring', stiffness: 500, damping: 18 }}
+                  >
                     <Icon size={22} strokeWidth={active ? 3 : 2.4} />
                   </motion.span>
                   <span className="text-[10px] font-black uppercase tracking-wide">{t.label}</span>

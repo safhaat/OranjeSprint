@@ -6,11 +6,12 @@ import { generateLesson, type LessonSource } from '../ai/providers';
 import { cancelSpeech, speakDutch } from '../ai/speech';
 import { audioKey } from '../ai/audioPack';
 import { db } from '../db/dexie';
-import { feedback, celebrateVictory, fireConfetti } from '../engines/feedback';
-import type { ErrorInput } from '../engines/fsrsEngine';
+import { feedback, celebrateVictory, celebrateChest, fireConfetti, burstConfetti } from '../engines/feedback';
+import { countKnownWords, type ErrorInput } from '../engines/fsrsEngine';
 import type { LessonAst } from '../types';
 import { useApp } from '../state/AppContext';
 import { formatNumber } from '../utils/date';
+import { AnimatedNumber } from '../utils/AnimatedNumber';
 import type { FeedbackState } from '../components/ui';
 import { FeedbackDrawer, LiquidProgressBar, ChunkyButton, WordTile3D } from '../components/ui';
 import type { SessionApi } from '../components/session/types';
@@ -44,6 +45,11 @@ const SOURCE_LABEL: Record<LessonSource, string> = {
   groq: 'AI lesson (Groq)',
   offline: 'offline lesson',
 };
+
+interface FloatingXp {
+  id: number;
+  amount: number;
+}
 
 /** Rescue mini-dialogue: listen to 3 lines and answer 1 gist question. */
 function MiniDialogue({ lesson, day, api, onComplete }: { lesson: LessonAst; day: number; api: SessionApi; onComplete: () => void }) {
@@ -93,7 +99,7 @@ function MiniDialogue({ lesson, day, api, onComplete }: { lesson: LessonAst; day
               key={i}
               type="button"
               onClick={() => void speakDutch(l.text, { audioKey: audioKey.listen(day, i), rate: 0.88, voice: l.speaker === 'B' ? 'B' : 'A' })}
-              className="flex w-full items-center gap-2 rounded-2xl border-2 border-line bg-surface2 px-3 py-2.5 text-left active:scale-[0.99]"
+              className="flex w-full items-center gap-2 rounded-2xl border-2 border-line bg-surface2 px-3 py-2.5 text-left transition-transform active:scale-[0.99]"
             >
               <span className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-black text-white ${l.speaker === 'B' ? 'bg-brandOrange' : 'bg-brandSky'}`}>
                 {l.speaker}
@@ -144,8 +150,25 @@ export function DailySession({ day, mode, onExit }: DailySessionProps) {
   const [xp, setXp] = useState(0);
   const [feedbackState, setFeedbackState] = useState<FeedbackState | null>(null);
   const resolverRef = useRef<(() => void) | null>(null);
-  const [victory, setVictory] = useState<{ firstTime: boolean; XP: number; known: number } | null>(null);
+  const [victory, setVictory] = useState<{ firstTime: boolean; XP: number; known: number; chest: boolean } | null>(null);
   const finishingRef = useRef(false);
+  const popupIdRef = useRef(0);
+  const [popups, setPopups] = useState<FloatingXp[]>([]);
+  const [comboBurst, setComboBurst] = useState<{ id: number; combo: number } | null>(null);
+  const timersRef = useRef<number[]>([]);
+
+  const later = useCallback((fn: () => void, ms: number) => {
+    const id = window.setTimeout(fn, ms);
+    timersRef.current.push(id);
+  }, []);
+
+  useEffect(() => {
+    const timers = timersRef.current;
+    return () => {
+      timers.forEach((id) => window.clearTimeout(id));
+      timers.length = 0;
+    };
+  }, []);
 
   // Load lesson (cache -> AI -> offline fallback)
   useEffect(() => {
@@ -195,6 +218,11 @@ export function DailySession({ day, mode, onExit }: DailySessionProps) {
     setXp(xpRef.current);
   }, []);
 
+  const resetCombo = useCallback(() => {
+    comboRef.current = 0;
+    setCombo(0);
+  }, []);
+
   const correct = useCallback(
     async (message?: string, gain?: number) => {
       const next = comboRef.current + 1;
@@ -205,9 +233,24 @@ export function DailySession({ day, mode, onExit }: DailySessionProps) {
       const total = (gain ?? 10) + bonus;
       addXpLocal(total);
       feedback.correct(next);
-      await showFeedback({ kind: 'correct', title: 'Nice work!', message, xp: total, buttonLabel: 'CONTINUE' });
+
+      // Floating +XP pop near the header chip.
+      const popId = ++popupIdRef.current;
+      setPopups((p) => [...p.slice(-2), { id: popId, amount: total }]);
+      later(() => setPopups((p) => p.filter((x) => x.id !== popId)), 1150);
+
+      // Combo tier celebration: extra arpeggio, confetti burst and a banner.
+      const isTier = next === 3 || next === 5 || next === 10 || (next > 10 && next % 5 === 0);
+      if (isTier) {
+        feedback.comboUp(next);
+        if (next >= 5) burstConfetti(0.28, next >= 10 ? 60 : 40);
+        setComboBurst({ id: popId, combo: next });
+        later(() => setComboBurst((c) => (c && c.id === popId ? null : c)), 1000);
+      }
+
+      await showFeedback({ kind: 'correct', title: next >= 10 ? 'On fire!' : next >= 5 ? 'Great streak!' : 'Nice work!', message, xp: total, buttonLabel: 'CONTINUE' });
     },
-    [addXpLocal, showFeedback],
+    [addXpLocal, showFeedback, later],
   );
 
   const wrong = useCallback(
@@ -240,6 +283,7 @@ export function DailySession({ day, mode, onExit }: DailySessionProps) {
   const api: SessionApi = {
     combo,
     addXp: addXpLocal,
+    resetCombo,
     correct,
     wrong,
     setFraction: (f) => setFraction(Math.max(0, Math.min(1, f))),
@@ -250,8 +294,8 @@ export function DailySession({ day, mode, onExit }: DailySessionProps) {
     if (finishingRef.current) return;
     finishingRef.current = true;
     cancelSpeech();
-    celebrateVictory();
     let firstTime = false;
+    let chest = false;
     const gained = xpRef.current;
     try {
       if (mode === 'full') {
@@ -267,20 +311,30 @@ export function DailySession({ day, mode, onExit }: DailySessionProps) {
         await refresh();
       }
       if (maxComboRef.current > 0) noteCombo(maxComboRef.current);
-      const known = profile.knownWords;
-      setVictory({ firstTime, XP: gained, known });
+      let known = profile.knownWords;
+      try {
+        known = await countKnownWords();
+      } catch {
+        /* keep the profile value */
+      }
+      chest = plan.isMilestone && mode === 'full' && firstTime;
+      setVictory({ firstTime, XP: gained, known, chest });
+      celebrateVictory();
+      if (chest) later(() => celebrateChest(), 750);
     } catch (e) {
       console.error('Could not finish the session', e);
-      setVictory({ firstTime: false, XP: gained, known: profile.knownWords });
+      setVictory({ firstTime: false, XP: gained, known: profile.knownWords, chest: false });
+      celebrateVictory();
     } finally {
       finishingRef.current = false;
     }
-  }, [mode, day, completeDay, touchStudy, addXp, refresh, noteCombo, profile.knownWords]);
+  }, [mode, day, completeDay, touchStudy, addXp, refresh, noteCombo, profile.knownWords, plan.isMilestone, later]);
 
   const handleStageComplete = useCallback(() => {
     if (stageIdx + 1 >= stages.length) {
       void finish();
     } else {
+      feedback.levelUp();
       setStageIdx((i) => i + 1);
       setFraction(0);
     }
@@ -293,56 +347,114 @@ export function DailySession({ day, mode, onExit }: DailySessionProps) {
   // ---------- Victory screen ----------
   if (victory) {
     const recognition = Math.min(100, Math.round((victory.known / 2500) * 100));
+    const statTiles: { value: number; label: string; color: string; delay: number; prefix?: string }[] = [
+      { value: victory.XP, label: 'XP', color: 'text-brandOrange', delay: 0.2, prefix: '+' },
+      { value: maxComboRef.current, label: 'Best combo', color: 'text-brandPurple', delay: 0.3, prefix: 'x' },
+      { value: victory.known, label: 'Words', color: 'text-brandSky', delay: 0.4 },
+    ];
     return (
       <div className="fixed inset-0 z-50 overflow-y-auto bg-page">
         <div className="safe-bottom mx-auto flex min-h-full w-full max-w-md flex-col items-center justify-center px-5 py-8">
-          <motion.div initial={{ scale: 0.7, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 18 }} className="w-full rounded-3xl border-2 border-line bg-surface p-6 text-center shadow-xl">
+          <motion.div
+            initial={{ scale: 0.72, opacity: 0, y: 24 }}
+            animate={{ scale: 1, opacity: 1, y: 0 }}
+            transition={{ type: 'spring', stiffness: 240, damping: 18 }}
+            className="relative w-full overflow-hidden rounded-3xl border-2 border-line bg-surface p-6 text-center shadow-xl"
+          >
+            <div className="pointer-events-none absolute inset-x-0 -top-16 h-36 bg-gradient-to-b from-brandOrange/20 to-transparent" />
             {mode === 'full' ? (
               <>
-                <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-brandOrange/15">
-                  <Trophy size={44} className="text-brandOrange" />
+                <div className="relative mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-brandOrange/15">
+                  {!victory.chest && (
+                    <>
+                      <motion.span
+                        className="absolute -left-2 top-1 text-amber-400"
+                        animate={{ scale: [0.7, 1.15, 0.7], opacity: [0.4, 1, 0.4] }}
+                        transition={{ duration: 1.5, repeat: Infinity }}
+                      >
+                        <Sparkles size={14} />
+                      </motion.span>
+                      <motion.span
+                        className="absolute -right-1 bottom-2 text-brandSky"
+                        animate={{ scale: [1.1, 0.7, 1.1], opacity: [1, 0.4, 1] }}
+                        transition={{ duration: 1.7, repeat: Infinity }}
+                      >
+                        <Sparkles size={12} />
+                      </motion.span>
+                    </>
+                  )}
+                  <motion.span
+                    initial={{ scale: 0, rotate: -25 }}
+                    animate={{ scale: 1, rotate: 0 }}
+                    transition={{ type: 'spring', stiffness: 300, damping: 12, delay: 0.1 }}
+                    className={victory.chest ? 'animate-trophy-pop' : ''}
+                  >
+                    <Trophy size={44} className="text-brandOrange" />
+                  </motion.span>
                 </div>
-                <p className="mt-3 text-[11px] font-black uppercase tracking-widest text-brandOrange">Boss defeated</p>
-                <h1 className="mt-1 text-3xl font-black leading-tight text-ink">{plan.isMilestone ? 'Chest opened!' : `Day ${day} done!`}</h1>
-                <p className="mt-1 text-sm font-bold text-muted">{plan.title}</p>
-                <p className="mt-4 rounded-2xl bg-surface2 px-3 py-3 text-base font-extrabold text-ink">
-                  You now understand <span className="text-duolingo">{recognition}%</span> of everyday spoken Dutch.
+                <p className="relative mt-3 text-[11px] font-black uppercase tracking-widest text-brandOrange">
+                  {victory.chest ? 'Chest reward' : 'Boss defeated'}
+                </p>
+                <h1 className="relative mt-1 text-3xl font-black leading-tight text-ink">
+                  {victory.chest ? 'Chest opened!' : `Day ${day} done!`}
+                </h1>
+                <p className="relative mt-1 text-sm font-bold text-muted">{plan.title}</p>
+                <p className="relative mt-4 rounded-2xl bg-surface2 px-3 py-3 text-base font-extrabold text-ink">
+                  You now understand{' '}
+                  <span className="text-duolingo">
+                    <AnimatedNumber value={recognition} duration={900} />%
+                  </span>{' '}
+                  of everyday spoken Dutch.
                 </p>
               </>
             ) : (
               <>
-                <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-orange-100 dark:bg-orange-500/20">
-                  <ShieldCheck size={44} className="text-brandOrange" />
+                <div className="relative mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-orange-100 dark:bg-orange-500/20">
+                  <motion.span
+                    initial={{ scale: 0, rotate: -20 }}
+                    animate={{ scale: 1, rotate: 0 }}
+                    transition={{ type: 'spring', stiffness: 300, damping: 13, delay: 0.1 }}
+                  >
+                    <ShieldCheck size={44} className="text-brandOrange" />
+                  </motion.span>
                 </div>
-                <p className="mt-3 text-[11px] font-black uppercase tracking-widest text-brandOrange">5-minute rescue</p>
-                <h1 className="mt-1 text-3xl font-black leading-tight text-ink">Streak saved!</h1>
-                <p className="mt-1 text-sm font-bold text-muted">Your 90-day run lives on. Pick up the full session again tomorrow.</p>
+                <p className="relative mt-3 text-[11px] font-black uppercase tracking-widest text-brandOrange">5-minute rescue</p>
+                <h1 className="relative mt-1 text-3xl font-black leading-tight text-ink">Streak saved!</h1>
+                <p className="relative mt-1 text-sm font-bold text-muted">Your 90-day run lives on. Pick up the full session again tomorrow.</p>
               </>
             )}
 
-            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.18, duration: 0.3 }} className="mt-5 grid grid-cols-3 gap-2">
-              <div className="rounded-2xl border-2 border-line bg-surface2 px-2 py-3">
-                <p className="text-xl font-black text-brandOrange">+{victory.XP}</p>
-                <p className="text-[10px] font-black uppercase tracking-wide text-muted">XP</p>
-              </div>
-              <div className="rounded-2xl border-2 border-line bg-surface2 px-2 py-3">
-                <p className="text-xl font-black text-brandPurple">x{maxComboRef.current}</p>
-                <p className="text-[10px] font-black uppercase tracking-wide text-muted">Best combo</p>
-              </div>
-              <div className="rounded-2xl border-2 border-line bg-surface2 px-2 py-3">
-                <p className="text-xl font-black text-brandSky">{formatNumber(victory.known)}</p>
-                <p className="text-[10px] font-black uppercase tracking-wide text-muted">Words</p>
-              </div>
-            </motion.div>
+            <div className="relative mt-5 grid grid-cols-3 gap-2">
+              {statTiles.map((s) => (
+                <motion.div
+                  key={s.label}
+                  initial={{ opacity: 0, y: 14, scale: 0.9 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ delay: s.delay, type: 'spring', stiffness: 360, damping: 20 }}
+                  className="rounded-2xl border-2 border-line bg-surface2 px-2 py-3"
+                >
+                  <p className={`text-xl font-black ${s.color}`}>
+                    {s.prefix}
+                    <AnimatedNumber value={s.value} duration={850} />
+                  </p>
+                  <p className="text-[10px] font-black uppercase tracking-wide text-muted">{s.label}</p>
+                </motion.div>
+              ))}
+            </div>
 
             {mode === 'full' && victory.firstTime && (
-              <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-extrabold text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-100">
-                <Sparkles size={13} /> New day complete — {plan.isMilestone ? 'chest reward claimed!' : 'nice work!'}
-              </p>
+              <motion.p
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.5, type: 'spring', stiffness: 420, damping: 16 }}
+                className="relative mt-3 inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-extrabold text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-100"
+              >
+                <Sparkles size={13} /> New day complete — {victory.chest ? 'chest reward claimed!' : 'nice work!'}
+              </motion.p>
             )}
-            {mode === 'full' && !victory.firstTime && <p className="mt-3 text-xs font-bold text-muted">Review finished. Your FSRS cards are updated.</p>}
+            {mode === 'full' && !victory.firstTime && <p className="relative mt-3 text-xs font-bold text-muted">Review finished. Your FSRS cards are updated.</p>}
 
-            <div className="mt-5">
+            <div className="relative mt-5">
               <ChunkyButton
                 full
                 size="lg"
@@ -371,16 +483,58 @@ export function DailySession({ day, mode, onExit }: DailySessionProps) {
             aria-label="Leave session"
             onClick={() => {
               cancelSpeech();
+              // Keep the XP earned so far when leaving early.
+              if (xpRef.current > 0) {
+                addXp(xpRef.current);
+                xpRef.current = 0;
+              }
+              feedback.tap();
               onExit();
             }}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-2 border-line bg-surface text-muted active:translate-y-[1px]"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-2 border-line bg-surface text-muted transition-transform active:translate-y-[1px] active:scale-95"
           >
             <X size={20} strokeWidth={3} />
           </button>
           <LiquidProgressBar value={overall} combo={combo} className="flex-1" />
-          <span className="shrink-0 rounded-xl border-2 border-line bg-surface px-2 py-1 text-xs font-black text-brandOrange">{xp} XP</span>
+          <motion.span
+            key={Math.floor(xp / 10)}
+            initial={{ scale: 0.85 }}
+            animate={{ scale: 1 }}
+            transition={{ type: 'spring', stiffness: 520, damping: 16 }}
+            className="shrink-0 rounded-xl border-2 border-line bg-surface px-2 py-1 text-xs font-black text-brandOrange"
+          >
+            <AnimatedNumber value={xp} duration={350} /> XP
+          </motion.span>
         </div>
       </header>
+
+      {/* Floating XP pops and combo banner */}
+      <div className="pointer-events-none fixed right-5 top-[66px] z-[60] flex flex-col items-end gap-0.5">
+        <AnimatePresence>
+          {popups.map((p) => (
+            <span key={p.id} className="animate-float-up text-sm font-black text-brandOrange drop-shadow-sm">
+              +{p.amount} XP
+            </span>
+          ))}
+        </AnimatePresence>
+      </div>
+      <div className="pointer-events-none fixed inset-x-0 top-[72px] z-[60] flex justify-center px-4">
+        <AnimatePresence>
+          {comboBurst && (
+            <motion.div
+              key={comboBurst.id}
+              initial={{ scale: 0.5, opacity: 0, y: 8 }}
+              animate={{ scale: [0.5, 1.12, 1], opacity: [0, 1, 1], y: 0 }}
+              exit={{ scale: 0.9, opacity: 0, y: -10 }}
+              transition={{ duration: 0.4, times: [0, 0.6, 1] }}
+              className="flex items-center gap-1.5 rounded-full border-2 border-brandOrangeDark bg-brandOrange px-3.5 py-1.5 text-sm font-black uppercase tracking-wide text-white shadow-lg"
+            >
+              <Flame size={16} className="fill-yellow-300 text-yellow-300" />
+              Combo x{comboBurst.combo}!
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
 
       <main className="flex-1 overflow-y-auto">
         <div className="mx-auto w-full max-w-md px-4 pb-44 pt-3">
@@ -389,13 +543,25 @@ export function DailySession({ day, mode, onExit }: DailySessionProps) {
               <p className="truncate text-[11px] font-black uppercase tracking-wide text-muted">
                 {mode === 'rescue' ? `5-min rescue • Day ${day}` : `Day ${day} • ${plan.cefr} • ${plan.title}`}
               </p>
-              <p className="text-sm font-black text-ink">{STAGE_LABEL[currentStage]}</p>
+              <motion.p key={currentStage} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} className="text-sm font-black text-ink">
+                {STAGE_LABEL[currentStage]}
+              </motion.p>
             </div>
-            {mode === 'rescue' && (
-              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-orange-100 px-2 py-1 text-[10px] font-black uppercase text-brandOrange dark:bg-orange-500/20">
-                <Flame size={12} /> streak
-              </span>
-            )}
+            <div className="flex shrink-0 items-center gap-1.5">
+              <div className="flex gap-1" aria-hidden="true">
+                {stages.map((s, i) => (
+                  <span
+                    key={s}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${i < stageIdx ? 'w-4 bg-duolingo' : i === stageIdx ? 'w-6 bg-brandOrange' : 'w-3 bg-line'}`}
+                  />
+                ))}
+              </div>
+              {mode === 'rescue' && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-orange-100 px-2 py-1 text-[10px] font-black uppercase text-brandOrange dark:bg-orange-500/20">
+                  <Flame size={12} /> streak
+                </span>
+              )}
+            </div>
           </div>
 
           {warning && (

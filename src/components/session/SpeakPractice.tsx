@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Check, Mic, RotateCcw, Square, Volume2 } from 'lucide-react';
 import { compareSpoken, speakDutch, cancelSpeech } from '../../ai/speech';
+import { feedback } from '../../engines/feedback';
 import type { SessionApi } from './types';
 import { useVoiceInput } from './useVoiceInput';
 import { ChunkyButton } from '../ui/ChunkyButton';
@@ -52,8 +53,12 @@ export function SpeakPractice({ target, translation, focus, audioKey, api, onDon
     if (!h) return;
     setHeard(h);
     setMicError(null);
-    setResult(compareSpoken(comparison, h));
+    const res = compareSpoken(comparison, h);
+    setResult(res);
     setAttempt((a) => a + 1);
+    const pct = Math.round(res.score * 100);
+    if (pct >= 80) feedback.coin();
+    else if (pct >= 50) feedback.select();
   };
 
   const onMic = async () => {
@@ -91,6 +96,7 @@ export function SpeakPractice({ target, translation, focus, audioKey, api, onDon
   };
 
   const retry = () => {
+    feedback.tap();
     setHeard(null);
     setResult(null);
     setAttempt((a) => a + 1);
@@ -133,11 +139,17 @@ export function SpeakPractice({ target, translation, focus, audioKey, api, onDon
               type="button"
               onClick={() => void onMic()}
               disabled={voice.busy || listening}
-              className={`press3d inline-flex h-16 w-16 items-center justify-center rounded-full border-2 text-white disabled:opacity-60 ${
-                voice.recording ? 'animate-pulse border-brandRedDark bg-brandRed' : 'border-brandPurpleDark bg-brandPurple'
+              className={`press3d relative inline-flex h-16 w-16 items-center justify-center rounded-full border-2 text-white disabled:opacity-60 ${
+                voice.recording || listening ? 'border-brandRedDark bg-brandRed' : 'border-brandPurpleDark bg-brandPurple'
               }`}
               aria-label={voice.recording ? 'Stop recording' : 'Speak'}
             >
+              {(voice.recording || listening) && (
+                <>
+                  <span className="pointer-events-none absolute inset-0 animate-ping rounded-full border-2 border-brandRed" />
+                  <span className="pointer-events-none absolute -inset-2 animate-pulse rounded-full border-2 border-brandRed/40" />
+                </>
+              )}
               {voice.recording ? <Square size={24} /> : <Mic size={26} />}
             </button>
             <p className="text-xs font-bold text-muted">
@@ -199,6 +211,12 @@ export function SpeakPractice({ target, translation, focus, audioKey, api, onDon
             <p className={`mt-2 text-sm font-black ${scorePct >= 80 ? 'text-duolingo' : scorePct >= 50 ? 'text-brandOrange' : 'text-brandRed'}`}>
               {scorePct >= 90 ? `Top! ${scorePct}% recognised` : scorePct >= 60 ? `Nice work: ${scorePct}% recognised` : `Keep practising: ${scorePct}% recognised`}
             </p>
+            <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-surface2">
+              <div
+                className={`h-full rounded-full transition-all duration-500 ${scorePct >= 80 ? 'bg-duolingo' : scorePct >= 50 ? 'bg-brandOrange' : 'bg-brandRed'}`}
+                style={{ width: `${scorePct}%` }}
+              />
+            </div>
             {result.words.some((w) => !w.ok) && (
               <p className="mt-1 text-xs font-bold text-muted">
                 Tricky words: {result.words.filter((w) => !w.ok).map((w) => w.word).join(', ')}
@@ -225,7 +243,6 @@ export function SpeakPractice({ target, translation, focus, audioKey, api, onDon
                   icon={<Check size={16} />}
                   onClick={() => {
                     if (scorePct >= 50) {
-                      api.addXp(5);
                       void api.correct(scorePct >= 80 ? 'Great repetition!' : 'Good try!', 5).then(onDone);
                     } else {
                       onDone();

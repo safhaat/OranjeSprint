@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { motion } from 'motion/react';
 import { CheckCircle2, Circle, Flag, MessageCircle, Mic, Send, Target, Timer, Volume2 } from 'lucide-react';
+import { feedback } from '../../engines/feedback';
 import type { ChatTurn, LessonAst } from '../../types';
 import { getDay } from '../../curriculum/curriculum90';
 import { roleplayReply } from '../../ai/providers';
@@ -72,6 +74,7 @@ function BossChat({ lesson, day, api, onComplete }: SpeakingStageProps) {
     userTextsRef.current = [...userTextsRef.current, text];
     const rawAll = userTextsRef.current.join(' ');
     const nextDone = boss.mission.map((m, i) => missionDone[i] || missionHit(m.keywords, rawAll));
+    if (nextDone.some((d, i) => d && !missionDone[i])) feedback.snap();
     setMissionDone(nextDone);
     setSending(true);
 
@@ -91,11 +94,9 @@ function BossChat({ lesson, day, api, onComplete }: SpeakingStageProps) {
         history,
         fallbackTurns: boss.turns,
       });
-      setBubbles((b) => {
-        const next = [...b, { role: 'assistant' as const, nl: reply.reply, en: reply.translation, tipEn: reply.tipEn ?? reply.tipAr }];
-        setOpenEn((o) => ({ ...o, [next.length - 1]: false }));
-        return next;
-      });
+      const assistantIdx = bubbles.length + 1;
+      setOpenEn((o) => ({ ...o, [assistantIdx]: false }));
+      setBubbles((b) => [...b, { role: 'assistant' as const, nl: reply.reply, en: reply.translation, tipEn: reply.tipEn ?? reply.tipAr }]);
       void speakDutch(reply.reply, { rate: 0.92 });
     } catch (e) {
       setError(e instanceof Error ? e.message : 'The conversation partner did not reply. Try again.');
@@ -110,6 +111,7 @@ function BossChat({ lesson, day, api, onComplete }: SpeakingStageProps) {
     if (nextDone.every(Boolean) && !doneRef.current) {
       doneRef.current = true;
       setVictory(true);
+      feedback.streak();
       window.setTimeout(() => {
         void (async () => {
           cancelSpeech();
@@ -155,8 +157,8 @@ function BossChat({ lesson, day, api, onComplete }: SpeakingStageProps) {
         </div>
         <div className="mt-3 space-y-1.5">
           {boss.mission.map((m, i) => (
-            <div key={i} className={`flex items-start gap-2 rounded-xl px-2.5 py-1.5 text-sm font-bold ${missionDone[i] ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-100' : 'bg-surface2 text-ink'}`}>
-              {missionDone[i] ? <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-duolingo" /> : <Circle size={17} className="mt-0.5 shrink-0 text-muted" />}
+            <div key={i} className={`flex items-start gap-2 rounded-xl px-2.5 py-1.5 text-sm font-bold transition-colors duration-300 ${missionDone[i] ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-100' : 'bg-surface2 text-ink'}`}>
+              {missionDone[i] ? <CheckCircle2 size={17} className="mt-0.5 shrink-0 animate-pop text-duolingo" /> : <Circle size={17} className="mt-0.5 shrink-0 text-muted" />}
               <span>{m.label}</span>
             </div>
           ))}
@@ -169,13 +171,13 @@ function BossChat({ lesson, day, api, onComplete }: SpeakingStageProps) {
         {bubbles.map((b, i) => {
           if (b.role === 'user') {
             return (
-              <div key={i} className="flex justify-end">
+              <motion.div key={i} initial={{ opacity: 0, y: 8, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ type: 'spring', stiffness: 420, damping: 26 }} className="flex justify-end">
                 <div className="max-w-[85%] rounded-2xl rounded-br-md bg-brandSky px-3 py-2 text-[15px] font-bold text-white">{b.nl}</div>
-              </div>
+              </motion.div>
             );
           }
           return (
-            <div key={i} className="flex justify-start">
+            <motion.div key={i} initial={{ opacity: 0, y: 8, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ type: 'spring', stiffness: 380, damping: 26 }} className="flex justify-start">
               <div className="max-w-[92%] rounded-2xl rounded-bl-md border-2 border-line bg-surface2 px-3 py-2">
                 <div className="flex items-center gap-1.5">
                   <span className="rounded-full bg-brandOrange px-1.5 py-0.5 text-[9px] font-black uppercase text-white">{boss.persona}</span>
@@ -200,12 +202,19 @@ function BossChat({ lesson, day, api, onComplete }: SpeakingStageProps) {
                   </p>
                 )}
               </div>
-            </div>
+            </motion.div>
           );
         })}
         {sending && (
           <div className="flex justify-start">
-            <div className="rounded-2xl rounded-bl-md border-2 border-line bg-surface2 px-3 py-2 text-sm font-bold text-muted">{boss.persona} is typing…</div>
+            <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-md border-2 border-line bg-surface2 px-3 py-2 text-sm font-bold text-muted">
+              <span>{boss.persona} is typing</span>
+              <span className="inline-flex gap-0.5">
+                {[0, 1, 2].map((d) => (
+                  <span key={d} className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted" style={{ animationDelay: `${d * 120}ms` }} />
+                ))}
+              </span>
+            </div>
           </div>
         )}
       </div>
@@ -221,11 +230,12 @@ function BossChat({ lesson, day, api, onComplete }: SpeakingStageProps) {
               type="button"
               onClick={() => void onMic()}
               disabled={voice.busy || sending || victory}
-              className={`press3d flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border-2 text-white disabled:opacity-50 ${
-                voice.recording ? 'animate-pulse border-brandRedDark bg-brandRed' : 'border-brandPurpleDark bg-brandPurple'
+              className={`press3d relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border-2 text-white disabled:opacity-50 ${
+                voice.recording ? 'border-brandRedDark bg-brandRed' : 'border-brandPurpleDark bg-brandPurple'
               }`}
               aria-label={voice.recording ? 'Stop recording' : 'Speak'}
             >
+              {voice.recording && <span className="pointer-events-none absolute inset-0 animate-ping rounded-2xl border-2 border-brandRed" />}
               <Mic size={20} />
             </button>
           )}
@@ -279,20 +289,34 @@ export function SpeakingStage({ lesson, day, api, onComplete }: SpeakingStagePro
   useEffect(() => {
     if (phase !== 'recall' || recallStage !== 'count') return;
     setCountdown(3);
+    feedback.tick();
     let c = 3;
     const id = window.setInterval(() => {
       c -= 1;
       if (c <= 0) {
         window.clearInterval(id);
         setCountdown(0);
+        feedback.go();
         setRecallStage('speak');
       } else {
         setCountdown(c);
-        feedbackTick();
+        feedback.tick();
       }
     }, 900);
     return () => window.clearInterval(id);
   }, [phase, recallStage, recallIdx]);
+
+  const noShadow = shadowList.length === 0;
+  const noRecall = recallList.length === 0;
+  useEffect(() => {
+    if (phase === 'shadow' && noShadow) {
+      setPhase(noRecall ? 'boss' : 'recall');
+      setRecallIdx(0);
+      setRecallStage('cue');
+    } else if (phase === 'recall' && noRecall) {
+      setPhase('boss');
+    }
+  }, [phase, noShadow, noRecall]);
 
   const nextShadow = () => {
     if (shadowIdx + 1 < shadowList.length) setShadowIdx(shadowIdx + 1);
@@ -318,10 +342,7 @@ export function SpeakingStage({ lesson, day, api, onComplete }: SpeakingStagePro
 
   if (phase === 'shadow') {
     const rep = shadowList[Math.min(shadowIdx, Math.max(0, shadowList.length - 1))];
-    if (!rep) {
-      setPhase('recall');
-      return null;
-    }
+    if (!rep) return null;
     return (
       <div className="space-y-3">
         <div className="flex items-center justify-between text-xs font-black uppercase tracking-wide text-muted">
@@ -411,15 +432,6 @@ export function SpeakingStage({ lesson, day, api, onComplete }: SpeakingStagePro
       )}
     </div>
   );
-}
-
-function feedbackTick() {
-  try {
-    // soft tick sound via the shared feedback engine
-    void import('../../engines/feedback').then((m) => m.feedback.tap());
-  } catch {
-    /* ignore */
-  }
 }
 
 // Re-export for DailySession victory flag icon usage

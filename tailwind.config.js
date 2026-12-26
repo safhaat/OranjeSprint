@@ -63,6 +63,35 @@ export default {
           '60%': { transform: 'scale(1.03)', opacity: '1' },
           '100%': { transform: 'scale(1)', opacity: '1' },
         },
+        floatUp: {
+          '0%': { transform: 'translateY(6px) scale(0.85)', opacity: '0' },
+          '18%': { transform: 'translateY(-4px) scale(1.08)', opacity: '1' },
+          '100%': { transform: 'translateY(-52px) scale(1.05)', opacity: '0' },
+        },
+        comboPop: {
+          '0%': { transform: 'scale(0.4) rotate(-8deg)', opacity: '0' },
+          '35%': { transform: 'scale(1.15) rotate(2deg)', opacity: '1' },
+          '75%': { transform: 'scale(0.98) rotate(0deg)', opacity: '1' },
+          '100%': { transform: 'scale(1.06) rotate(0deg)', opacity: '0' },
+        },
+        glowPulse: {
+          '0%, 100%': { boxShadow: '0 0 0 0 rgba(255, 150, 0, 0.5)' },
+          '50%': { boxShadow: '0 0 0 6px rgba(255, 150, 0, 0)' },
+        },
+        wiggle: {
+          '0%, 100%': { transform: 'rotate(0deg)' },
+          '25%': { transform: 'rotate(-4deg)' },
+          '75%': { transform: 'rotate(4deg)' },
+        },
+        twinkle: {
+          '0%, 100%': { opacity: '0.3', transform: 'scale(0.8)' },
+          '50%': { opacity: '1', transform: 'scale(1.2)' },
+        },
+        trophyPop: {
+          '0%': { transform: 'scale(0.3) rotate(-18deg)', opacity: '0' },
+          '60%': { transform: 'scale(1.16) rotate(6deg)', opacity: '1' },
+          '100%': { transform: 'scale(1) rotate(0deg)', opacity: '1' },
+        },
       },
       animation: {
         floaty: 'floaty 1.2s ease-in-out infinite',
@@ -71,6 +100,12 @@ export default {
         shake: 'shake 0.4s ease-in-out',
         'slide-up': 'slideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both',
         'bounce-in': 'bounceIn 0.4s ease-out both',
+        'float-up': 'floatUp 1.1s cubic-bezier(0.2, 0.7, 0.3, 1) forwards',
+        'combo-pop': 'comboPop 0.95s cubic-bezier(0.22, 1, 0.36, 1) both',
+        'glow-pulse': 'glowPulse 1.6s ease-in-out infinite',
+        wiggle: 'wiggle 0.5s ease-in-out',
+        twinkle: 'twinkle 1.4s ease-in-out infinite',
+        'trophy-pop': 'trophyPop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both',
       },
     },
   },

@@ -1,3 +1,5 @@
+import { motion } from 'motion/react';
+
 interface ToneRingProps {
   value: number; // 0..1
   size?: number;
@@ -13,7 +15,7 @@ export function ToneRing({ value, size = 56, stroke = 7, label }: ToneRingProps)
     <div className="relative inline-flex shrink-0 items-center justify-center" style={{ width: size, height: size }}>
       <svg width={size} height={size} className="-rotate-90">
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--c-line)" strokeWidth={stroke} />
-        <circle
+        <motion.circle
           cx={size / 2}
           cy={size / 2}
           r={r}
@@ -22,11 +24,20 @@ export function ToneRing({ value, size = 56, stroke = 7, label }: ToneRingProps)
           strokeWidth={stroke}
           strokeLinecap="round"
           strokeDasharray={c}
-          strokeDashoffset={c * (1 - pct)}
-          style={{ transition: 'stroke-dashoffset 0.6s ease' }}
+          initial={false}
+          animate={{ strokeDashoffset: c * (1 - pct) }}
+          transition={{ type: 'spring', stiffness: 90, damping: 20 }}
         />
       </svg>
-      <span className="absolute text-[11px] font-black text-ink">{label ?? `${Math.round(pct * 100)}%`}</span>
+      <motion.span
+        key={label ?? Math.round(pct * 100)}
+        initial={{ scale: 0.7 }}
+        animate={{ scale: 1 }}
+        transition={{ type: 'spring', stiffness: 420, damping: 16 }}
+        className="absolute text-[11px] font-black text-ink"
+      >
+        {label ?? `${Math.round(pct * 100)}%`}
+      </motion.span>
     </div>
   );
 }

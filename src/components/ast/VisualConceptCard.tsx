@@ -235,7 +235,7 @@ export function VisualConceptCard({ screen, day, index, api, onDone, doneLabel =
 
   return (
     <div className="space-y-3">
-      <div className="rounded-3xl border-2 border-line bg-surface p-4 shadow-sm">
+      <div className="animate-slide-up rounded-3xl border-2 border-line bg-surface p-4 shadow-sm">
         <div className="flex flex-wrap items-center gap-2">
           <span className="rounded-full bg-brandPurple/15 px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wider text-brandPurple">{screen.badge}</span>
           <span className="text-[11px] font-extrabold uppercase tracking-wider text-muted">Concept {index + 1}</span>

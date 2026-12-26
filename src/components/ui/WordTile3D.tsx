@@ -47,7 +47,8 @@ export function WordTile3D({ children, onClick, state = 'idle', disabled, size =
         'press3d inline-flex select-none items-center justify-center border-2 font-bold leading-tight',
         STATE_CLASSES[state],
         SIZE_CLASSES[size],
-        disabled ? 'cursor-default' : '',
+        state === 'correct' ? 'animate-pop' : state === 'wrong' ? 'animate-shake' : '',
+        disabled ? 'cursor-default' : 'hover:-translate-y-[1px]',
         className,
       ].join(' ')}
     >

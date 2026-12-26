@@ -4,6 +4,7 @@ import { Ear, Gamepad2, Layers, Magnet } from 'lucide-react';
 import { DeHetRush } from '../components/games/DeHetRush';
 import { VerbMagnet } from '../components/games/VerbMagnet';
 import { PhonemeSniper } from '../components/games/PhonemeSniper';
+import { feedback } from '../engines/feedback';
 
 type GameId = 'rush' | 'magnet' | 'sniper';
 
@@ -41,7 +42,14 @@ export function Arcade() {
             <button
               key={g.id}
               type="button"
-              onClick={() => setGame(g.id)}
+              aria-pressed={active}
+              onClick={() => {
+                if (!active) {
+                  feedback.unlock();
+                  feedback.tap();
+                  setGame(g.id);
+                }
+              }}
               className={`press3d flex flex-col items-center gap-0.5 rounded-2xl border-2 px-2 py-2.5 text-center transition-transform ${active ? activeCls : 'border-line bg-surface text-muted hover:-translate-y-0.5'}`}
             >
               {g.icon}

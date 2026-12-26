@@ -41,15 +41,18 @@ export function LiquidProgressBar({ value, combo = 0, className = '', height = 1
               <div className="absolute -top-1 bottom-[-4px] w-1/3 animate-shimmer bg-gradient-to-r from-transparent via-white/40 to-transparent" />
             </div>
           )}
+          {pct >= 99 && <div className="pointer-events-none absolute inset-0 rounded-full bg-white/20" />}
         </motion.div>
       </div>
       {combo >= 2 && (
         <motion.div
           key={combo}
-          initial={{ scale: 0.6, rotate: -8 }}
-          animate={{ scale: 1, rotate: 0 }}
-          transition={{ type: 'spring', stiffness: 500, damping: 15 }}
-          className="flex shrink-0 items-center gap-0.5 rounded-full border-2 border-brandOrangeDark bg-brandOrange px-2 py-0.5 text-xs font-black text-white shadow-sm"
+          initial={{ scale: 0.5, rotate: -12, y: 4 }}
+          animate={{ scale: 1, rotate: 0, y: 0 }}
+          transition={{ type: 'spring', stiffness: 520, damping: 15 }}
+          className={`flex shrink-0 items-center gap-0.5 rounded-full border-2 border-brandOrangeDark bg-brandOrange px-2 py-0.5 text-xs font-black text-white shadow-sm ${
+            combo >= 5 ? 'animate-glow-pulse' : ''
+          }`}
         >
           <Flame size={13} strokeWidth={3} className="fill-yellow-300 text-yellow-300" />
           x{combo}

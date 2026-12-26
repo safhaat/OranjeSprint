@@ -130,10 +130,12 @@ async function fetchGeminiTts(text: string, voiceName: string, apiKey: string, m
 
 /** Play a stored audio blob (edge pack clip with word timings, or Gemini TTS wav). True when playback started. */
 async function playAudioBlob(audio: AudioRow, clean: string, rate: number, opts: SpeakOptions, token: number): Promise<boolean> {
+  let url: string | null = null;
   try {
-    const url = URL.createObjectURL(audio.blob);
-    currentUrl = url;
-    const el = new Audio(url);
+    const objUrl = URL.createObjectURL(audio.blob);
+    url = objUrl;
+    currentUrl = objUrl;
+    const el = new Audio(objUrl);
     currentAudio = el;
     el.playbackRate = Math.min(2, Math.max(0.5, rate));
     const words = audio.words && audio.words.length ? audio.words : null;
@@ -154,8 +156,8 @@ async function playAudioBlob(audio: AudioRow, clean: string, rate: number, opts:
     };
     opts.onStart?.();
     el.onended = () => {
-      if (currentUrl === url) {
-        URL.revokeObjectURL(url);
+      if (currentUrl === objUrl) {
+        URL.revokeObjectURL(objUrl);
         currentUrl = null;
       }
       currentAudio = null;
@@ -167,6 +169,12 @@ async function playAudioBlob(audio: AudioRow, clean: string, rate: number, opts:
     await el.play();
     return true;
   } catch {
+    // Clean up when autoplay is blocked, so the next call starts fresh.
+    if (url && currentUrl === url) {
+      URL.revokeObjectURL(url);
+      currentUrl = null;
+    }
+    currentAudio = null;
     return false;
   }
 }

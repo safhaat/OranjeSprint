@@ -4,6 +4,7 @@ import type { LessonAst, WritingGrade } from '../../types';
 import { getDay } from '../../curriculum/curriculum90';
 import { gradeWriting } from '../../ai/providers';
 import { answersMatch } from '../../ai/speech';
+import { feedback } from '../../engines/feedback';
 import type { SessionApi } from './types';
 import { ChunkyButton } from '../ui/ChunkyButton';
 import { WordTile3D } from '../ui/WordTile3D';
@@ -124,6 +125,7 @@ export function WritingStage({ lesson, day, api, onComplete }: WritingStageProps
   };
 
   const insertChar = (ch: string) => {
+    feedback.tap();
     const el = inputRef.current;
     const start = el?.selectionStart ?? trInput.length;
     const end = el?.selectionEnd ?? trInput.length;

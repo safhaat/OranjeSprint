@@ -46,10 +46,13 @@ export function KaraokeReader({ lines, vocab = [], blindDefault = false, allowBl
   rateRef.current = rate;
 
   const wordsByLine = useMemo(() => lines.map((l) => l.text.split(/\s+/).filter(Boolean)), [lines]);
+  // Parents often rebuild the `lines` array on every render; key the reset on its content instead.
+  const linesKey = lines.map((l) => `${l.speaker ?? ''}:${l.text}`).join('|');
 
   useEffect(() => {
     setBlind(blindDefault);
-  }, [blindDefault, lines]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [blindDefault, linesKey]);
 
   useEffect(() => {
     return () => {

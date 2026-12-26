@@ -24,6 +24,7 @@ import { useApp, effectiveStreak } from '../state/AppContext';
 import type { ErrorRow } from '../types';
 import { ChunkyButton } from '../components/ui/ChunkyButton';
 import { ToneRing } from '../utils/ToneRing';
+import { AnimatedNumber } from '../utils/AnimatedNumber';
 import { formatNumber, relativeDay } from '../utils/date';
 
 const CEFR_BANDS = [
@@ -213,7 +214,7 @@ export function Insights() {
           <div className="min-w-0 flex-1">
             <p className="text-[11px] font-black uppercase tracking-wide text-muted">Active vocabulary</p>
             <p className="text-2xl font-black leading-tight text-ink">
-              {formatNumber(profile.knownWords)} <span className="text-base font-extrabold text-muted">/ 2.500</span>
+              {formatNumber(profile.knownWords)} <span className="text-base font-extrabold text-muted">/ 2,500</span>
             </p>
             <p className="text-xs font-bold text-muted">
               {profile.knownWords >= 2500 ? 'Goal reached! Keep reviewing.' : `${formatNumber(Math.max(0, 2500 - profile.knownWords))} words to go to the B1+ goal.`}
@@ -230,7 +231,7 @@ export function Insights() {
             { v: `x${stats.bestCombo}`, l: 'Best combo', c: 'text-brandOrange' },
           ].map((s) => (
             <div key={s.l} className="rounded-2xl border-2 border-line bg-surface2 px-2 py-2">
-              <p className={`text-lg font-black ${s.c}`}>{s.v}</p>
+              <p className={`text-lg font-black ${s.c}`}>{typeof s.v === 'number' ? <AnimatedNumber value={s.v} /> : s.v}</p>
               <p className="text-[10px] font-black uppercase tracking-wide text-muted">{s.l}</p>
             </div>
           ))}

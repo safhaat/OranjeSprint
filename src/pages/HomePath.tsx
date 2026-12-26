@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Check, GraduationCap, Play, Sparkles, Star, Timer, Trophy } from 'lucide-react';
+import { Check, Flame, GraduationCap, Play, Sparkles, Star, Timer, Trophy } from 'lucide-react';
 import { DAYS, MILESTONE_DAYS, PHASE_META, getDay } from '../curriculum/curriculum90';
 import type { DayPlan, PhaseId } from '../types';
-import { useApp } from '../state/AppContext';
+import { useApp, effectiveStreak } from '../state/AppContext';
 import { feedback } from '../engines/feedback';
 import { ChunkyButton } from '../components/ui/ChunkyButton';
 import { ToneRing } from '../utils/ToneRing';
@@ -114,9 +114,11 @@ function PhaseSection({
                         : isMilestone
                           ? 'border-amber-500 border-b-[7px] bg-gradient-to-b from-amber-200 to-amber-400 text-amber-900 opacity-90 dark:from-amber-500/70 dark:to-amber-600/80 dark:text-white'
                           : 'border-line border-b-[7px] bg-surface2 text-muted',
+                    isMilestone && !isDone ? 'animate-glow-pulse' : '',
                   ].join(' ')}
                 >
                   {isActive && <span className="absolute inset-0 -z-10 animate-ping rounded-full bg-brandOrange/25" />}
+                  {isActive && <span className="pointer-events-none absolute -inset-1.5 rounded-full border-2 border-brandOrange/30" />}
                   {isMilestone ? (
                     isDone ? (
                       <Trophy size={32} strokeWidth={2.6} />
@@ -158,8 +160,9 @@ function PhaseSection({
 }
 
 export function HomePath({ onStart }: HomePathProps) {
-  const { profile } = useApp();
+  const { profile, stats } = useApp();
   const [toast, setToast] = useState<string | null>(null);
+  const streak = effectiveStreak(stats);
 
   const completed = useMemo(() => new Set(profile.dayRows.filter((r) => r.completed).map((r) => r.day)), [profile.dayRows]);
 
@@ -180,10 +183,11 @@ export function HomePath({ onStart }: HomePathProps) {
   const onNodeClick = (day: number) => {
     feedback.unlock();
     if (day > activeDay) {
-      feedback.tap();
+      feedback.again();
       setToast(`Finish Day ${activeDay} first to continue.`);
       return;
     }
+    feedback.tap();
     onStart(day, 'full');
   };
 
@@ -219,7 +223,7 @@ export function HomePath({ onStart }: HomePathProps) {
               </p>
               <span className="rounded-full bg-brandSky/15 px-2 py-0.5 text-[10px] font-black uppercase tracking-wide text-brandSky">{activePlan.cefr}</span>
             </div>
-            <h1 className="mt-0.5 text-2xl font-black leading-tight text-ink">
+            <h1 key={activePlan.day} className="mt-0.5 animate-slide-up text-2xl font-black leading-tight text-ink">
               {activePlan.title}
             </h1>
             <p className="mt-1 text-sm font-bold text-muted">{activePlan.subtitle}</p>
@@ -246,6 +250,11 @@ export function HomePath({ onStart }: HomePathProps) {
               <p className="text-xs font-black text-ink">
                 {profile.knownWords.toLocaleString('en-US')} / 2,500 words active
               </p>
+              {streak > 0 && (
+                <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-orange-100 px-2 py-0.5 text-[11px] font-black text-brandOrange dark:bg-orange-500/20">
+                  <Flame size={12} className="fill-brandOrange text-brandOrange" /> {streak} day{streak === 1 ? '' : 's'}
+                </span>
+              )}
             </div>
           </>
         ) : (
@@ -265,8 +274,8 @@ export function HomePath({ onStart }: HomePathProps) {
       </div>
 
       {toast && (
-        <div className="fixed inset-x-0 bottom-24 z-50 flex justify-center px-4">
-          <div className="rounded-2xl border-2 border-line bg-ink px-4 py-2 text-sm font-extrabold text-page shadow-lg">{toast}</div>
+        <div className="pointer-events-none fixed inset-x-0 bottom-24 z-50 flex justify-center px-4">
+          <div role="status" className="animate-pop rounded-2xl border-2 border-line bg-ink px-4 py-2 text-sm font-extrabold text-page shadow-lg">{toast}</div>
         </div>
       )}
     </div>

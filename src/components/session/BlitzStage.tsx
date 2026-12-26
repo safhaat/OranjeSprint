@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Eye, Headphones, Layers, RotateCcw, Volume2 } from 'lucide-react';
 import { buildBlitzQueue, gradeCard, Rating, ratingFromLabel } from '../../engines/fsrsEngine';
+import { feedback } from '../../engines/feedback';
 import { cancelSpeech, speakDutch } from '../../ai/speech';
 import type { FSRSCardRow, LessonAst } from '../../types';
 import type { SessionApi } from './types';
@@ -135,6 +136,8 @@ export function BlitzStage({ day, rescue = false, lesson, api, onComplete }: Bli
         // The answer was already revealed. Do not show a wrong-answer drawer again: just schedule it for later.
         await gradeCard(row, Rating.Again);
         const requeue = item.tries < 2 ? { row, tries: item.tries + 1 } : undefined;
+        api.resetCombo();
+        feedback.again();
         setBusy(false);
         next(requeue);
       } else {

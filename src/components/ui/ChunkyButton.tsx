@@ -45,7 +45,7 @@ export function ChunkyButton({ color = 'green', size = 'md', full, icon, childre
         COLORS[color],
         SIZES[size],
         full ? 'w-full' : '',
-        disabled ? 'cursor-not-allowed opacity-50 active:translate-y-0 active:border-b-[5px]' : 'hover:brightness-[1.03]',
+        disabled ? 'cursor-not-allowed opacity-50 active:translate-y-0 active:border-b-[5px]' : 'hover:brightness-[1.04] active:brightness-95',
         className,
       ].join(' ')}
       {...rest}

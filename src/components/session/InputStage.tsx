@@ -189,7 +189,11 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
     const answer = lesson.reading.gistQuestion.answer;
     const a = norm(sentence);
     const b = norm(answer);
-    const ok = a.length > 8 && (a.includes(b) || b.includes(a));
+    // Accept the sentence when it contains the answer, or shares most of its content words.
+    const keyWords = b.split(' ').filter((w) => w.length > 2);
+    const aWords = new Set(a.split(' '));
+    const overlap = keyWords.length ? keyWords.filter((w) => aWords.has(w)).length / keyWords.length : 0;
+    const ok = a.length > 8 && (a.includes(b) || b.includes(a) || overlap >= 0.6);
     setBusy(true);
     if (ok) {
       await api.correct('Exactly! That is the evidence.', 10);
@@ -411,7 +415,7 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
                 disabled={busy}
                 onClick={() => void tapEvidence(s)}
                 className={`block w-full rounded-2xl border-2 px-3 py-2.5 text-left text-[15px] font-bold transition-all active:scale-[0.99] ${
-                  evidenceWrong === s ? 'border-brandRed bg-rose-50 text-rose-800 dark:bg-rose-500/15 dark:text-rose-100' : 'border-line bg-surface2 text-ink hover:border-brandOrange'
+                  evidenceWrong === s ? 'animate-shake border-brandRed bg-rose-50 text-rose-800 dark:bg-rose-500/15 dark:text-rose-100' : 'border-line bg-surface2 text-ink hover:border-brandOrange'
                 }`}
               >
                 {s}

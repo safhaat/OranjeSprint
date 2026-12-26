@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { motion } from 'motion/react';
 import { Bookmark, BookmarkPlus, BookOpen, MessageCircle, Mic, Send, Trash2, Volume2 } from 'lucide-react';
 import { db } from '../db/dexie';
 import { getDay } from '../curriculum/curriculum90';
@@ -7,6 +8,7 @@ import { cancelSpeech, listenOnceBrowser, normalizeText, speakDutch } from '../a
 import { useApp } from '../state/AppContext';
 import type { ChatTurn, PhraseRow } from '../types';
 import { useVoiceInput } from '../components/session/useVoiceInput';
+import { feedback } from '../engines/feedback';
 import { ChunkyButton } from '../components/ui/ChunkyButton';
 import { formatNumber, relativeDay } from '../utils/date';
 
@@ -145,6 +147,10 @@ export function SpeakSandbox() {
   }, [toast]);
 
   const switchPersona = (id: string) => {
+    if (id !== personaId) {
+      feedback.unlock();
+      feedback.tap();
+    }
     cancelSpeech();
     const p = PERSONAS.find((x) => x.id === id) ?? PERSONAS[0];
     setPersonaId(id);
@@ -175,11 +181,10 @@ export function SpeakSandbox() {
         history,
         fallbackTurns: persona.turns,
       });
-      setBubbles((b) => {
-        const next: Bubble[] = [...b, { role: 'assistant', nl: reply.reply, en: reply.translation, tipEn: reply.tipEn ?? reply.tipAr }];
-        setOpenEn((o) => ({ ...o, [next.length - 1]: false }));
-        return next;
-      });
+      const assistantIdx = bubbles.length + 1;
+      setOpenEn((o) => ({ ...o, [assistantIdx]: false }));
+      const replyBubble: Bubble = { role: 'assistant', nl: reply.reply, en: reply.translation, tipEn: reply.tipEn ?? reply.tipAr };
+      setBubbles((b) => [...b, replyBubble]);
       void speakDutch(reply.reply, { rate: 0.92 });
     } catch (e) {
       setError(e instanceof Error ? e.message : 'The AI did not reply. Try again.');
@@ -213,6 +218,7 @@ export function SpeakSandbox() {
       // English is optional; keep as is.
     }
     await savePhrase({ nl: draft.nl, en: draft.en || '—', source: draft.source, note: draft.note || undefined });
+    feedback.coin();
     setDraft(null);
     setToast('Saved to your phrase log');
     await loadPhrases();
@@ -227,6 +233,7 @@ export function SpeakSandbox() {
       source: newPhrase.source,
       note: newPhrase.note || undefined,
     });
+    feedback.coin();
     setNewPhrase({ nl: '', en: '', source: newPhrase.source, note: '' });
     setToast('Sentence added to your log');
     await loadPhrases();
@@ -235,6 +242,7 @@ export function SpeakSandbox() {
 
   const deletePhrase = async (id?: number) => {
     if (id === undefined) return;
+    feedback.tap();
     await db.phraseLog.delete(id);
     await loadPhrases();
     await refresh();
@@ -265,7 +273,10 @@ export function SpeakSandbox() {
       <div className="mt-4 grid grid-cols-2 gap-2">
         <button
           type="button"
-          onClick={() => setTab('chat')}
+          onClick={() => {
+            feedback.tap();
+            setTab('chat');
+          }}
           className={`press3d flex items-center justify-center gap-1.5 rounded-2xl border-2 px-3 py-2 text-sm font-black ${tab === 'chat' ? 'border-brandSkyDark bg-brandSky text-white' : 'border-line bg-surface text-muted'}`}
         >
           <MessageCircle size={16} /> Chat
@@ -273,6 +284,7 @@ export function SpeakSandbox() {
         <button
           type="button"
           onClick={() => {
+            feedback.tap();
             setTab('log');
             void loadPhrases();
           }}
@@ -356,7 +368,7 @@ export function SpeakSandbox() {
             {bubbles.map((b, i) => {
               if (b.role === 'user') {
                 return (
-                  <div key={i} className="flex items-end justify-end gap-1.5">
+                  <motion.div key={i} initial={{ opacity: 0, y: 8, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ type: 'spring', stiffness: 420, damping: 26 }} className="flex items-end justify-end gap-1.5">
                     <button
                       type="button"
                       aria-label="Save sentence"
@@ -366,11 +378,11 @@ export function SpeakSandbox() {
                       <Bookmark size={14} />
                     </button>
                     <div className="max-w-[82%] rounded-2xl rounded-br-md bg-brandSky px-3 py-2 text-[15px] font-bold text-white">{b.nl}</div>
-                  </div>
+                  </motion.div>
                 );
               }
               return (
-                <div key={i} className="flex justify-start">
+                <motion.div key={i} initial={{ opacity: 0, y: 8, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ type: 'spring', stiffness: 380, damping: 26 }} className="flex justify-start">
                   <div className="max-w-[92%] rounded-2xl rounded-bl-md border-2 border-line bg-surface2 px-3 py-2">
                     <div className="flex items-center gap-1.5">
                       <span className="rounded-full bg-brandOrange px-1.5 py-0.5 text-[9px] font-black uppercase text-white">{persona.name.split(' ')[0]}</span>
@@ -403,12 +415,19 @@ export function SpeakSandbox() {
                       </p>
                     )}
                   </div>
-                </div>
+                </motion.div>
               );
             })}
             {sending && (
               <div className="flex justify-start">
-                <div className="rounded-2xl rounded-bl-md border-2 border-line bg-surface2 px-3 py-2 text-sm font-bold text-muted">{persona.name} is typing…</div>
+                <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-md border-2 border-line bg-surface2 px-3 py-2 text-sm font-bold text-muted">
+                  <span>{persona.name} is typing</span>
+                  <span className="inline-flex gap-0.5">
+                    {[0, 1, 2].map((d) => (
+                      <span key={d} className="h-1.5 w-1.5 animate-bounce rounded-full bg-muted" style={{ animationDelay: `${d * 120}ms` }} />
+                    ))}
+                  </span>
+                </div>
               </div>
             )}
           </div>
@@ -423,11 +442,12 @@ export function SpeakSandbox() {
                   type="button"
                   onClick={() => void onMic()}
                   disabled={voice.busy || sending}
-                  className={`press3d flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border-2 text-white disabled:opacity-50 ${
-                    voice.recording ? 'animate-pulse border-brandRedDark bg-brandRed' : 'border-brandPurpleDark bg-brandPurple'
+                  className={`press3d relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border-2 text-white disabled:opacity-50 ${
+                    voice.recording ? 'border-brandRedDark bg-brandRed' : 'border-brandPurpleDark bg-brandPurple'
                   }`}
                   aria-label={voice.recording ? 'Stop recording' : 'Speak'}
                 >
+                  {voice.recording && <span className="pointer-events-none absolute inset-0 animate-ping rounded-2xl border-2 border-brandRed" />}
                   <Mic size={20} />
                 </button>
               )}
@@ -569,8 +589,8 @@ export function SpeakSandbox() {
       )}
 
       {toast && (
-        <div className="fixed inset-x-0 bottom-24 z-50 flex justify-center px-4">
-          <div className="rounded-2xl border-2 border-line bg-ink px-4 py-2 text-sm font-extrabold text-page shadow-lg">{toast}</div>
+        <div className="pointer-events-none fixed inset-x-0 bottom-24 z-50 flex justify-center px-4">
+          <div role="status" className="animate-pop rounded-2xl border-2 border-line bg-ink px-4 py-2 text-sm font-extrabold text-page shadow-lg">{toast}</div>
         </div>
       )}
     </div>

@@ -21,10 +21,13 @@ export function SpotlightStage({ lesson, day, api, onComplete }: SpotlightStageP
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [idx, concepts.length]);
 
-  if (!concepts.length) {
-    onComplete();
-    return null;
-  }
+  const empty = concepts.length === 0;
+  useEffect(() => {
+    if (empty) onComplete();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [empty]);
+
+  if (empty) return null;
   const concept = concepts[Math.min(idx, concepts.length - 1)];
 
   return (
