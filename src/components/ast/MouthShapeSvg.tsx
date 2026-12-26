@@ -69,7 +69,7 @@ interface MouthShapeSvgProps {
 export function MouthShapeSvg({ sound, size = 210, active = true, showLabels = true }: MouthShapeSvgProps) {
   const cfg = MOUTH_CONFIG[sound];
   return (
-    <svg viewBox="0 0 200 168" width={size} height={Math.round(size * 0.84)} role="img" aria-label={`Mondvorm voor de klank ${sound}`} className="mx-auto block max-w-full">
+    <svg viewBox="0 0 200 168" width={size} height={Math.round(size * 0.84)} role="img" aria-label={`Mouth shape for the sound ${sound}`} className="mx-auto block max-w-full">
       {/* face profile */}
       <path
         d="M62 18 C108 14 144 44 144 82 C144 98 155 104 143 113 C137 118 146 126 139 133 C131 143 110 148 88 146 C64 144 44 122 44 86 C44 48 42 22 62 18 Z"

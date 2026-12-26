@@ -67,7 +67,7 @@ export function WritingStage({ lesson, day, api, onComplete }: WritingStageProps
       setStep('translate');
     } else {
       setSurgStatus('wrong');
-      await api.wrong({ title: 'Bijna!', message: surgery.hint, correction: surgery.correctOrder.join(' ') });
+      await api.wrong({ title: 'Almost!', message: surgery.hint, correction: surgery.correctOrder.join(' ') });
       setSurgStatus('idle');
       setAnswer([]);
       setBusy(false);
@@ -101,7 +101,7 @@ export function WritingStage({ lesson, day, api, onComplete }: WritingStageProps
     const ok = candidates.some((c) => answersMatch(trInput, c));
     setBusy(true);
     if (ok) {
-      await api.correct(`Goed: ${current.item.answer}`, 10);
+      await api.correct(`Good: ${current.item.answer}`, 10);
       setBusy(false);
       advanceTr();
     } else {
@@ -114,8 +114,8 @@ export function WritingStage({ lesson, day, api, onComplete }: WritingStageProps
       });
       const requeue = current.tries < 2 ? { item: current.item, tries: current.tries + 1 } : undefined;
       await api.wrong({
-        title: 'Bijna!',
-        message: requeue ? 'Deze zin komt straks terug.' : 'Vergelijk jouw zin met het antwoord.',
+        title: 'Almost!',
+        message: requeue ? 'This sentence comes back later.' : 'Compare your sentence with the answer.',
         correction: current.item.answer,
       });
       setBusy(false);
@@ -156,17 +156,17 @@ export function WritingStage({ lesson, day, api, onComplete }: WritingStageProps
       for (const tag of g.errorTags) {
         await api.recordError({
           tag,
-          prompt: `Vrije schrijfopdracht dag ${day}: ${freeWrite.promptEn}`,
+          prompt: `Free writing task day ${day}: ${freeWrite.promptEn}`,
           userAnswer: freeText,
           correction: g.corrected,
           day,
         });
       }
-      await api.correct(g.feedback || 'Goed geschreven!', 15);
+      await api.correct(g.feedback || 'Well written!', 15);
       setStep('result');
     } catch (e) {
       console.error(e);
-      await api.wrong({ title: 'Bijna!', message: 'Nakijken lukte niet. Probeer het nog eens.', correction: freeWrite.sample || 'Blijf oefenen met korte zinnen.' });
+      await api.wrong({ title: 'Almost!', message: 'Checking failed. Try again.', correction: freeWrite.sample || 'Keep practising short sentences.' });
     } finally {
       setGrading(false);
     }
@@ -176,20 +176,20 @@ export function WritingStage({ lesson, day, api, onComplete }: WritingStageProps
     <div className="space-y-3">
       <div className="flex items-center justify-between text-xs font-black uppercase tracking-wide text-muted">
         <span className="inline-flex items-center gap-1.5 text-brandPurple">
-          <PenLine size={14} /> Schrijflab
+          <PenLine size={14} /> Writing Lab
         </span>
         <span>
-          {step === 'surgery' ? 'A • Woordvolgorde' : step === 'translate' ? `B • Vertalen ${Math.min(trIdx + 1, trItems.length)}/${trItems.length}` : step === 'free' ? 'C • Vrije schrijfopdracht' : 'Klaar'}
+          {step === 'surgery' ? 'A • Word order' : step === 'translate' ? `B • Translate ${Math.min(trIdx + 1, trItems.length)}/${trItems.length}` : step === 'free' ? 'C • Free writing task' : 'Done'}
         </span>
       </div>
 
       {/* A: syntax surgery */}
       {step === 'surgery' && (
         <div className="animate-slide-up rounded-3xl border-2 border-line bg-surface p-4">
-          <p className="text-[11px] font-black uppercase tracking-wide text-muted">Zet de zin in de goede volgorde</p>
+          <p className="text-[11px] font-black uppercase tracking-wide text-muted">Put the sentence in the right order</p>
           <p className="mt-1 text-base font-extrabold text-ink">“{surgery.translation}”</p>
           <div className={`mt-3 flex min-h-[62px] flex-wrap content-start items-center gap-1.5 rounded-2xl border-2 border-dashed px-2.5 py-2 ${surgStatus === 'wrong' ? 'border-brandRed bg-rose-50 dark:bg-rose-500/15' : 'border-line bg-surface'}`}>
-            {answer.length === 0 && <span className="px-1 text-sm font-bold text-muted">Tik op de woorden hieronder…</span>}
+            {answer.length === 0 && <span className="px-1 text-sm font-bold text-muted">Tap the words below…</span>}
             {answer.map((ti, pos) => (
               <WordTile3D key={`${ti}-${pos}`} size="md" state="selected" disabled={busy} onClick={() => setAnswer((a) => a.filter((_, p) => p !== pos))}>
                 {tokens[ti].text}
@@ -211,7 +211,7 @@ export function WritingStage({ lesson, day, api, onComplete }: WritingStageProps
               Hint
             </ChunkyButton>
             <ChunkyButton color="green" size="md" className="flex-1" disabled={answer.length !== tokens.length || busy} onClick={() => void checkSurgery()}>
-              Controleer
+              Check
             </ChunkyButton>
           </div>
         </div>
@@ -220,7 +220,7 @@ export function WritingStage({ lesson, day, api, onComplete }: WritingStageProps
       {/* B: micro translations */}
       {step === 'translate' && currentTr && (
         <div key={trIdx} className="animate-slide-up rounded-3xl border-2 border-line bg-surface p-4">
-          <p className="text-[11px] font-black uppercase tracking-wide text-muted">Vertaal naar het Nederlands</p>
+          <p className="text-[11px] font-black uppercase tracking-wide text-muted">Translate into Dutch</p>
           <p className="mt-1 text-lg font-black text-ink">{currentTr.promptEn}</p>
           <input
             ref={inputRef}
@@ -229,7 +229,7 @@ export function WritingStage({ lesson, day, api, onComplete }: WritingStageProps
             onKeyDown={(e) => {
               if (e.key === 'Enter') void checkTranslation();
             }}
-            placeholder="Typ je Nederlandse zin…"
+            placeholder="Type your Dutch sentence…"
             className="mt-3 w-full rounded-2xl border-2 border-line bg-surface2 px-3 py-3 text-base font-bold text-ink outline-none placeholder:text-muted focus:border-brandPurple"
             autoCapitalize="none"
             autoCorrect="off"
@@ -249,7 +249,7 @@ export function WritingStage({ lesson, day, api, onComplete }: WritingStageProps
           </div>
           <div className="mt-3">
             <ChunkyButton full size="lg" color="green" disabled={!trInput.trim() || busy} onClick={() => void checkTranslation()}>
-              Controleer
+              Check
             </ChunkyButton>
           </div>
         </div>
@@ -258,13 +258,13 @@ export function WritingStage({ lesson, day, api, onComplete }: WritingStageProps
       {/* C: free write */}
       {step === 'free' && (
         <div className="animate-slide-up rounded-3xl border-2 border-line bg-surface p-4">
-          <p className="text-[11px] font-black uppercase tracking-wide text-muted">Vrije schrijfopdracht</p>
+          <p className="text-[11px] font-black uppercase tracking-wide text-muted">Free writing task</p>
           <p className="mt-1 text-base font-extrabold text-ink">{freeWrite.promptEn}</p>
           <textarea
             value={freeText}
             onChange={(e) => setFreeText(e.target.value)}
             rows={5}
-            placeholder="Schrijf hier je zinnen…"
+            placeholder="Write your sentences here…"
             className="mt-3 w-full resize-y rounded-2xl border-2 border-line bg-surface2 px-3 py-3 text-base font-bold leading-relaxed text-ink outline-none placeholder:text-muted focus:border-brandPurple"
             autoCapitalize="sentences"
             autoCorrect="off"
@@ -272,26 +272,26 @@ export function WritingStage({ lesson, day, api, onComplete }: WritingStageProps
           />
           <div className="mt-1 flex items-center justify-between text-[11px] font-bold text-muted">
             <span>
-              {sentenceCount}/{freeWrite.minSentences} zinnen
+              {sentenceCount}/{freeWrite.minSentences} sentences
             </span>
-            <span>{freeText.trim().split(/\s+/).filter(Boolean).length} woorden</span>
+            <span>{freeText.trim().split(/\s+/).filter(Boolean).length} words</span>
           </div>
           <div className="mt-3 flex gap-2">
             <ChunkyButton color="white" size="md" onClick={() => setShowSample((s) => !s)}>
-              {showSample ? 'Verberg voorbeeld' : 'Voorbeeld'}
+              {showSample ? 'Hide sample' : 'Sample'}
             </ChunkyButton>
             <ChunkyButton color="green" size="md" className="flex-1" icon={<Wand2 size={16} />} disabled={!canCheckFree} onClick={() => void checkFreeWrite()}>
-              {grading ? 'Nakijken…' : 'Controleer met AI'}
+              {grading ? 'Checking…' : 'Check with AI'}
             </ChunkyButton>
           </div>
           {showSample && (
             <div className="mt-3 rounded-2xl border-2 border-dashed border-line bg-surface2 px-3 py-2">
-              <p className="text-[11px] font-black uppercase tracking-wide text-muted">Voorbeeldantwoord</p>
+              <p className="text-[11px] font-black uppercase tracking-wide text-muted">Sample answer</p>
               <p className="text-sm font-bold text-ink">{freeWrite.sample}</p>
             </div>
           )}
           {!canCheckFree && !grading && (
-            <p className="mt-2 text-center text-[11px] font-bold text-muted">Schrijf minstens {freeWrite.minSentences} volledige zinnen om te kunnen nakijken.</p>
+            <p className="mt-2 text-center text-[11px] font-bold text-muted">Write at least {freeWrite.minSentences} full sentences to check them.</p>
           )}
         </div>
       )}
@@ -301,12 +301,12 @@ export function WritingStage({ lesson, day, api, onComplete }: WritingStageProps
         <div className="animate-slide-up rounded-3xl border-2 border-line bg-surface p-4">
           <div className="flex items-center gap-2">
             <CheckCircle2 size={20} className="text-duolingo" />
-            <p className="text-base font-black text-ink">Jouw tekst, nagekeken</p>
+            <p className="text-base font-black text-ink">Your text, checked</p>
           </div>
           <div className="mt-3 rounded-2xl border-2 border-line bg-surface2 px-3 py-3">
-            <p className="mb-1 text-[11px] font-black uppercase tracking-wide text-muted">Jouw tekst</p>
+            <p className="mb-1 text-[11px] font-black uppercase tracking-wide text-muted">Your text</p>
             <p className="text-base font-bold leading-relaxed text-ink">{freeText}</p>
-            <p className="mb-1 mt-3 text-[11px] font-black uppercase tracking-wide text-muted">Correctie (rood = fout, groen = goed)</p>
+            <p className="mb-1 mt-3 text-[11px] font-black uppercase tracking-wide text-muted">Correction (red = wrong, green = right)</p>
             <DiffWriter diff={grade.diff} corrected={grade.corrected} />
           </div>
           {grade.translation && (
@@ -316,7 +316,7 @@ export function WritingStage({ lesson, day, api, onComplete }: WritingStageProps
           )}
           {grade.errorTags.length > 0 ? (
             <div className="mt-3">
-              <p className="text-[11px] font-black uppercase tracking-wide text-muted">Focustags → komen morgen terug in je FSRS</p>
+              <p className="text-[11px] font-black uppercase tracking-wide text-muted">Focus tags → come back tomorrow in your FSRS</p>
               <div className="mt-1 flex flex-wrap gap-1.5">
                 {grade.errorTags.map((t) => (
                   <span key={t} className="rounded-full border-2 border-rose-300 bg-rose-50 px-2.5 py-0.5 text-xs font-extrabold text-rose-700 dark:border-rose-500/40 dark:bg-rose-500/20 dark:text-rose-100">
@@ -328,8 +328,8 @@ export function WritingStage({ lesson, day, api, onComplete }: WritingStageProps
           ) : (
             <p className="mt-2 text-xs font-bold text-muted">
               {grade.offline
-                ? 'Geen automatische fout gevonden. Lees je zin nog eens na op woordvolgorde en werkwoorden.'
-                : 'Geen foutentags — sterk geschreven!'}
+                ? 'No automatic mistake found. Read your sentence again for word order and verbs.'
+                : 'No error tags — well written!'}
             </p>
           )}
           <p className="mt-3 flex items-start gap-1.5 text-sm font-bold text-ink/90">
@@ -338,7 +338,7 @@ export function WritingStage({ lesson, day, api, onComplete }: WritingStageProps
           </p>
           <div className="mt-4">
             <ChunkyButton full size="lg" color="green" icon={<ArrowRight size={18} />} onClick={onComplete}>
-              Verder naar de spreek-boss
+              Continue to the speaking boss
             </ChunkyButton>
           </div>
         </div>

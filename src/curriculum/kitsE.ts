@@ -4,7 +4,7 @@ import { c, chk, tok, type Kit } from './kitTypes';
 export const KIT_ARGUMENTATION: Kit = {
   concepts: [
     c(
-      'ARGUMENTEREN',
+      'ARGUMENTING',
       'Bovendien, daarom, desondanks',
       'Bovendien = extra argument, daarom = consequence, desondanks = contrast. Use them to make your opinion strong and clear.',
       {
@@ -20,7 +20,7 @@ export const KIT_ARGUMENTATION: Kit = {
       { check: chk('Welk woord past? "Het was duur. ___ was het heel goed."', ['Desondanks', 'Daarom', 'Bovendien'], 0) },
     ),
     c(
-      'FORMEEL & ONDERSCHIKKEND',
+      'FORMAL & SUBORDINATE',
       'Hoewel, tenzij & u',
       'Hoewel, tenzij and ondanks that send the verb to the end. Use "u" for older people, strangers and your boss.',
       {
@@ -86,13 +86,13 @@ export const KIT_ARGUMENTATION: Kit = {
 export const KIT_EXAM: Kit = {
   concepts: [
     c(
-      'EXAMENSTRATEGIE',
-      'Lezen: vraag eerst, dan zoeken',
+      'EXAM STRATEGY',
+      'Reading: read question first, then search',
       'Read the question first. Then look for keywords in the text and highlight the sentence that proves the answer. Do not translate every word.',
       {
         type: 'formula_pills',
         pills: [
-          { label: 'Lees de vraag', color: 'blue' },
+          { label: 'Read the question', color: 'blue' },
           { label: 'Zoek kernwoorden', color: 'teal' },
           { label: 'Markeer bewijs', color: 'emerald' },
         ],
@@ -102,8 +102,8 @@ export const KIT_EXAM: Kit = {
       { check: chk('Wat doe je eerst bij een leestekst?', ['De vraag lezen', 'Alle woorden vertalen', 'De tekst onthouden'], 0) },
     ),
     c(
-      'EXAMENSTRATEGIE',
-      'Spreken: kort, met voorbeeld',
+      'EXAM STRATEGY',
+      'Speaking: short, with an example',
       'Answer in 2-3 sentences. Use an example and finish with "dus daarom...". This makes you sound confident and clear.',
       {
         type: 'formula_pills',
@@ -171,7 +171,7 @@ export const KIT_REVIEW: Kit = {
   concepts: [
     c(
       'REVIEW',
-      'Alles blijft op zijn plek',
+      'Everything stays in place',
       'Time first? Then verb in position 2 and subject in position 3. Past participle and infinitive always go at the end.',
       {
         type: 'animated_swap_sentence',
@@ -184,14 +184,14 @@ export const KIT_REVIEW: Kit = {
           tok(6, 'gekocht.', { slot: 6, color: 'purple' }),
         ],
         invertedOrder: ['3', '2', '1', '4', '5', '6'],
-        baseLabel: 'Normaal',
-        invertedLabel: 'Gisteren eerst!',
+        baseLabel: 'Normal',
+        invertedLabel: 'Yesterday first!',
       },
       { check: chk('Welke zin is goed?', ['Gisteren ik heb een boek gekocht.', 'Gisteren heb ik een boek gekocht.'], 1) },
     ),
     c(
       'REVIEW',
-      'De vier grote valkuilen',
+      'The four major pitfalls',
       'Always check: verb in position 2, time before place, verb at the end in the subordinate clause, and no double negation.',
       {
         type: 'contrast_card',
@@ -205,14 +205,14 @@ export const KIT_REVIEW: Kit = {
     ),
     c(
       'REVIEW',
-      'Checklist voor de baas',
+      'Checklist for the boss',
       'Reread your sentence and check: verb in position 2, time before place, and in the subordinate clause the verb at the end.',
       {
         type: 'formula_pills',
         pills: [
-          { label: 'Werkwoord plek 2', color: 'emerald' },
-          { label: 'Tijd vóór plaats', color: 'sky' },
-          { label: 'Bijzin: werkwoord achteraan', color: 'rose' },
+          { label: 'Verb in position 2', color: 'emerald' },
+          { label: 'Time before place', color: 'sky' },
+          { label: 'Subclause: verb at the end', color: 'rose' },
         ],
         example: 'Morgen ga ik naar Utrecht, omdat ik een afspraak heb.',
         exampleEn: 'Tomorrow I am going to Utrecht, because I have an appointment.',

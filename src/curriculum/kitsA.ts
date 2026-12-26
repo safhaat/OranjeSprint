@@ -4,26 +4,26 @@ import { c, chk, tok, type Kit } from './kitTypes';
 export const KIT_QUESTIONS: Kit = {
   concepts: [
     c(
-      'VRAAGWOORDEN',
-      'De vraagmagneet',
+      'QUESTION WORDS',
+      'The question magnet',
       'Put the question word first and the verb immediately after. The subject comes after the verb.',
       {
         type: 'token_sentence',
         tokens: [tok(1, 'Waar', { color: 'rose', role: 'question' }), tok(2, 'woon', { color: 'emerald', role: 'verb_v2' }), tok(3, 'jij?', { role: 'subject' })],
-        arcs: [{ from: 0, to: 2, label: 'vraagwoord ↔ werkwoord' }],
+        arcs: [{ from: 0, to: 2, label: 'question word ↔ verb' }],
         translation: 'Where do you live?',
       },
       { ruleArHint: 'Question word first, then the verb immediately, then the subject.', check: chk('Welke vraag is goed?', ['Waar jij woont?', 'Waar woon jij?', 'Waar woont jij?'], 1, 'With jij directly after the verb: no -t.') },
     ),
     c(
-      'JA/NEE-VRAGEN',
-      'Eerste woord = vraag',
+      'YES/NO QUESTIONS',
+      'First word = question',
       'Put the verb first for a yes/no question. With jij, the verb loses the -t: Woon jij hier?',
       {
         type: 'formula_pills',
         pills: [
-          { label: 'Werkwoord', color: 'emerald' },
-          { label: 'Onderwerp', color: 'blue' },
+          { label: 'Verb', color: 'emerald' },
+          { label: 'Subject', color: 'blue' },
           { label: 'Rest?', color: 'plain' },
         ],
         example: 'Woon jij in Utrecht?',
@@ -83,8 +83,8 @@ export const KIT_QUESTIONS: Kit = {
 export const KIT_DE_HET: Kit = {
   concepts: [
     c(
-      'DE OF HET',
-      'De/het-truc: -je = het',
+      'DE OR HET',
+      'The de/het trick: -je = het',
       'Words ending in -je are ALWAYS het-words. The plural is ALWAYS de: het huis → de huizen.',
       {
         type: 'contrast_card',
@@ -97,8 +97,8 @@ export const KIT_DE_HET: Kit = {
       { check: chk('Welk lidwoord hoort bij "kindje"?', ['de', 'het'], 1) },
     ),
     c(
-      'LIDWOORDEN',
-      'Leer altijd de of het samen',
+      'ARTICLES',
+      'Always learn de or het together',
       'Memorize the article as part of the word: de tafel, het raam. Use the dictionary if in doubt.',
       {
         type: 'token_sentence',
@@ -161,8 +161,8 @@ export const KIT_DE_HET: Kit = {
 export const KIT_NUMBERS_TIME: Kit = {
   concepts: [
     c(
-      'GETALLEN',
-      'Tellen van 1 tot 10',
+      'NUMBERS',
+      'Counting from 1 to 10',
       'Learn numbers in pairs: een-twee, drie-vier, vijf-zes, zeven-acht, negen-tien. This helps you remember them faster.',
       {
         type: 'formula_pills',
@@ -179,8 +179,8 @@ export const KIT_NUMBERS_TIME: Kit = {
       { check: chk('Welk getal is "acht"?', ['6', '8', '18'], 1) },
     ),
     c(
-      'DE KLOK',
-      'Half = dertig minuten vóór het uur',
+      'THE CLOCK',
+      'Half = thirty minutes before the hour',
       'Note: "half drie" means 2:30, not 3:30! "Kwart over drie" is 3:15 and "kwart voor drie" is 2:45.',
       {
         type: 'token_sentence',
@@ -242,8 +242,8 @@ export const KIT_NUMBERS_TIME: Kit = {
 export const KIT_V2: Kit = {
   concepts: [
     c(
-      'WOORDVOLGORDE',
-      'De V2-magneet',
+      'WORD ORDER',
+      'The V2 magnet',
       'The conjugated verb is ALWAYS in second place. Do you put the time first? Then the subject jumps to third place.',
       {
         type: 'animated_swap_sentence',
@@ -254,21 +254,21 @@ export const KIT_V2: Kit = {
           tok(4, 'koffie.', { slot: 4, role: 'object' }),
         ],
         invertedOrder: ['3', '2', '1', '4'],
-        baseLabel: 'Normaal: onderwerp eerst',
-        invertedLabel: 'Tijd eerst? Dan draait het om!',
+        baseLabel: 'Normal: subject first',
+        invertedLabel: 'Time first? Then it flips!',
       },
       { ruleEnHint: 'Verb stays locked in slot #2 — the subject swaps behind it.', check: chk('Welke zin is goed?', ['Vandaag ik drink koffie.', 'Vandaag drink ik koffie.'], 1) },
     ),
     c(
-      'TMP-REGEL',
-      'Tijd → Manier → Plaats',
+      'TMP RULE',
+      'Time → Manner → Place',
       'Within the sentence, time comes first, then manner, then place. That is how you say: Ik ga morgen met de trein naar Utrecht.',
       {
         type: 'formula_pills',
         pills: [
-          { label: 'Tijd', color: 'sky' },
-          { label: 'Manier', color: 'purple' },
-          { label: 'Plaats', color: 'rose' },
+          { label: 'Time', color: 'sky' },
+          { label: 'Manner', color: 'purple' },
+          { label: 'Place', color: 'rose' },
         ],
         example: 'Ik ga morgen met de trein naar Utrecht.',
         exampleEn: 'Tomorrow I go to Utrecht by train.',
@@ -328,8 +328,8 @@ export const KIT_V2: Kit = {
 export const KIT_NIET_GEEN: Kit = {
   concepts: [
     c(
-      'NIET OF GEEN',
-      'Geen bij zelfstandig naamwoord',
+      'NIET OR GEEN',
+      'Geen with a noun',
       'Geen precedes a noun without an article: geen fiets, geen geld. Niet is used with everything else.',
       {
         type: 'contrast_card',
@@ -342,8 +342,8 @@ export const KIT_NIET_GEEN: Kit = {
       { check: chk('Welke zin is goed?', ['Ik heb geen geld.', 'Ik heb niet geld.'], 0) },
     ),
     c(
-      'PLAATS VAN NIET',
-      'Niet vooraan, maar achteraan',
+      'POSITION OF NIET',
+      'Niet not at the front, but at the back',
       '"Niet" usually comes after the verb and before a preposition or place: Ik ga niet naar school.',
       {
         type: 'token_sentence',
@@ -405,8 +405,8 @@ export const KIT_NIET_GEEN: Kit = {
 export const KIT_MODALS: Kit = {
   concepts: [
     c(
-      'MODALE WERKWOORDEN',
-      'Modaal + infinitief achteraan',
+      'MODAL VERBS',
+      'Modal + infinitive at the end',
       'After kunnen, moeten, willen, mogen, and zullen, the infinitive verb goes to the end: Ik wil naar huis gaan.',
       {
         type: 'formula_pills',
@@ -422,8 +422,8 @@ export const KIT_MODALS: Kit = {
       { check: chk('Welke zin is goed?', ['Ik wil naar huis gaan.', 'Ik wil gaan naar huis.'], 0) },
     ),
     c(
-      'VORMEN',
-      'Onregelmatige modalformen',
+      'FORMS',
+      'Irregular modal forms',
       'Ik kan, jij kunt, hij kan, wij kunnen. Ik wil, jij wilt, hij wil, wij willen. Note: hij wil, not hij wilt.',
       {
         type: 'contrast_card',

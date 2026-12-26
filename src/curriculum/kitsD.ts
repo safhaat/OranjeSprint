@@ -4,8 +4,8 @@ import { c, chk, tok, type Kit } from './kitTypes';
 export const KIT_DAILY_LIFE: Kit = {
   concepts: [
     c(
-      'BIJ DE HUISARTS',
-      'Klachten en advies',
+      'AT THE DOCTOR',
+      'Symptoms and advice',
       'Say what you have: Ik heb koorts, hoofdpijn of buikpijn. De dokter zegt: U moet uitrusten en veel water drinken.',
       {
         type: 'contrast_card',
@@ -18,7 +18,7 @@ export const KIT_DAILY_LIFE: Kit = {
       { check: chk('Wat zeg je tegen de dokter?', ['Ik heb al drie dagen koorts.', 'Ik ben drie dagen koorts.'], 0) },
     ),
     c(
-      'WONEN & WERK',
+      'HOME & WORK',
       'Huren, werken, regelen',
       'Words you hear often: de huur, de huurbaas, de rekening, de afspraak, de collega, het salaris. Use them in short sentences.',
       {
@@ -88,8 +88,8 @@ export const KIT_DAILY_LIFE: Kit = {
 export const KIT_PARTICLES: Kit = {
   concepts: [
     c(
-      'MODALE PARTIKELS',
-      'Kleine woorden, grote toon',
+      'MODAL PARTICLES',
+      'Small words, big tone',
       'Particles like even, gewoon, toch and wel change the tone, not the facts. "Kom je even langs?" sounds friendly and informal.',
       {
         type: 'token_sentence',
@@ -100,7 +100,7 @@ export const KIT_PARTICLES: Kit = {
     ),
     c(
       'WEL / TOCH / EENS / MAAR',
-      'Wat elk partikel doet',
+      'What each particle does',
       'Wel = admitting, toch = seeking confirmation, even = briefly and softly, maar = soft command or reassurance, gewoon = no-nonsense.',
       {
         type: 'contrast_card',
@@ -165,7 +165,7 @@ export const KIT_PARTICLES: Kit = {
 export const KIT_CLUSTERS: Kit = {
   concepts: [
     c(
-      'WERKWOORDCLUSTERS',
+      'VERB CLUSTERS',
       'Had moeten zeggen',
       'In a cluster, the past participle comes first and the infinitives at the end: Ik had het moeten zeggen.',
       {
@@ -183,7 +183,7 @@ export const KIT_CLUSTERS: Kit = {
       { check: chk('Wat is goed?', ['Ik had het moeten zeggen.', 'Ik had moeten het zeggen.'], 0) },
     ),
     c(
-      'DUBBELE INFINITIEF',
+      'DOUBLE INFINITIVE',
       'Heeft niet kunnen komen',
       'With hebben + modal + infinitive you get two infinitives: Hij heeft niet kunnen komen (not "gekund").',
       {
@@ -247,8 +247,8 @@ export const KIT_CLUSTERS: Kit = {
 export const KIT_CONTRACTIONS: Kit = {
   concepts: [
     c(
-      'SPREEKTAAL',
-      'Kortere woorden in series',
+      'SPOKEN LANGUAGE',
+      'Shorter words in a row',
       'In spoken language, words become shorter: het → \'t, er → d\'r, eens → \'s, even → effe. You hear them often in Dutch series.',
       {
         type: 'contrast_card',
@@ -261,7 +261,7 @@ export const KIT_CONTRACTIONS: Kit = {
       { check: chk("Wat betekent 'Wat dacht je d'rvan?'", ['Wat denk je ervan?', 'Wat doe je ervan?'], 0) },
     ),
     c(
-      'BROKJES',
+      'CHUNKS',
       '\'k heb, \'t, effe, zeg maar',
       'Learn these chunks as a single sound: \'k heb = ik heb, \'t = het, effe = even, zeg maar = als het ware, d\'r = er.',
       {

@@ -124,7 +124,7 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
     if (busy || !dict.trim()) return;
     setBusy(true);
     if (answersMatch(dict, lesson.listening.dictation.audioText)) {
-      await api.correct(`Goed gehoord: ${lesson.listening.dictation.audioText}`, 10);
+      await api.correct(`Well heard: ${lesson.listening.dictation.audioText}`, 10);
       setBusy(false);
       gotoNext();
     } else {
@@ -133,7 +133,7 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
       if (tries === 1) {
         await api.recordError({
           tag: 'luisteren',
-          prompt: `Dictee: ${lesson.listening.dictation.hint}`,
+          prompt: `Dictation: ${lesson.listening.dictation.hint}`,
           userAnswer: dict,
           correction: lesson.listening.dictation.audioText,
           day,
@@ -141,8 +141,8 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
       }
       setBusy(false);
       await api.wrong({
-        title: 'Bijna!',
-        message: tries >= 2 ? 'Tip: luister op 0.75x en let op de woordvolgorde.' : 'Beluister de zin nog eens en probeer opnieuw.',
+        title: 'Almost!',
+        message: tries >= 2 ? 'Tip: listen at 0.75x and watch the word order.' : 'Listen to the sentence again and try again.',
         correction: lesson.listening.dictation.audioText,
       });
       setDict('');
@@ -155,12 +155,12 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
     const q = lesson.listening.gistQuestion;
     setBusy(true);
     if (i === q.answerIndex) {
-      await api.correct(q.translation ? `Goed! ${q.translation}` : 'Goed verstaan!', 10);
+      await api.correct(q.translation ? `Good! ${q.translation}` : 'Well understood!', 10);
       setBusy(false);
       gotoNext();
     } else {
       setGistWrong(i);
-      await api.wrong({ title: 'Bijna!', message: 'Luister nog eens blind. Waar gaat het gesprek over?', correction: `Het juiste antwoord is: ${q.options[q.answerIndex]}` });
+      await api.wrong({ title: 'Almost!', message: 'Listen again without the text. What is the conversation about?', correction: `The right answer is: ${q.options[q.answerIndex]}` });
       setGistWrong(null);
       setBusy(false);
     }
@@ -174,11 +174,11 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
     setPairPicked(side);
     setBusy(true);
     if (side === step.target) {
-      await api.correct(`Ja! "${target}" (${step.target === 'a' ? pair.enA : pair.enB})`, 10);
+      await api.correct(`Yes! "${target}" (${step.target === 'a' ? pair.enA : pair.enB})`, 10);
       setBusy(false);
       gotoNext();
     } else {
-      await api.wrong({ title: 'Bijna!', message: 'Luister nog eens goed naar de klinker.', correction: `Je hoorde "${target}" (${step.target === 'a' ? pair.enA : pair.enB})` });
+      await api.wrong({ title: 'Almost!', message: 'Listen carefully to the vowel again.', correction: `You heard "${target}" (${step.target === 'a' ? pair.enA : pair.enB})` });
       setBusy(false);
       setPairPicked(null);
     }
@@ -192,12 +192,12 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
     const ok = a.length > 8 && (a.includes(b) || b.includes(a));
     setBusy(true);
     if (ok) {
-      await api.correct('Precies! Dat is het bewijs.', 10);
+      await api.correct('Exactly! That is the evidence.', 10);
       setBusy(false);
       gotoNext();
     } else {
       setEvidenceWrong(sentence);
-      await api.wrong({ title: 'Bijna!', message: 'Die zin bewijst het antwoord niet.', correction: 'Zoek de zin met de kernwoorden van de vraag.' });
+      await api.wrong({ title: 'Almost!', message: 'That sentence does not prove the answer.', correction: 'Find the sentence with the key words from the question.' });
       setBusy(false);
       setEvidenceWrong(null);
     }
@@ -208,12 +208,12 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
     const check = lesson.reading.checks[step.index];
     setBusy(true);
     if (option.toLowerCase() === check.answer.toLowerCase()) {
-      await api.correct(`${check.options.length > 2 ? 'Goed gekozen!' : 'Goed!'} ${check.options.length > 2 ? `"${option}" past hier.` : ''}`.trim(), 10);
+      await api.correct(`${check.options.length > 2 ? 'Good choice!' : 'Good!'} ${check.options.length > 2 ? `"${option}" fits here.` : ''}`.trim(), 10);
       setBusy(false);
       gotoNext();
     } else {
       setClozeWrong(option);
-      await api.wrong({ title: 'Bijna!', message: 'Kijk naar de betekenis en de woordvolgorde.', correction: `Het juiste woord is: ${check.answer}` });
+      await api.wrong({ title: 'Almost!', message: 'Look at the meaning and the word order.', correction: `The right word is: ${check.answer}` });
       setClozeWrong(null);
       setBusy(false);
     }
@@ -223,13 +223,13 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
     switch (step.kind) {
       case 'listen':
       case 'gist':
-        return { icon: <Headphones size={14} />, label: 'Luisteren • blind eerst' };
+        return { icon: <Headphones size={14} />, label: 'Listening • blind first' };
       case 'dictation':
-        return { icon: <PenLine size={14} />, label: 'Luisteren • dictee' };
+        return { icon: <PenLine size={14} />, label: 'Listening • dictation' };
       case 'pairs':
-        return { icon: <Ear size={14} />, label: 'Luisteren • klankparen' };
+        return { icon: <Ear size={14} />, label: 'Listening • sound pairs' };
       default:
-        return { icon: <BookOpen size={14} />, label: 'Lezen • begrijpen' };
+        return { icon: <BookOpen size={14} />, label: 'Reading • understand' };
     }
   })();
 
@@ -250,7 +250,7 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
           />
           <div className="mt-3">
             <ChunkyButton full size="lg" color="green" onClick={gotoNext}>
-              Verder naar de vraag
+              Continue to the question
             </ChunkyButton>
           </div>
         </div>
@@ -274,7 +274,7 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
             onClick={() => void speakDutch(lesson.listening.script.map((l) => l.text).join(' '), { rate: 0.9 })}
             className="mt-3 inline-flex items-center gap-1.5 rounded-full border-2 border-line bg-surface2 px-3 py-1.5 text-xs font-extrabold text-brandSky"
           >
-            <Volume2 size={14} /> Luister nog eens (zonder tekst)
+            <Volume2 size={14} /> Listen again (no text)
           </button>
         </div>
       )}
@@ -282,11 +282,11 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
       {/* STEP: dictation */}
       {step.kind === 'dictation' && (
         <div className="rounded-3xl border-2 border-line bg-surface p-4">
-          <p className="text-[11px] font-black uppercase tracking-wide text-muted">Dictee • typ wat je hoort</p>
+          <p className="text-[11px] font-black uppercase tracking-wide text-muted">Dictation • type what you hear</p>
           <p className="mt-1 text-sm font-bold text-ink">{lesson.listening.dictation.hint}</p>
           <div className="mt-3 flex items-center gap-2">
             <ChunkyButton size="md" color="sky" icon={<Volume2 size={16} />} onClick={playDictation}>
-              Hoor de zin
+              Hear the sentence
             </ChunkyButton>
             <ChunkyButton size="md" color="white" onClick={() => void speakDutch(lesson.listening.dictation.audioText, { rate: 0.75 })}>
               0.75x
@@ -299,7 +299,7 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
             onKeyDown={(e) => {
               if (e.key === 'Enter') void checkDictation();
             }}
-            placeholder="Typ de zin in het Nederlands…"
+            placeholder="Type the sentence in Dutch…"
             className="mt-3 w-full rounded-2xl border-2 border-line bg-surface2 px-3 py-3 text-base font-bold text-ink outline-none placeholder:text-muted focus:border-brandSky"
             autoCapitalize="none"
             autoCorrect="off"
@@ -307,7 +307,7 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
           />
           <div className="mt-3">
             <ChunkyButton full size="lg" color="green" disabled={!dict.trim() || busy} onClick={() => void checkDictation()}>
-              Controleer
+              Check
             </ChunkyButton>
           </div>
         </div>
@@ -320,12 +320,12 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
         const targetWord = step.target === 'a' ? pair.a : pair.b;
         return (
           <div className="rounded-3xl border-2 border-line bg-surface p-4 text-center">
-            <p className="text-[11px] font-black uppercase tracking-wide text-muted">Klankparen • welk woord hoor je?</p>
+            <p className="text-[11px] font-black uppercase tracking-wide text-muted">Sound pairs • which word do you hear?</p>
             <button
               type="button"
               onClick={() => void speakDutch(targetWord, { rate: 0.78 })}
               className="press3d mx-auto mt-3 flex h-16 w-16 items-center justify-center rounded-full border-2 border-brandSkyDark bg-brandSky text-white"
-              aria-label="Speel het woord"
+              aria-label="Play the word"
             >
               <Volume2 size={28} />
             </button>
@@ -342,7 +342,7 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
                 </WordTile3D>
               ))}
             </div>
-            <p className="mt-2 text-[11px] font-bold text-muted">Tik op de luidspreker om (opnieuw) te luisteren.</p>
+            <p className="mt-2 text-[11px] font-bold text-muted">Tap the speaker to listen (again).</p>
           </div>
         );
       })()}
@@ -350,7 +350,7 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
       {/* STEP: reading with tap-to-peek */}
       {step.kind === 'read' && (
         <div className="rounded-3xl border-2 border-line bg-surface p-4">
-          <p className="text-[11px] font-black uppercase tracking-wide text-brandOrange">Lezen</p>
+          <p className="text-[11px] font-black uppercase tracking-wide text-brandOrange">Reading</p>
           <h3 className="mt-0.5 text-xl font-black text-ink">{lesson.reading.title}</h3>
           {popover && (
             <div className="mt-2 flex items-start gap-2 rounded-2xl border-2 border-brandOrange/50 bg-orange-50 px-3 py-2 dark:bg-orange-500/15">
@@ -361,9 +361,9 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
                 </p>
                 {popover.en && <p className="text-xs font-bold text-ink/80">EN: {popover.en}</p>}
                 {englishHint(popover.ar) && <p className="text-xs font-bold text-ink/70">{englishHint(popover.ar)}</p>}
-                {!popover.en && !popover.ar && <p className="text-xs font-bold text-muted">Staat niet in de woordenlijst. Luister en raad uit de context.</p>}
+                {!popover.en && !popover.ar && <p className="text-xs font-bold text-muted">Not in the word list. Listen and guess from the context.</p>}
               </div>
-              <button type="button" aria-label="Sluiten" onClick={() => setPopover(null)} className="rounded-full p-1 text-muted hover:bg-line">
+              <button type="button" aria-label="Close" onClick={() => setPopover(null)} className="rounded-full p-1 text-muted hover:bg-line">
                 <X size={14} />
               </button>
             </div>
@@ -388,10 +388,10 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
               </span>
             ))}
           </p>
-          <p className="mt-2 text-[11px] font-bold text-muted">Tik op moeilijke woorden voor de vertaling + audio.</p>
+          <p className="mt-2 text-[11px] font-bold text-muted">Tap difficult words for the translation + audio.</p>
           <div className="mt-3">
             <ChunkyButton full size="lg" color="green" onClick={gotoNext}>
-              Verder naar de vraag
+              Continue to the question
             </ChunkyButton>
           </div>
         </div>
@@ -400,9 +400,9 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
       {/* STEP: evidence highlight */}
       {step.kind === 'evidence' && (
         <div className="rounded-3xl border-2 border-line bg-surface p-4">
-          <p className="text-[11px] font-black uppercase tracking-wide text-brandOrange">Bewijs zoeken</p>
+          <p className="text-[11px] font-black uppercase tracking-wide text-brandOrange">Find the evidence</p>
           <p className="mt-1 text-lg font-black text-ink">{lesson.reading.gistQuestion.question}</p>
-          <p className="mt-1 text-xs font-bold text-muted">Tik op de zin uit de tekst die het antwoord bewijst.</p>
+          <p className="mt-1 text-xs font-bold text-muted">Tap the sentence from the text that proves the answer.</p>
           <div className="mt-3 space-y-2">
             {sentences.map((s, i) => (
               <button
@@ -427,7 +427,7 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
         if (!check) return null;
         return (
           <div className="rounded-3xl border-2 border-line bg-surface p-4">
-            <p className="text-[11px] font-black uppercase tracking-wide text-brandOrange">Kies het juiste woord</p>
+            <p className="text-[11px] font-black uppercase tracking-wide text-brandOrange">Choose the right word</p>
             <p className="mt-2 text-lg font-bold leading-relaxed text-ink">
               {check.before}{' '}
               <span className={`inline-block min-w-[64px] rounded-xl border-2 border-dashed px-3 py-0.5 text-center font-black ${clozeWrong ? 'border-brandRed text-brandRed' : 'border-brandPurple text-brandPurple'}`}>
@@ -447,7 +447,7 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
       })()}
 
       <div className="flex items-center justify-center gap-1.5 text-[11px] font-bold text-muted">
-        <CheckCircle2 size={12} /> Tik op woorden voor uitleg. Je kunt altijd opnieuw luisteren.
+        <CheckCircle2 size={12} /> Tap words for an explanation. You can always listen again.
       </div>
     </div>
   );

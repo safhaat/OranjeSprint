@@ -102,7 +102,7 @@ function PhaseSection({
                 <button
                   type="button"
                   onClick={() => onNodeClick(d.day)}
-                  aria-label={`Dag ${d.day}: ${d.title}${isDone ? ' (voltooid)' : isLocked ? ' (vergrendeld)' : ''}`}
+                  aria-label={`Day ${d.day}: ${d.title}${isDone ? ' (done)' : isLocked ? ' (locked)' : ''}`}
                   className={[
                     'press3d relative flex h-[76px] w-[76px] items-center justify-center rounded-full border-2',
                     isActive
@@ -143,7 +143,7 @@ function PhaseSection({
                 </button>
 
                 <p className={`mt-1.5 text-center text-[11px] font-black leading-tight ${isActive ? 'text-brandOrange' : isLocked ? 'text-muted' : 'text-ink'}`}>
-                  Dag {d.day}
+                  Day {d.day}
                 </p>
                 {(isActive || isMilestone) && (
                   <p className="mt-0.5 line-clamp-2 max-w-[120px] text-center text-[10px] font-bold leading-tight text-muted">{d.title}</p>
@@ -181,14 +181,14 @@ export function HomePath({ onStart }: HomePathProps) {
     feedback.unlock();
     if (day > activeDay) {
       feedback.tap();
-      setToast(`Voltooi eerst Dag ${activeDay} om verder te gaan.`);
+      setToast(`Finish Day ${activeDay} first to continue.`);
       return;
     }
     onStart(day, 'full');
   };
 
   const dailyDue = profile.dueCount;
-  const newCapNote = activeDay <= 5 ? '40-50 cognaten' : 'max 25 nieuwe woorden';
+  const newCapNote = activeDay <= 5 ? '40-50 cognates' : 'max 25 new words';
 
   return (
     <div className="mx-auto w-full max-w-md px-4 pb-28 pt-3">
@@ -198,16 +198,16 @@ export function HomePath({ onStart }: HomePathProps) {
         {allDone ? (
           <>
             <p className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wide text-amber-800 dark:bg-amber-500/20 dark:text-amber-100">
-              <Trophy size={13} /> 90/90 voltooid
+              <Trophy size={13} /> 90/90 complete
             </p>
-            <h1 className="mt-2 text-2xl font-black leading-tight text-ink">Alle 90 dagen klaar!</h1>
-            <p className="mt-1 text-sm font-bold text-muted">Je hebt de hele OranjeSprint uitgespeeld. Blijf je FSRS-kaarten herhalen en herhaal dagen voor extra spreekritme.</p>
+            <h1 className="mt-2 text-2xl font-black leading-tight text-ink">All 90 days done!</h1>
+            <p className="mt-1 text-sm font-bold text-muted">You finished the whole OranjeSprint. Keep reviewing your FSRS cards and repeat days for extra speaking practice.</p>
             <div className="mt-4 flex gap-2">
               <ChunkyButton full color="orange" icon={<Timer size={16} />} onClick={() => onStart(90, 'rescue')}>
-                5-min Redding
+                5-min Rescue
               </ChunkyButton>
               <ChunkyButton full color="green" icon={<Play size={16} />} onClick={() => onStart(90, 'full')}>
-                Herhaal Dag 90
+                Repeat Day 90
               </ChunkyButton>
             </div>
           </>
@@ -215,7 +215,7 @@ export function HomePath({ onStart }: HomePathProps) {
           <>
             <div className="flex items-center justify-between gap-2">
               <p className="text-[11px] font-black uppercase tracking-wider text-brandOrange">
-                Dag {activePlan.day} van 90 • Fase {activePlan.phase}
+                Day {activePlan.day} of 90 • Phase {activePlan.phase}
               </p>
               <span className="rounded-full bg-brandSky/15 px-2 py-0.5 text-[10px] font-black uppercase tracking-wide text-brandSky">{activePlan.cefr}</span>
             </div>
@@ -226,10 +226,10 @@ export function HomePath({ onStart }: HomePathProps) {
 
             <div className="mt-3.5">
               <ChunkyButton full size="lg" color="green" icon={<Play size={20} />} onClick={() => onStart(activePlan.day, 'full')}>
-                Start dag {activePlan.day}
+                Start Day {activePlan.day}
               </ChunkyButton>
               <p className="mt-1.5 text-center text-[11px] font-bold text-muted">
-                ± 60 min • {dailyDue > 0 ? `${dailyDue} herhalingen klaar` : 'geen herhalingen open'} • {newCapNote}
+                ± 60 min • {dailyDue > 0 ? `${dailyDue} reviews ready` : 'no reviews due'} • {newCapNote}
               </p>
             </div>
 
@@ -238,20 +238,20 @@ export function HomePath({ onStart }: HomePathProps) {
               onClick={() => onStart(activePlan.day, 'rescue')}
               className="press3d mt-2 flex w-full items-center justify-center gap-1.5 rounded-2xl border-2 border-brandOrangeDark bg-brandOrange/10 px-3 py-2 text-xs font-black text-brandOrangeDark dark:bg-brandOrange/15 dark:text-orange-200"
             >
-              <Timer size={14} /> Geen tijd? 5-min Redding
+              <Timer size={14} /> No time? 5-min Rescue
             </button>
 
             <div className="mt-3 flex items-center gap-2.5 border-t-2 border-line pt-3">
               <ToneRing value={Math.min(1, profile.knownWords / 2500)} size={34} stroke={5} />
               <p className="text-xs font-black text-ink">
-                {profile.knownWords.toLocaleString('nl-NL')} / 2.500 woorden actief
+                {profile.knownWords.toLocaleString('en-US')} / 2,500 words active
               </p>
             </div>
           </>
         ) : (
           <div className="flex flex-col items-center gap-2 py-8 text-center">
             <div className="h-8 w-8 animate-spin rounded-full border-4 border-line border-t-brandOrange" />
-            <p className="text-sm font-bold text-muted">Profiel laden…</p>
+            <p className="text-sm font-bold text-muted">Loading profile…</p>
           </div>
         )}
       </section>

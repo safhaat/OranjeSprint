@@ -4,8 +4,8 @@ import { c, chk, tok, type Kit } from './kitTypes';
 export const KIT_ER: Kit = {
   concepts: [
     c(
-      'ER IS / ER ZIJN',
-      'Er wijst op iets dat bestaat',
+      'THERE IS / THERE ARE',
+      'Er points to something that exists',
       'Er is + singular, er zijn + plural. Use it when something exists or is somewhere: Er is een kat in de tuin.',
       {
         type: 'token_sentence',
@@ -15,7 +15,7 @@ export const KIT_ER: Kit = {
       { check: chk('Wat is goed?', ['Er is drie stoelen.', 'Er zijn drie stoelen.'], 1) },
     ),
     c(
-      'ER + VOORZETSEL',
+      'ER + PREPOSITION',
       'Ervoor, eraan, erop',
       'A thing after a preposition? Make it er + preposition: erover, eraan, erop, ermee. For people, use over hem / aan haar.',
       {
@@ -81,8 +81,8 @@ export const KIT_ER: Kit = {
 export const KIT_RELATIVE: Kit = {
   concepts: [
     c(
-      'RELATIEVE BIJZIN',
-      'Die, dat of wat?',
+      'RELATIVE CLAUSE',
+      'Die, dat or wat?',
       'De-words → die. Het-words → dat. After alles, iets, niets, and veel → wat. The verb is at the end of the subordinate clause.',
       {
         type: 'token_sentence',
@@ -159,8 +159,8 @@ export const KIT_RELATIVE: Kit = {
 export const KIT_PASSIVE: Kit = {
   concepts: [
     c(
-      'PASSIEF',
-      'Worden = proces, zijn = resultaat',
+      'PASSIVE',
+      'Worden = process, zijn = result',
       'Worden describes what is happening: Het huis wordt gebouwd. Zijn describes the result: Het huis is gebouwd.',
       {
         type: 'token_sentence',
@@ -170,8 +170,8 @@ export const KIT_PASSIVE: Kit = {
       { ruleEnHint: 'Worden = process, zijn = result.', check: chk('Wat is goed als het ELKE WEEK gebeurt?', ['Het huis wordt elke week schoongemaakt.', 'Het huis is elke week schoongemaakt.'], 0) },
     ),
     c(
-      'DOOR WIE?',
-      'De handeling staat centraal',
+      'BY WHOM?',
+      'The action takes center stage',
       'The emphasis is on the action, not the person. Who does it? Use "door": De deur wordt door de monteur gemaakt.',
       {
         type: 'contrast_card',
@@ -237,7 +237,7 @@ export const KIT_INFINITIVE: Kit = {
   concepts: [
     c(
       'OM ... TE',
-      'Waarom doe je het?',
+      'Why do you do it?',
       'Use om ... te + infinitive for a goal: Ik ga naar de winkel om brood te kopen. "Te" comes directly before the full verb.',
       {
         type: 'formula_pills',
@@ -253,7 +253,7 @@ export const KIT_INFINITIVE: Kit = {
     ),
     c(
       'ZITTEN / STAAN / LIGGEN TE',
-      'Nu bezig zijn',
+      'Being busy right now',
       'Dutch uses zitten, staan or liggen + te + infinitief for "to be doing something": Hij zit te lezen.',
       {
         type: 'token_sentence',
@@ -316,7 +316,7 @@ export const KIT_ZOU_REFLEXIVE: Kit = {
   concepts: [
     c(
       'ZOU / ZOUDEN',
-      'Beleefd en hypothetisch',
+      'Polite and hypothetical',
       'Zou makes a question polite: Zou u mij kunnen helpen? It also describes something that isn\'t real: Als ik rijk was, zou ik reizen.',
       {
         type: 'formula_pills',
@@ -331,7 +331,7 @@ export const KIT_ZOU_REFLEXIVE: Kit = {
       { check: chk('Welke zin is het meest beleefd?', ['Help me!', 'Kun je me helpen?', 'Zou u mij kunnen helpen?'], 2) },
     ),
     c(
-      'REFLEXIEVE WERKWOORDEN',
+      'REFLEXIVE VERBS',
       'Voelen, vergissen, herinneren',
       'Some verbs have a reflexive word: ik voel me, jij voelt je, hij voelt zich, wij voelen ons. Learn the word along with it.',
       {

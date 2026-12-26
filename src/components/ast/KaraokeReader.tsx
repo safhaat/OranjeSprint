@@ -175,7 +175,7 @@ export function KaraokeReader({ lines, vocab = [], blindDefault = false, allowBl
             onClick={() => void playFrom(activeLine ?? 0)}
             className="press3d inline-flex items-center gap-1.5 rounded-xl border-2 border-duolingoDark bg-duolingo px-3 py-1.5 text-xs font-black text-white"
           >
-            {activeLine !== null ? <RotateCcw size={14} /> : <Play size={14} />} {activeLine !== null ? 'OPNIEUW' : 'LUISTER'}
+            {activeLine !== null ? <RotateCcw size={14} /> : <Play size={14} />} {activeLine !== null ? 'REPLAY' : 'LISTEN'}
           </button>
         )}
         <div className="inline-flex overflow-hidden rounded-xl border-2 border-line">
@@ -199,7 +199,7 @@ export function KaraokeReader({ lines, vocab = [], blindDefault = false, allowBl
             }`}
           >
             {blind ? <EyeOff size={14} /> : <Eye size={14} />}
-            {blind ? 'BLIND' : 'TEKST'}
+            {blind ? 'BLIND' : 'TEXT'}
           </button>
         )}
         <button
@@ -225,9 +225,9 @@ export function KaraokeReader({ lines, vocab = [], blindDefault = false, allowBl
             </p>
             {popover.en && <p className="text-xs font-bold text-ink/80">EN: {popover.en}</p>}
             {englishHint(popover.ar) && <p className="text-xs font-bold text-ink/70">{englishHint(popover.ar)}</p>}
-            {!popover.en && !popover.ar && <p className="text-xs font-bold text-muted">Nog geen vertaling in de woordlijst. Tik en luister goed.</p>}
+            {!popover.en && !popover.ar && <p className="text-xs font-bold text-muted">No translation in the word list yet. Tap and listen closely.</p>}
           </div>
-          <button type="button" aria-label="Sluiten" onClick={() => setPopover(null)} className="rounded-full p-1 text-muted hover:bg-line">
+          <button type="button" aria-label="Close" onClick={() => setPopover(null)} className="rounded-full p-1 text-muted hover:bg-line">
             <X size={14} />
           </button>
         </div>
@@ -237,16 +237,16 @@ export function KaraokeReader({ lines, vocab = [], blindDefault = false, allowBl
       {blind ? (
         <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-line bg-surface2 px-4 py-7 text-center">
           <Ear size={34} className="text-brandPurple" />
-          <p className="text-sm font-extrabold text-ink">Blind luisteren</p>
+          <p className="text-sm font-extrabold text-ink">Blind listening</p>
           <p className="max-w-xs text-xs font-bold text-muted">
-            Druk op LUISTER en luister eerst zonder tekst. Hoeveel woorden herken je? Zet daarna de tekst aan.
+            Press LISTEN and listen first without text. How many words do you recognise? Then turn on the text.
           </p>
           <button
             type="button"
             onClick={() => setBlind(false)}
             className="press3d inline-flex items-center gap-1.5 rounded-xl border-2 border-line bg-surface px-3 py-1.5 text-xs font-black text-ink"
           >
-            <Eye size={14} /> TOON TEKST
+            <Eye size={14} /> SHOW TEXT
           </button>
         </div>
       ) : (
@@ -270,7 +270,7 @@ export function KaraokeReader({ lines, vocab = [], blindDefault = false, allowBl
                   )}
                   <button
                     type="button"
-                    aria-label="Lees deze zin voor"
+                    aria-label="Read this sentence aloud"
                     onClick={() => playSingle(li)}
                     className="rounded-full p-1 text-muted hover:text-brandSky"
                   >
@@ -296,7 +296,7 @@ export function KaraokeReader({ lines, vocab = [], blindDefault = false, allowBl
               </div>
             );
           })}
-          <p className="pt-1 text-center text-[11px] font-bold text-muted">Tik op een woord voor de vertaling en het geluid.</p>
+          <p className="pt-1 text-center text-[11px] font-bold text-muted">Tap a word for the translation and audio.</p>
         </div>
       )}
     </div>

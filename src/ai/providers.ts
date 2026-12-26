@@ -57,7 +57,7 @@ async function withTimeout<T>(run: (signal: AbortSignal) => Promise<T>, ms = 600
 
 async function callGemini(system: string, user: string, json: boolean, signal: AbortSignal): Promise<string> {
   const { geminiKey, geminiModel } = keys();
-  if (!geminiKey) throw new Error('Geen Gemini-sleutel.');
+  if (!geminiKey) throw new Error('No Gemini key.');
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(geminiModel)}:generateContent`;
   const res = await fetch(url, {
     method: 'POST',
@@ -84,14 +84,14 @@ async function callGemini(system: string, user: string, json: boolean, signal: A
   };
   const text = (data.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? '').join('');
   if (!text.trim()) {
-    throw new Error(`Gemini gaf geen tekst${data.promptFeedback?.blockReason ? ` (${data.promptFeedback.blockReason})` : ''}.`);
+    throw new Error(`Gemini returned no text${data.promptFeedback?.blockReason ? ` (${data.promptFeedback.blockReason})` : ''}.`);
   }
   return text;
 }
 
 async function callGroq(system: string, user: string, json: boolean, signal: AbortSignal): Promise<string> {
   const { groqKey, groqModel } = keys();
-  if (!groqKey) throw new Error('Geen Groq-sleutel.');
+  if (!groqKey) throw new Error('No Groq key.');
   const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
     method: 'POST',
     signal,
@@ -113,7 +113,7 @@ async function callGroq(system: string, user: string, json: boolean, signal: Abo
   }
   const data = (await res.json()) as { choices?: { message?: { content?: string } }[] };
   const text = data.choices?.[0]?.message?.content ?? '';
-  if (!text.trim()) throw new Error('Groq gaf geen tekst.');
+  if (!text.trim()) throw new Error('Groq returned no text.');
   return text;
 }
 
@@ -137,11 +137,11 @@ export async function callLlm(system: string, user: string, json = true): Promis
       errors.push(e instanceof Error ? e.message : String(e));
     }
   }
-  throw new Error(errors.length ? errors.join(' | ') : 'Geen API-sleutel ingesteld.');
+  throw new Error(errors.length ? errors.join(' | ') : 'No API key set.');
 }
 
-// v3: lessons cached before the hint rewrite are rebuilt (pronunciation-only hints).
-const cacheId = (day: number) => `v3:day:${day}`;
+// v4: lessons cached before the English UI rewrite are rebuilt (English badges, headlines and labels).
+const cacheId = (day: number) => `v4:day:${day}`;
 
 /** Load a lesson: cache -> AI (if keys) -> authored/offline fallback. Always resolves. */
 export async function generateLesson(day: number, opts: { force?: boolean } = {}): Promise<LessonResult> {
@@ -178,7 +178,7 @@ export async function generateLesson(day: number, opts: { force?: boolean } = {}
       return {
         lesson: offline,
         source: 'offline',
-        warning: `AI-les mislukt (${e instanceof Error ? e.message : 'onbekende fout'}). De offline les wordt gebruikt.`,
+        warning: `AI lesson failed (${e instanceof Error ? e.message : 'unknown error'}). The offline lesson is used.`,
       };
     }
   }
@@ -260,14 +260,14 @@ export async function testProvider(provider: 'gemini' | 'groq'): Promise<{ ok: b
   const k = keys();
   try {
     if (provider === 'gemini') {
-      if (!k.geminiKey) return { ok: false, message: 'Vul eerst een Gemini-sleutel in.' };
-      const text = await withTimeout((signal) => callGemini('Antwoord alleen met het woord OK.', 'Zeg OK.', false, signal), 20000);
-      return { ok: true, message: `Gemini werkt: ${text.trim().slice(0, 40)}` };
+      if (!k.geminiKey) return { ok: false, message: 'Enter a Gemini key first.' };
+      const text = await withTimeout((signal) => callGemini('Reply with only the word OK.', 'Say OK.', false, signal), 20000);
+      return { ok: true, message: `Gemini works: ${text.trim().slice(0, 40)}` };
     }
-    if (!k.groqKey) return { ok: false, message: 'Vul eerst een Groq-sleutel in.' };
-    const text = await withTimeout((signal) => callGroq('Antwoord alleen met het woord OK.', 'Zeg OK.', false, signal), 20000);
-    return { ok: true, message: `Groq werkt: ${text.trim().slice(0, 40)}` };
+    if (!k.groqKey) return { ok: false, message: 'Enter a Groq key first.' };
+    const text = await withTimeout((signal) => callGroq('Reply with only the word OK.', 'Say OK.', false, signal), 20000);
+    return { ok: true, message: `Groq works: ${text.trim().slice(0, 40)}` };
   } catch (e) {
-    return { ok: false, message: e instanceof Error ? e.message : 'Onbekende fout.' };
+    return { ok: false, message: e instanceof Error ? e.message : 'Unknown error.' };
   }
 }

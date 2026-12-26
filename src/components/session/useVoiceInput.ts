@@ -24,10 +24,10 @@ export interface VoiceInputApi {
 
 function errText(e: unknown): string {
   if (e instanceof Error) {
-    if (/NotAllowedError|Permission/i.test(e.name + e.message)) return 'Geen microfoontoestemming. Sta microfoon toe in je browser.';
+    if (/NotAllowedError|Permission/i.test(e.name + e.message)) return 'No microphone permission. Allow the microphone in your browser.';
     return e.message;
   }
-  return 'Opnemen mislukt.';
+  return 'Recording failed.';
 }
 
 /** Mic input abstraction: Groq Whisper (MediaRecorder) -> browser SpeechRecognition -> manual typing. */
@@ -64,7 +64,7 @@ export function useVoiceInput(): VoiceInputApi {
       setRecording(true);
       try {
         const text = await listenOnceBrowser('nl-NL');
-        if (aliveRef.current) setError(text ? null : 'Niets gehoord. Probeer het opnieuw.');
+        if (aliveRef.current) setError(text ? null : 'Nothing heard. Try again.');
       } catch (e) {
         if (aliveRef.current) setError(errText(e));
       } finally {
@@ -87,16 +87,16 @@ export function useVoiceInput(): VoiceInputApi {
       try {
         const blob = await rec.stop();
         if (!blob) {
-          setError('Geen audio opgenomen.');
+          setError('No audio recorded.');
           return null;
         }
         const key = loadSettings().groqKey.trim();
         if (!key) {
-          setError('Geen Groq-sleutel ingesteld.');
+          setError('No Groq key set.');
           return null;
         }
         const text = await transcribeGroq(blob, key);
-        if (!text) setError('Niets herkend. Spreek iets duidelijker.');
+        if (!text) setError('Nothing recognised. Speak a little more clearly.');
         return text || null;
       } catch (e) {
         setError(errText(e));
@@ -106,7 +106,7 @@ export function useVoiceInput(): VoiceInputApi {
       }
     }
     // browser mode: start() is already listening live and shows the transcript via start()
-    setError('Spraakherkenning is al gestart.');
+    setError('Speech recognition has already started.');
     return null;
   }, [mode]);
 

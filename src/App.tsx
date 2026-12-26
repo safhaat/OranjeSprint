@@ -12,10 +12,10 @@ import { Insights } from './pages/Insights';
 type Tab = 'home' | 'arcade' | 'speak' | 'insights';
 
 const TABS: { id: Tab; label: string; icon: typeof Map }[] = [
-  { id: 'home', label: 'Pad', icon: Map },
+  { id: 'home', label: 'Path', icon: Map },
   { id: 'arcade', label: 'Arcade', icon: Gamepad2 },
-  { id: 'speak', label: 'Spreken', icon: Mic },
-  { id: 'insights', label: 'Inzichten', icon: BarChart3 },
+  { id: 'speak', label: 'Speak', icon: Mic },
+  { id: 'insights', label: 'Insights', icon: BarChart3 },
 ];
 
 function BrandMark() {
@@ -72,7 +72,7 @@ export default function App() {
                 <span className="block text-[18px] font-black tracking-tight text-ink">
                   Oranje<span className="text-brandOrange">Sprint</span>
                 </span>
-                <span className="mt-0.5 block text-[10px] font-extrabold uppercase tracking-[0.16em] text-muted">Nederlands • 90 dagen</span>
+                <span className="mt-0.5 block text-[10px] font-extrabold uppercase tracking-[0.16em] text-muted">Dutch • 90 days</span>
               </span>
             </button>
             <div className="flex items-center gap-1.5">
@@ -100,7 +100,7 @@ export default function App() {
           </div>
           {/* Path progress */}
           <div className="relative mx-auto w-full max-w-md px-4 pb-2">
-            <div className="h-1.5 overflow-hidden rounded-full bg-surface2" title={`${profile.completedDays}/90 dagen`}>
+            <div className="h-1.5 overflow-hidden rounded-full bg-surface2" title={`${profile.completedDays}/90 days`}>
               <motion.div
                 className="h-full rounded-full bg-gradient-to-r from-brandOrange via-amber-400 to-duolingo"
                 initial={false}

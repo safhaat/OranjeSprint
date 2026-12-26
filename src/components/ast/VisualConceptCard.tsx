@@ -45,16 +45,16 @@ function SwapSandbox({ screen, day, index }: { screen: ConceptScreen; day: numbe
     <div>
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <span className={`rounded-full border-2 px-3 py-1 text-xs font-black ${flipped ? 'border-brandPurple bg-purple-100 text-purple-800 dark:bg-purple-500/20 dark:text-purple-100' : 'border-brandSky bg-sky-100 text-sky-800 dark:bg-sky-500/20 dark:text-sky-100'}`}>
-          {flipped ? w.invertedLabel ?? 'Omgekeerd: tijd eerst' : w.baseLabel ?? 'Normaal: onderwerp eerst'}
+          {flipped ? w.invertedLabel ?? 'Reversed: time first' : w.baseLabel ?? 'Normal: subject first'}
         </span>
         <div className="flex items-center gap-2">
           <button
             type="button"
-            aria-label="Lees de zin voor"
+            aria-label="Read the sentence aloud"
             onClick={() => void speakDutch(ordered.map((t) => t.text).join(' '), { audioKey: key, rate: 0.9 })}
             className="inline-flex items-center gap-1 rounded-full border-2 border-line bg-surface px-3 py-1 text-xs font-extrabold text-brandSky active:scale-95"
           >
-            <Volume2 size={14} /> Hoor
+            <Volume2 size={14} /> Hear
           </button>
           <ChunkyButton
             size="sm"
@@ -65,7 +65,7 @@ function SwapSandbox({ screen, day, index }: { screen: ConceptScreen; day: numbe
               setTaps((t) => t + 1);
             }}
           >
-            Wissel!
+            Swap!
           </ChunkyButton>
         </div>
       </div>
@@ -82,7 +82,7 @@ function SwapSandbox({ screen, day, index }: { screen: ConceptScreen; day: numbe
         </motion.div>
       </AnimatePresence>
       <p className="mt-1 text-center text-xs font-bold text-muted">
-        {taps === 0 ? 'Tik op "Wissel!" om het werkwoord op plek 2 te zien blijven.' : 'Zie je het? Het werkwoord blijft op plek 2 staan.'}
+        {taps === 0 ? 'Tap "Swap!" to see the verb stay in position 2.' : 'See it? The verb stays in position 2.'}
       </p>
       <div className="mt-2">
         <TokenLegend compact />
@@ -103,8 +103,8 @@ function WidgetBody({ screen, day, index }: { screen: ConceptScreen; day: number
       return (
         <div>
           <div className="grid grid-cols-2 gap-2 text-center text-xs font-black uppercase tracking-wide">
-            <div className="rounded-xl bg-rose-100 px-2 py-1.5 text-rose-700 dark:bg-rose-500/20 dark:text-rose-200">{w.leftLabel ?? '❌ Fout'}</div>
-            <div className="rounded-xl bg-emerald-100 px-2 py-1.5 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-200">{w.rightLabel ?? '✅ Goed'}</div>
+            <div className="rounded-xl bg-rose-100 px-2 py-1.5 text-rose-700 dark:bg-rose-500/20 dark:text-rose-200">{w.leftLabel ?? '❌ Wrong'}</div>
+            <div className="rounded-xl bg-emerald-100 px-2 py-1.5 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-200">{w.rightLabel ?? '✅ Right'}</div>
           </div>
           <div className="mt-2 space-y-2">
             {w.rows.map((r, i) => (
@@ -200,7 +200,7 @@ function WidgetBody({ screen, day, index }: { screen: ConceptScreen; day: number
               })}
             </div>
           ))}
-          <p className="text-center text-xs font-bold text-muted">Tik op een woord om het te horen. Hoor je het verschil?</p>
+          <p className="text-center text-xs font-bold text-muted">Tap a word to hear it. Do you hear the difference?</p>
         </div>
       );
 
@@ -212,7 +212,7 @@ function WidgetBody({ screen, day, index }: { screen: ConceptScreen; day: number
   }
 }
 
-export function VisualConceptCard({ screen, day, index, api, onDone, doneLabel = 'Ik snap het' }: VisualConceptCardProps) {
+export function VisualConceptCard({ screen, day, index, api, onDone, doneLabel = 'Got it' }: VisualConceptCardProps) {
   const [wrongIdx, setWrongIdx] = useState<number | null>(null);
   const check = screen.check;
 
@@ -220,14 +220,14 @@ export function VisualConceptCard({ screen, day, index, api, onDone, doneLabel =
     if (!check) return;
     if (i === check.answerIndex) {
       setWrongIdx(null);
-      await api.correct(check.explanation ?? 'Goed gezien!', 10);
+      await api.correct(check.explanation ?? 'Well spotted!', 10);
       onDone();
     } else {
       setWrongIdx(i);
       await api.wrong({
-        title: 'Bijna!',
-        message: 'Kijk nog eens naar het plaatje en probeer opnieuw.',
-        correction: `Het juiste antwoord is: ${check.options[check.answerIndex]}`,
+        title: 'Almost!',
+        message: 'Look at the picture again and try again.',
+        correction: `The right answer is: ${check.options[check.answerIndex]}`,
       });
       setWrongIdx(null);
     }

@@ -31,7 +31,7 @@ export function SpotlightStage({ lesson, day, api, onComplete }: SpotlightStageP
     <div className="space-y-3">
       <div className="flex items-center justify-between text-xs font-black uppercase tracking-wide text-muted">
         <span className="inline-flex items-center gap-1.5">
-          <Lightbulb size={14} className="text-brandOrange" /> Visuele spotlight
+          <Lightbulb size={14} className="text-brandOrange" /> Visual spotlight
         </span>
         <span>
           {idx + 1} / {concepts.length}
@@ -48,7 +48,7 @@ export function SpotlightStage({ lesson, day, api, onComplete }: SpotlightStageP
         day={day}
         index={idx}
         api={api}
-        doneLabel={idx + 1 >= concepts.length ? 'Verder naar lezen & luisteren' : 'Volgende concept'}
+        doneLabel={idx + 1 >= concepts.length ? 'Continue to reading & listening' : 'Next concept'}
         onDone={() => {
           if (idx + 1 >= concepts.length) {
             api.setFraction(1);

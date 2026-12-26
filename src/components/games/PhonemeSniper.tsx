@@ -87,13 +87,13 @@ export function PhonemeSniper() {
         <h3 className="text-lg font-black text-ink">Phoneme Sniper</h3>
         <div className="mt-4 flex flex-col items-center gap-2 rounded-2xl border-2 border-line bg-surface2 px-4 py-6 text-center">
           <Ear size={36} className="text-brandSky" />
-          <p className="text-3xl font-black text-ink">{score} punten</p>
+          <p className="text-3xl font-black text-ink">{score} points</p>
           <p className="text-sm font-bold text-muted">
-            {correctCount} van {rounds.length} gehoord ({acc}%)
+            {correctCount} of {rounds.length} heard ({acc}%)
           </p>
           <div className="mt-2">
             <ChunkyButton color="sky" icon={<RotateCcw size={16} />} onClick={restart}>
-              Opnieuw
+              Again
             </ChunkyButton>
           </div>
         </div>
@@ -109,7 +109,7 @@ export function PhonemeSniper() {
       <div className="flex items-center justify-between">
         <div>
           <h3 className="text-lg font-black text-ink">Phoneme Sniper</h3>
-          <p className="text-xs font-bold text-muted">ui / eu / uu / oe • luister en kies het woord</p>
+          <p className="text-xs font-bold text-muted">ui / eu / uu / oe • listen and pick the word</p>
         </div>
         <span className="rounded-full bg-surface2 px-2.5 py-1 text-xs font-black text-ink">
           {round + 1}/{rounds.length}
@@ -124,11 +124,11 @@ export function PhonemeSniper() {
           type="button"
           onClick={playTarget}
           className="press3d inline-flex h-20 w-20 items-center justify-center rounded-full border-2 border-brandSkyDark bg-brandSky text-white"
-          aria-label="Speel het woord"
+          aria-label="Play the word"
         >
           <Volume2 size={34} />
         </button>
-        <p className="text-xs font-bold text-muted">Tik om te horen (0.8x). Je mag zo vaak luisteren als je wilt.</p>
+        <p className="text-xs font-bold text-muted">Tap to hear (0.8x). You can listen as often as you like.</p>
         <div className="grid w-full grid-cols-2 gap-3">
           {(['a', 'b'] as const).map((side) => {
             const word = side === 'a' ? pair.a : pair.b;
@@ -152,7 +152,7 @@ export function PhonemeSniper() {
                 className={`press3d rounded-2xl border-2 px-3 py-4 text-center ${cls}`}
               >
                 <span className="block text-2xl font-black">{word}</span>
-                <span className="block text-xs font-bold opacity-80">{picked !== null ? meaning : side === 'a' ? 'links' : 'rechts'}</span>
+                <span className="block text-xs font-bold opacity-80">{picked !== null ? meaning : side === 'a' ? 'left' : 'right'}</span>
               </button>
             );
           })}
@@ -167,7 +167,7 @@ export function PhonemeSniper() {
             </div>
             <div className="min-w-0 flex-1">
               <p className={`text-base font-black ${correct ? 'text-emerald-700 dark:text-emerald-200' : 'text-rose-700 dark:text-rose-200'}`}>
-                {correct ? `Goed gehoord: ${targetWord}` : `Het was "${targetWord}" (${current.target === 'a' ? pair.enA : pair.enB})`}
+                {correct ? `Good hearing: ${targetWord}` : `It was "${targetWord}" (${current.target === 'a' ? pair.enA : pair.enB})`}
               </p>
               <p className="mt-1 text-xs font-bold text-ink/80">
                 {pair.a} ({pair.enA}) vs. {pair.b} ({pair.enB})
@@ -180,7 +180,7 @@ export function PhonemeSniper() {
                 }}
                 className="mt-2 inline-flex items-center gap-1 rounded-full border-2 border-line bg-surface px-2.5 py-1 text-xs font-extrabold text-brandSky"
               >
-                <Volume2 size={13} /> Vergelijk beide
+                <Volume2 size={13} /> Compare both
               </button>
             </div>
           </div>
@@ -190,7 +190,7 @@ export function PhonemeSniper() {
       <div className="mt-3">
         {picked !== null ? (
           <ChunkyButton full color={correct ? 'green' : 'red'} icon={<ArrowRight size={16} />} onClick={next}>
-            {round + 1 >= rounds.length ? 'Klaar' : 'Volgende'}
+            {round + 1 >= rounds.length ? 'Done' : 'Next'}
           </ChunkyButton>
         ) : (
           <p className="text-center text-xs font-bold text-muted">

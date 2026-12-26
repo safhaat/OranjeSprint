@@ -78,7 +78,7 @@ export function VerbMagnet({ pool = SYNTAX_SURGERY_POOL }: { pool?: PoolItem[] }
       setStatus('wrong');
       setCombo(0);
       feedback.wrong();
-      setWrongMsg(`Juiste volgorde: ${item.correctOrder.join(' ')}`);
+      setWrongMsg(`Right order: ${item.correctOrder.join(' ')}`);
       window.setTimeout(() => {
         setAnswer([]);
         setStatus('idle');
@@ -93,13 +93,13 @@ export function VerbMagnet({ pool = SYNTAX_SURGERY_POOL }: { pool?: PoolItem[] }
         <h3 className="text-lg font-black text-ink">Verb Magnet</h3>
         <div className="mt-4 flex flex-col items-center gap-2 rounded-2xl border-2 border-line bg-surface2 px-4 py-6 text-center">
           <Sparkles size={36} className="text-brandPurple" />
-          <p className="text-3xl font-black text-ink">{score} punten</p>
+          <p className="text-3xl font-black text-ink">{score} points</p>
           <p className="text-sm font-bold text-muted">
-            {total} zinnen gerepareerd • beste reeks x{combo || 0}
+            {total} sentences fixed • best streak x{combo || 0}
           </p>
           <div className="mt-2">
             <ChunkyButton color="purple" icon={<RotateCcw size={16} />} onClick={restart}>
-              Opnieuw
+              Again
             </ChunkyButton>
           </div>
         </div>
@@ -112,7 +112,7 @@ export function VerbMagnet({ pool = SYNTAX_SURGERY_POOL }: { pool?: PoolItem[] }
       <div className="flex items-center justify-between">
         <div>
           <h3 className="text-lg font-black text-ink">Verb Magnet</h3>
-          <p className="text-xs font-bold text-muted">Syntax Surgery • zet de zin in de juiste volgorde</p>
+          <p className="text-xs font-bold text-muted">Syntax Surgery • put the sentence in the right order</p>
         </div>
         <span className="rounded-full bg-surface2 px-2.5 py-1 text-xs font-black text-ink">
           {round + 1}/{total}
@@ -120,7 +120,7 @@ export function VerbMagnet({ pool = SYNTAX_SURGERY_POOL }: { pool?: PoolItem[] }
       </div>
 
       <div className="mt-3 rounded-2xl bg-surface2 px-3 py-2">
-        <p className="text-[11px] font-black uppercase tracking-wide text-muted">Betekenis</p>
+        <p className="text-[11px] font-black uppercase tracking-wide text-muted">Meaning</p>
         <p className="text-sm font-extrabold text-ink">{item.translation}</p>
       </div>
 
@@ -134,7 +134,7 @@ export function VerbMagnet({ pool = SYNTAX_SURGERY_POOL }: { pool?: PoolItem[] }
               : 'border-line bg-surface'
         }`}
       >
-        {answer.length === 0 && <span className="px-1 text-sm font-bold text-muted">Tik hier de woorden in de goede volgorde…</span>}
+        {answer.length === 0 && <span className="px-1 text-sm font-bold text-muted">Tap the words here in the right order…</span>}
         {answer.map((idx, pos) => (
           <WordTile3D
             key={`${idx}-${pos}`}
@@ -157,7 +157,7 @@ export function VerbMagnet({ pool = SYNTAX_SURGERY_POOL }: { pool?: PoolItem[] }
               {item.brokenTokens[i]}
             </WordTile3D>
           ))}
-        {tileOrder.every((i) => answer.includes(i)) && <span className="py-2 text-xs font-bold text-muted">Alle woorden gebruikt. Controleer je zin!</span>}
+        {tileOrder.every((i) => answer.includes(i)) && <span className="py-2 text-xs font-bold text-muted">All words used. Check your sentence!</span>}
       </div>
 
       {wrongMsg && <p className="mt-2 rounded-xl bg-rose-100 px-3 py-2 text-sm font-extrabold text-rose-800 dark:bg-rose-500/20 dark:text-rose-100">💡 {wrongMsg}</p>}
@@ -167,7 +167,7 @@ export function VerbMagnet({ pool = SYNTAX_SURGERY_POOL }: { pool?: PoolItem[] }
       <div className="mt-3 flex items-center gap-2">
         {status === 'correct' ? (
           <ChunkyButton full color="green" icon={<ArrowRight size={16} />} onClick={goNext}>
-            {round + 1 >= total ? 'Klaar' : 'Volgende'}
+            {round + 1 >= total ? 'Done' : 'Next'}
           </ChunkyButton>
         ) : (
           <>
@@ -175,7 +175,7 @@ export function VerbMagnet({ pool = SYNTAX_SURGERY_POOL }: { pool?: PoolItem[] }
               Hint
             </ChunkyButton>
             <ChunkyButton full color="green" disabled={!isFull || status !== 'idle'} onClick={check}>
-              Controleer
+              Check
             </ChunkyButton>
           </>
         )}

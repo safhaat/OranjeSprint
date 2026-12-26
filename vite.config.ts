@@ -15,11 +15,11 @@ export default defineConfig({
         'icons/maskable-512.png',
       ],
       manifest: {
-        name: 'OranjeSprint — Nederlands in 90 dagen',
+        name: 'OranjeSprint — Dutch in 90 days',
         short_name: 'OranjeSprint',
         description:
-          'Persoonlijke Nederlandse leer-app (A0 → B1+) met FSRS, visuele grammatica, AI-rollenspel en audio.',
-        lang: 'nl',
+          'Personal Dutch learning app (A0 → B1+) with FSRS, visual grammar, AI roleplay and audio.',
+        lang: 'en',
         start_url: '/',
         scope: '/',
         // Fullscreen hides the Android status bar when the PWA is installed; standalone is the fallback.

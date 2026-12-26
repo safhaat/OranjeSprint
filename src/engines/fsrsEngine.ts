@@ -116,7 +116,7 @@ function phraseCandidates(lesson: LessonAst, day: number): FSRSCardRow[] {
       id: `phrase:d${day}:${idx}`,
       kind: 'phrase',
       front: text,
-      back: back.trim() || 'Zeg deze zin hardop.',
+      back: back.trim() || 'Say this sentence out loud.',
       ...emptyFields(now),
       introducedDay: day,
       createdAt: now.getTime(),
@@ -129,7 +129,7 @@ function phraseCandidates(lesson: LessonAst, day: number): FSRSCardRow[] {
     .split(/(?<=[.!?])\s+/)
     .filter((s) => s.trim().length > 12)
     .slice(0, 3)
-    .forEach((s, i) => push(s, 'Lees deze zin hardop.', base + i));
+    .forEach((s, i) => push(s, 'Read this sentence out loud.', base + i));
   return out;
 }
 
@@ -222,7 +222,7 @@ export interface ErrorInput {
 /** Log a mistake and auto-queue an FSRS error card for tomorrow's drills. */
 export async function logError(input: ErrorInput): Promise<ErrorRow> {
   const row: ErrorRow = {
-    tag: input.tag || 'algemeen',
+    tag: input.tag || 'general',
     prompt: input.prompt,
     userAnswer: input.userAnswer,
     correction: input.correction,

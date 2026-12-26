@@ -43,7 +43,7 @@ export function buildOfflineLesson(plan: DayPlan): LessonAst {
   for (const s of sentences) {
     if (shadowing.length >= 5) break;
     if (shadowing.some((x) => x.text === s)) continue;
-    shadowing.push({ text: s, translation: 'Spreek na met dezelfde melodie.', focus: plan.grammarTags[0] });
+    shadowing.push({ text: s, translation: 'Repeat with the same melody.', focus: plan.grammarTags[0] });
   }
 
   const recall = [...base.speaking.recall];

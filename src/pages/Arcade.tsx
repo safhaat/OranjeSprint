@@ -8,7 +8,7 @@ import { PhonemeSniper } from '../components/games/PhonemeSniper';
 type GameId = 'rush' | 'magnet' | 'sniper';
 
 const GAMES: { id: GameId; label: string; sub: string; icon: React.ReactNode; color: string }[] = [
-  { id: 'rush', label: 'de/het Rush', sub: '45 seconden, combo x5', icon: <Layers size={18} />, color: 'orange' },
+  { id: 'rush', label: 'de/het Rush', sub: '45 seconds, combo x5', icon: <Layers size={18} />, color: 'orange' },
   { id: 'magnet', label: 'Verb Magnet', sub: 'Syntax Surgery', icon: <Magnet size={18} />, color: 'purple' },
   { id: 'sniper', label: 'Phoneme Sniper', sub: 'ui / eu / uu / oe', icon: <Ear size={18} />, color: 'sky' },
 ];
@@ -24,7 +24,7 @@ export function Arcade() {
         </span>
         <div>
           <h1 className="text-2xl font-black leading-tight text-ink">Arcade</h1>
-          <p className="text-xs font-bold text-muted">Korte spellen voor tussendoor. Geen streak-risico, wel scherper worden.</p>
+          <p className="text-xs font-bold text-muted">Quick games for a break. No streak risk, just sharper skills.</p>
         </div>
       </div>
 
@@ -59,7 +59,7 @@ export function Arcade() {
       </motion.div>
 
       <p className="mt-4 text-center text-[11px] font-bold text-muted">
-        Tip: gebruik de Arcade als opwarmer vóór je dagelijkse sessie of als je maar 3 minuten hebt.
+        Tip: use the Arcade as a warm-up before your daily session, or when you only have 3 minutes.
       </p>
     </div>
   );

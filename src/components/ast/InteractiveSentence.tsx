@@ -126,7 +126,7 @@ export function InteractiveSentence({
               {englishHint(selectedToken.ar) && <p className="text-xs font-bold text-muted">{englishHint(selectedToken.ar)}</p>}
               {selectedToken.hint && <p className="text-xs font-bold text-muted">{selectedToken.hint}</p>}
             </div>
-            <button type="button" aria-label="Sluiten" onClick={() => setSelected(null)} className="rounded-full p-1 text-muted hover:bg-line">
+            <button type="button" aria-label="Close" onClick={() => setSelected(null)} className="rounded-full p-1 text-muted hover:bg-line">
               <X size={14} />
             </button>
           </div>
@@ -138,11 +138,11 @@ export function InteractiveSentence({
             {showSpeaker && (
               <button
                 type="button"
-                aria-label="Lees de zin voor"
+                aria-label="Read the sentence aloud"
                 onClick={() => void speakDutch(fullText, { rate: 0.9 })}
                 className="inline-flex shrink-0 items-center gap-1 rounded-full border-2 border-line bg-surface px-2.5 py-1 text-xs font-extrabold text-brandSky active:scale-95"
               >
-                <Volume2 size={14} /> Hoor
+                <Volume2 size={14} /> Hear
               </button>
             )}
           </div>

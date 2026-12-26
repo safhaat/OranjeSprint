@@ -121,7 +121,7 @@ async function fetchGeminiTts(text: string, voiceName: string, apiKey: string, m
     const inline = (data.candidates?.[0]?.content?.parts ?? [])
       .map((p) => p.inlineData)
       .find((x): x is GeminiInlineData => Boolean(x?.data));
-    if (!inline?.data) throw new Error(data.error?.message ?? 'Geen audio ontvangen.');
+    if (!inline?.data) throw new Error(data.error?.message ?? 'No audio received.');
     return base64ToBlob(inline.data, inline.mimeType || 'audio/wav');
   } finally {
     clearTimeout(timer);
@@ -339,7 +339,7 @@ export interface RecorderHandle {
 /** Start a MediaRecorder capture (mono, echo-cancelled). Auto-stops after maxMs. */
 export async function startRecorder(maxMs = 15000): Promise<RecorderHandle> {
   if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
-    throw new Error('Opname wordt niet ondersteund op dit apparaat.');
+    throw new Error('Recording is not supported on this device.');
   }
   const stream = await navigator.mediaDevices.getUserMedia({
     audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true },
@@ -422,7 +422,7 @@ export async function transcribeGroq(blob: Blob, apiKey: string): Promise<string
   });
   if (!res.ok) {
     const msg = await res.text().catch(() => '');
-    throw new Error(`Groq Whisper fout (${res.status}): ${msg.slice(0, 120)}`);
+    throw new Error(`Groq Whisper error (${res.status}): ${msg.slice(0, 120)}`);
   }
   const data = (await res.json()) as { text?: string };
   return (data.text ?? '').trim();
@@ -433,7 +433,7 @@ export function listenOnceBrowser(lang = 'nl-NL', timeoutMs = 9000): Promise<str
   return new Promise((resolve, reject) => {
     const Ctor = getSpeechRecognitionCtor();
     if (!Ctor) {
-      reject(new Error('Spraakherkenning wordt niet ondersteund.'));
+      reject(new Error('Speech recognition is not supported.'));
       return;
     }
     const rec = new Ctor();
@@ -464,13 +464,13 @@ export function listenOnceBrowser(lang = 'nl-NL', timeoutMs = 9000): Promise<str
       if (done) return;
       done = true;
       clearTimeout(timer);
-      reject(new Error(ev.error === 'not-allowed' ? 'Geen microfoontoestemming.' : `Spraakfout: ${ev.error ?? 'onbekend'}`));
+      reject(new Error(ev.error === 'not-allowed' ? 'No microphone permission.' : `Speech error: ${ev.error ?? 'unknown'}`));
     };
     rec.onend = () => finish('');
     try {
       rec.start();
     } catch (e) {
-      reject(e instanceof Error ? e : new Error('Kon spraakherkenning niet starten.'));
+      reject(e instanceof Error ? e : new Error('Could not start speech recognition.'));
     }
   });
 }
@@ -563,5 +563,5 @@ export function answersMatch(input: string, correct: string): boolean {
 }
 
 export function instantiateUnsupportedHint(tag: string): string {
-  return `Offline fallback voor ${tag}`;
+  return `Offline fallback for ${tag}`;
 }

@@ -98,7 +98,7 @@ function BossChat({ lesson, day, api, onComplete }: SpeakingStageProps) {
       });
       void speakDutch(reply.reply, { rate: 0.92 });
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'De gesprekspartner reageerde niet. Probeer opnieuw.');
+      setError(e instanceof Error ? e.message : 'The conversation partner did not reply. Try again.');
       setBubbles((b) => [
         ...b,
         { role: 'assistant', nl: 'Sorry, ik verstond je niet goed. Kun je het nog eens zeggen?', en: 'Sorry, I did not hear you well. Could you say it again?' },
@@ -113,7 +113,7 @@ function BossChat({ lesson, day, api, onComplete }: SpeakingStageProps) {
       window.setTimeout(() => {
         void (async () => {
           cancelSpeech();
-          await api.correct('Boss verslagen! Alle 3 missies zijn afgevinkt.', 25);
+          await api.correct('Boss defeated! All 3 missions are checked off.', 25);
           onComplete();
         })();
       }, 600);
@@ -135,7 +135,7 @@ function BossChat({ lesson, day, api, onComplete }: SpeakingStageProps) {
       const text = await listenOnceBrowser('nl-NL');
       if (text) setInput((prev) => (prev ? `${prev} ${text}` : text));
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Spraakherkenning mislukt.');
+      setError(e instanceof Error ? e.message : 'Speech recognition failed.');
     }
   };
 
@@ -150,7 +150,7 @@ function BossChat({ lesson, day, api, onComplete }: SpeakingStageProps) {
             <p className="text-xs font-bold text-muted">{boss.setting}</p>
           </div>
           <span className="shrink-0 rounded-full bg-brandOrange/15 px-2.5 py-1 text-xs font-black text-brandOrange">
-            {doneCount}/3 missies
+            {doneCount}/3 missions
           </span>
         </div>
         <div className="mt-3 space-y-1.5">
@@ -161,7 +161,7 @@ function BossChat({ lesson, day, api, onComplete }: SpeakingStageProps) {
             </div>
           ))}
         </div>
-        {victory && <p className="mt-2 text-center text-xs font-black uppercase tracking-wide text-duolingo">Alle missies gehaald — ronde afronden…</p>}
+        {victory && <p className="mt-2 text-center text-xs font-black uppercase tracking-wide text-duolingo">All missions done — finishing the round…</p>}
       </div>
 
       {/* chat */}
@@ -179,7 +179,7 @@ function BossChat({ lesson, day, api, onComplete }: SpeakingStageProps) {
               <div className="max-w-[92%] rounded-2xl rounded-bl-md border-2 border-line bg-surface2 px-3 py-2">
                 <div className="flex items-center gap-1.5">
                   <span className="rounded-full bg-brandOrange px-1.5 py-0.5 text-[9px] font-black uppercase text-white">{boss.persona}</span>
-                  <button type="button" aria-label="Lees voor" onClick={() => void speakDutch(b.nl, { rate: 0.9 })} className="rounded-full p-0.5 text-muted hover:text-brandSky">
+                  <button type="button" aria-label="Read aloud" onClick={() => void speakDutch(b.nl, { rate: 0.9 })} className="rounded-full p-0.5 text-muted hover:text-brandSky">
                     <Volume2 size={14} />
                   </button>
                   {b.en && (
@@ -205,7 +205,7 @@ function BossChat({ lesson, day, api, onComplete }: SpeakingStageProps) {
         })}
         {sending && (
           <div className="flex justify-start">
-            <div className="rounded-2xl rounded-bl-md border-2 border-line bg-surface2 px-3 py-2 text-sm font-bold text-muted">{boss.persona} typt…</div>
+            <div className="rounded-2xl rounded-bl-md border-2 border-line bg-surface2 px-3 py-2 text-sm font-bold text-muted">{boss.persona} is typing…</div>
           </div>
         )}
       </div>
@@ -224,7 +224,7 @@ function BossChat({ lesson, day, api, onComplete }: SpeakingStageProps) {
               className={`press3d flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border-2 text-white disabled:opacity-50 ${
                 voice.recording ? 'animate-pulse border-brandRedDark bg-brandRed' : 'border-brandPurpleDark bg-brandPurple'
               }`}
-              aria-label={voice.recording ? 'Stop opnemen' : 'Spreek in'}
+              aria-label={voice.recording ? 'Stop recording' : 'Speak'}
             >
               <Mic size={20} />
             </button>
@@ -236,7 +236,7 @@ function BossChat({ lesson, day, api, onComplete }: SpeakingStageProps) {
               if (e.key === 'Enter') void send();
             }}
             disabled={sending || victory}
-            placeholder={voice.mode === 'groq' ? 'Typ of spreek je antwoord in het Nederlands…' : 'Typ je antwoord in het Nederlands…'}
+            placeholder={voice.mode === 'groq' ? 'Type or speak your answer in Dutch…' : 'Type your answer in Dutch…'}
             className="min-w-0 flex-1 rounded-2xl border-2 border-line bg-surface2 px-3 py-3 text-[15px] font-bold text-ink outline-none placeholder:text-muted focus:border-brandSky disabled:opacity-60"
             autoCapitalize="none"
             autoCorrect="off"
@@ -247,13 +247,13 @@ function BossChat({ lesson, day, api, onComplete }: SpeakingStageProps) {
             onClick={() => void send()}
             disabled={!input.trim() || sending || victory}
             className="press3d flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border-2 border-duolingoDark bg-duolingo text-white disabled:opacity-50"
-            aria-label="Verstuur"
+            aria-label="Send"
           >
             <Send size={20} />
           </button>
         </div>
         <p className="mt-2 text-center text-[11px] font-bold text-muted">
-          {voice.recording ? 'Opnemen… tik nog eens op de mic om te stoppen.' : `Gebruik de missies hierboven. ${voice.mode === 'groq' ? 'Mic = Groq Whisper.' : voice.mode === 'browser' ? 'Mic = browser-spraakherkenning.' : 'Geen mic-STT: typ je antwoord.'}`}
+          {voice.recording ? 'Recording… tap the mic again to stop.' : `Use the missions above. ${voice.mode === 'groq' ? 'Mic = Groq Whisper.' : voice.mode === 'browser' ? 'Mic = browser speech recognition.' : 'No mic speech recognition: type your answer.'}`}
         </p>
       </div>
     </div>
@@ -333,7 +333,7 @@ export function SpeakingStage({ lesson, day, api, onComplete }: SpeakingStagePro
           </span>
         </div>
         <p className="rounded-2xl bg-surface2 px-3 py-2 text-center text-xs font-bold text-muted">
-          Lage druk: luister, spreek na en tik op Volgende. Je stem en tong worden warm voor de boss.
+          Low pressure: listen, repeat and tap Next. Your voice and tongue warm up for the boss.
         </p>
         <SpeakPractice
           key={`shadow-${shadowIdx}`}
@@ -343,7 +343,7 @@ export function SpeakingStage({ lesson, day, api, onComplete }: SpeakingStagePro
           audioKey={audioKey.shadow(day, shadowIdx)}
           api={api}
           onDone={nextShadow}
-          doneLabel="Volgende"
+          doneLabel="Next"
         />
       </div>
     );
@@ -356,7 +356,7 @@ export function SpeakingStage({ lesson, day, api, onComplete }: SpeakingStagePro
     <div className="space-y-3">
       <div className="flex items-center justify-between text-xs font-black uppercase tracking-wide text-muted">
         <span className="inline-flex items-center gap-1.5 text-brandOrange">
-          <Timer size={14} /> 3-seconden recall
+          <Timer size={14} /> 3-second recall
         </span>
         <span>
           {recallIdx + 1} / {recallList.length}
@@ -379,16 +379,16 @@ export function SpeakingStage({ lesson, day, api, onComplete }: SpeakingStagePro
                 setRecallStage('count');
               }}
             >
-              Klaar? 3… 2… 1… spreek!
+              Ready? 3… 2… 1… speak!
             </ChunkyButton>
           </div>
-          <p className="mt-2 text-[11px] font-bold text-muted">Na het aftellen zie je alleen de cue. Zeg direct in het Nederlands wat je zou zeggen.</p>
+          <p className="mt-2 text-[11px] font-bold text-muted">After the countdown you only see the cue. Say in Dutch right away what you would say.</p>
         </div>
       )}
 
       {recallStage === 'count' && (
         <div className="flex flex-col items-center gap-3 rounded-3xl border-2 border-orange-300 bg-orange-50 px-4 py-10 text-center dark:border-orange-500/40 dark:bg-orange-500/10">
-          <p className="text-xs font-black uppercase tracking-wide text-brandOrange">Denk na…</p>
+          <p className="text-xs font-black uppercase tracking-wide text-brandOrange">Think…</p>
           <div key={countdown} className="animate-pop text-8xl font-black text-brandOrange">
             {countdown}
           </div>
@@ -406,7 +406,7 @@ export function SpeakingStage({ lesson, day, api, onComplete }: SpeakingStagePro
           onDone={nextRecall}
           selfRate
           sampleAnswer={rc.sampleAnswer}
-          doneLabel="Volgende"
+          doneLabel="Next"
         />
       )}
     </div>

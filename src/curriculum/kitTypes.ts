@@ -57,12 +57,12 @@ export const MINIMAL_PAIRS = [
 ];
 
 export const SYNTAX_SURGERY_POOL: { translation: string; brokenTokens: string[]; correctOrder: string[]; hint: string }[] = [
-  { translation: 'I drink coffee today.', brokenTokens: ['koffie.', 'Ik', 'vandaag', 'drink'], correctOrder: ['Ik', 'drink', 'vandaag', 'koffie.'], hint: 'Werkwoord op plek 2.' },
-  { translation: 'Tomorrow I go to Utrecht by train.', brokenTokens: ['ik', 'Morgen', 'naar', 'ga', 'met', 'de', 'trein', 'Utrecht'], correctOrder: ['Morgen', 'ga', 'ik', 'met', 'de', 'trein', 'naar', 'Utrecht.'], hint: 'Tijd eerst? Dan werkwoord + onderwerp.' },
-  { translation: 'I have bought a book.', brokenTokens: ['gekocht.', 'Ik', 'een', 'heb', 'boek', 'gisteren'], correctOrder: ['Ik', 'heb', 'gisteren', 'een', 'boek', 'gekocht.'], hint: 'Voltooid deelwoord achteraan.' },
-  { translation: 'I stay home because I am sick.', brokenTokens: ['ziek', 'Ik', 'omdat', 'blijf', 'ben.', 'ik', 'thuis,'], correctOrder: ['Ik', 'blijf', 'thuis,', 'omdat', 'ik', 'ziek', 'ben.'], hint: 'Omdat stuurt het werkwoord naar het einde.' },
-  { translation: 'I call my mother today.', brokenTokens: ['op.', 'Ik', 'mijn', 'bel', 'moeder', 'vandaag'], correctOrder: ['Ik', 'bel', 'mijn', 'moeder', 'vandaag', 'op.'], hint: 'Het voorzetsel gaat naar het einde.' },
-  { translation: 'Would you help me?', brokenTokens: ['mij', 'Zou', 'kunnen', 'u', 'helpen?'], correctOrder: ['Zou', 'u', 'mij', 'kunnen', 'helpen?'], hint: 'Zou + onderwerp + rest + infinitief.' },
-  { translation: 'We went to Amsterdam yesterday.', brokenTokens: ['Amsterdam', 'We', 'naar', 'zijn', 'gegaan.', 'gisteren'], correctOrder: ['We', 'zijn', 'gisteren', 'naar', 'Amsterdam', 'gegaan.'], hint: 'Tijd vóór plaats.' },
-  { translation: 'She works every day in the cafe.', brokenTokens: ['dag', 'Zij', 'in', 'werkt', 'elke', 'het', 'café.'], correctOrder: ['Zij', 'werkt', 'elke', 'dag', 'in', 'het', 'café.'], hint: 'Tijd vóór plaats.' },
+  { translation: 'I drink coffee today.', brokenTokens: ['koffie.', 'Ik', 'vandaag', 'drink'], correctOrder: ['Ik', 'drink', 'vandaag', 'koffie.'], hint: 'Verb in position 2.' },
+  { translation: 'Tomorrow I go to Utrecht by train.', brokenTokens: ['ik', 'Morgen', 'naar', 'ga', 'met', 'de', 'trein', 'Utrecht'], correctOrder: ['Morgen', 'ga', 'ik', 'met', 'de', 'trein', 'naar', 'Utrecht.'], hint: 'Time first? Then verb + subject.' },
+  { translation: 'I have bought a book.', brokenTokens: ['gekocht.', 'Ik', 'een', 'heb', 'boek', 'gisteren'], correctOrder: ['Ik', 'heb', 'gisteren', 'een', 'boek', 'gekocht.'], hint: 'Past participle at the end.' },
+  { translation: 'I stay home because I am sick.', brokenTokens: ['ziek', 'Ik', 'omdat', 'blijf', 'ben.', 'ik', 'thuis,'], correctOrder: ['Ik', 'blijf', 'thuis,', 'omdat', 'ik', 'ziek', 'ben.'], hint: 'Omdat sends the verb to the end.' },
+  { translation: 'I call my mother today.', brokenTokens: ['op.', 'Ik', 'mijn', 'bel', 'moeder', 'vandaag'], correctOrder: ['Ik', 'bel', 'mijn', 'moeder', 'vandaag', 'op.'], hint: 'The prefix goes to the end.' },
+  { translation: 'Would you help me?', brokenTokens: ['mij', 'Zou', 'kunnen', 'u', 'helpen?'], correctOrder: ['Zou', 'u', 'mij', 'kunnen', 'helpen?'], hint: 'Zou + subject + rest + infinitive.' },
+  { translation: 'We went to Amsterdam yesterday.', brokenTokens: ['Amsterdam', 'We', 'naar', 'zijn', 'gegaan.', 'gisteren'], correctOrder: ['We', 'zijn', 'gisteren', 'naar', 'Amsterdam', 'gegaan.'], hint: 'Time before place.' },
+  { translation: 'She works every day in the cafe.', brokenTokens: ['dag', 'Zij', 'in', 'werkt', 'elke', 'het', 'café.'], correctOrder: ['Zij', 'werkt', 'elke', 'dag', 'in', 'het', 'café.'], hint: 'Time before place.' },
 ];

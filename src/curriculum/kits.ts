@@ -37,13 +37,13 @@ export type Boss = NonNullable<SpeakingBlock['boss']>;
 
 export const BOSSES: Record<PhaseId, Boss> = {
   1: {
-    persona: 'De buurvrouw',
+    persona: 'The neighbour',
     personaEn: 'The neighbour',
-    setting: 'Op straat bij de brievenbus. Je buurvrouw begroet je.',
+    setting: 'On the street by the mailbox. Your neighbour greets you.',
     mission: [
-      { label: 'Stel je voor: "Ik ben ..." of "Ik heet ..."', keywords: ['ik ben', 'ik heet', 'mijn naam'] },
-      { label: 'Zeg wat je hebt of waar je woont: "Ik heb ..." / "Ik woon ..."', keywords: ['ik heb', 'ik woon', 'er is', 'het is'] },
-      { label: 'Stel een vraag terug', keywords: ['?', 'hoe', 'wat', 'waar', 'wie', 'wanneer', 'waarom'] },
+      { label: 'Introduce yourself: "Ik ben ..." or "Ik heet ..."', keywords: ['ik ben', 'ik heet', 'mijn naam'] },
+      { label: 'Say what you have or where you live: "Ik heb ..." / "Ik woon ..."', keywords: ['ik heb', 'ik woon', 'er is', 'het is'] },
+      { label: 'Ask a question back', keywords: ['?', 'hoe', 'wat', 'waar', 'wie', 'wanneer', 'waarom'] },
     ],
     opening: { nl: 'Hallo! Jij bent zeker de nieuwe buur? Ik ben Anne.', en: 'Hello! You must be the new neighbour? I am Anne.' },
     turns: [
@@ -56,13 +56,13 @@ export const BOSSES: Record<PhaseId, Boss> = {
     ],
   },
   2: {
-    persona: 'Collega Tom in het café',
+    persona: 'Colleague Tom at the café',
     personaEn: 'Colleague Tom at the café',
-    setting: 'Na het werk in een café. Tom vraagt naar je weekend.',
+    setting: 'After work in a café. Tom asks about your weekend.',
     mission: [
-      { label: 'Vertel over het verleden (perfectum: heb/ben ... ge-)', keywords: ['heb', 'ben', 'heeft', 'geweest', 'gedaan', 'gegaan', 'gekocht', 'gewerkt', 'gegeten'] },
-      { label: 'Gebruik een imperfectum: was, had, ging, kon, wilde', keywords: ['was', 'had', 'ging', 'kon', 'wilde', 'waren', 'hadden', 'gingen'] },
-      { label: 'Gebruik want, omdat, dat of als', keywords: ['want', 'omdat', 'dat', 'als', 'terwijl', 'hoewel'] },
+      { label: 'Talk about the past (perfectum: heb/ben ... ge-)', keywords: ['heb', 'ben', 'heeft', 'geweest', 'gedaan', 'gegaan', 'gekocht', 'gewerkt', 'gegeten'] },
+      { label: 'Use an imperfectum: was, had, ging, kon, wilde', keywords: ['was', 'had', 'ging', 'kon', 'wilde', 'waren', 'hadden', 'gingen'] },
+      { label: 'Use want, omdat, dat or als', keywords: ['want', 'omdat', 'dat', 'als', 'terwijl', 'hoewel'] },
     ],
     opening: { nl: 'Hé collega! Ga zitten. Hoe was je weekend?', en: 'Hey colleague! Sit down. How was your weekend?' },
     turns: [
@@ -75,13 +75,13 @@ export const BOSSES: Record<PhaseId, Boss> = {
     ],
   },
   3: {
-    persona: 'Huisbaas Daan',
+    persona: 'Landlord Daan',
     personaEn: 'Landlord Daan',
-    setting: 'Telefoongesprek over je appartement. Er is een probleem met de verwarming.',
+    setting: 'Phone call about your apartment. There is a problem with the heating.',
     mission: [
-      { label: 'Gebruik passief: wordt / worden / werd', keywords: ['wordt', 'worden', 'werd', 'werden'] },
-      { label: 'Gebruik "er" (er is, er zijn, erop, erover ...)', keywords: ['er is', 'er zijn', 'erop', 'erover', 'eraan', 'ermee', 'er nog', 'er niet'] },
-      { label: 'Gebruik een relatief woord: die / dat / wat / waar + voorzetsel', keywords: ['die', 'dat', 'wat', 'waar', 'waarop', 'waarover'] },
+      { label: 'Use the passive: wordt / worden / werd', keywords: ['wordt', 'worden', 'werd', 'werden'] },
+      { label: 'Use "er" (er is, er zijn, erop, erover ...)', keywords: ['er is', 'er zijn', 'erop', 'erover', 'eraan', 'ermee', 'er nog', 'er niet'] },
+      { label: 'Use a relative word: die / dat / wat / waar + preposition', keywords: ['die', 'dat', 'wat', 'waar', 'waarop', 'waarover'] },
     ],
     opening: { nl: 'Met Daan, de huisbaas. Je belde over de verwarming?', en: 'Daan here, the landlord. You called about the heating?' },
     turns: [
@@ -94,13 +94,13 @@ export const BOSSES: Record<PhaseId, Boss> = {
     ],
   },
   4: {
-    persona: 'Debatleider Fatima',
+    persona: 'Debate host Fatima',
     personaEn: 'Debate host Fatima',
-    setting: 'Het dagelijkse debat: "Moeten we meer thuiswerken?" Geef je mening.',
+    setting: 'The daily debate: "Moeten we meer thuiswerken?" Give your opinion.',
     mission: [
-      { label: 'Gebruik een partikel: wel, toch, eens, even, gewoon, eigenlijk', keywords: ['wel', 'toch', 'eens', 'even', 'gewoon', 'eigenlijk', 'hoor'] },
-      { label: 'Gebruik een argument: omdat, hoewel, tenzij, bovendien, daarom, want', keywords: ['omdat', 'hoewel', 'tenzij', 'bovendien', 'daarom', 'want', 'desondanks', 'daardoor'] },
-      { label: 'Wees beleefd of hypothetisch met zou / zouden', keywords: ['zou', 'zouden', 'graag', 'misschien', 'kunnen'] },
+      { label: 'Use a particle: wel, toch, eens, even, gewoon, eigenlijk', keywords: ['wel', 'toch', 'eens', 'even', 'gewoon', 'eigenlijk', 'hoor'] },
+      { label: 'Use an argument: omdat, hoewel, tenzij, bovendien, daarom, want', keywords: ['omdat', 'hoewel', 'tenzij', 'bovendien', 'daarom', 'want', 'desondanks', 'daardoor'] },
+      { label: 'Be polite or hypothetical with zou / zouden', keywords: ['zou', 'zouden', 'graag', 'misschien', 'kunnen'] },
     ],
     opening: { nl: 'Welkom bij het debat. Vandaag: moeten we meer thuiswerken? Wat is uw mening?', en: 'Welcome to the debate. Today: should we work from home more? What is your opinion?' },
     turns: [

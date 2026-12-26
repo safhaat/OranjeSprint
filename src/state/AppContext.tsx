@@ -106,7 +106,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         totalLemmas: LEMMAS.length,
       }));
     } catch (e) {
-      console.error('Profiel laden mislukt', e);
+      console.error('Failed to load profile', e);
       setProfile((prev) => ({ ...prev, ready: true }));
     }
   }, []);
@@ -117,7 +117,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       try {
         await seedDatabase();
       } catch (e) {
-        console.error('Seeden mislukt', e);
+        console.error('Seeding failed', e);
       }
       if (!cancelled) await refresh();
     })();

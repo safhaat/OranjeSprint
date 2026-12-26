@@ -22,7 +22,7 @@ interface BlitzStageProps {
   onComplete: () => void;
 }
 
-const KIND_LABEL: Record<string, string> = { word: 'WOORD', phrase: 'ZIN', error: 'FOUT HERSTEL' };
+const KIND_LABEL: Record<string, string> = { word: 'WORD', phrase: 'SENTENCE', error: 'FIX MISTAKE' };
 
 export function BlitzStage({ day, rescue = false, lesson, api, onComplete }: BlitzStageProps) {
   const [items, setItems] = useState<Item[] | null>(null);
@@ -43,7 +43,7 @@ export function BlitzStage({ day, rescue = false, lesson, api, onComplete }: Bli
         const queue = await buildBlitzQueue(day, rescue ? 10 : 16, lesson);
         if (alive) setItems(queue.map((row) => ({ row, tries: 0 })));
       } catch (e) {
-        console.error('Blitz queue mislukt', e);
+        console.error('Could not build the blitz queue', e);
         if (alive) setItems([]);
       }
     })();
@@ -112,8 +112,8 @@ export function BlitzStage({ day, rescue = false, lesson, api, onComplete }: Bli
         setWrongPick(choice);
         const requeue = item.tries < 2 ? { row, tries: item.tries + 1 } : undefined;
         await api.wrong({
-          title: 'Bijna!',
-          message: requeue ? 'Deze kaart komt straks terug.' : 'Deze kaart komt morgen terug.',
+          title: 'Almost!',
+          message: requeue ? 'This card comes back later.' : 'This card comes back tomorrow.',
           correction: `${row.article} ${row.front}${row.back ? ' — ' + row.back : ''}`,
         });
         setBusy(false);
@@ -139,7 +139,7 @@ export function BlitzStage({ day, rescue = false, lesson, api, onComplete }: Bli
         next(requeue);
       } else {
         await gradeCard(row, ratingFromLabel(label));
-        await api.correct(label === 'easy' ? 'Makkelijk, top!' : label === 'hard' ? 'Toch onthouden, goed!' : 'Lekker bezig!', label === 'hard' ? 8 : 10);
+        await api.correct(label === 'easy' ? 'Easy, great!' : label === 'hard' ? 'Still remembered, good!' : 'Nice work!', label === 'hard' ? 8 : 10);
         setBusy(false);
         next();
       }
@@ -153,8 +153,8 @@ export function BlitzStage({ day, rescue = false, lesson, api, onComplete }: Bli
     return (
       <div className="flex flex-col items-center gap-3 rounded-3xl border-2 border-line bg-surface px-4 py-10 text-center">
         <Layers size={30} className="animate-pulse text-brandPurple" />
-        <p className="text-sm font-extrabold text-ink">FSRS-kaarten klaarzetten…</p>
-        <p className="text-xs font-bold text-muted">We kiezen je herhalingen en nieuwe woorden van vandaag.</p>
+        <p className="text-sm font-extrabold text-ink">Setting up FSRS cards…</p>
+        <p className="text-xs font-bold text-muted">We are choosing your reviews and new words for today.</p>
       </div>
     );
   }
@@ -162,11 +162,11 @@ export function BlitzStage({ day, rescue = false, lesson, api, onComplete }: Bli
   if (!current) {
     return (
       <div className="rounded-3xl border-2 border-line bg-surface p-5 text-center">
-        <p className="text-lg font-black text-ink">Geen kaarten open vandaag</p>
-        <p className="mt-1 text-sm font-bold text-muted">Je bent helemaal bij! Ga verder naar de volgende stap.</p>
+        <p className="text-lg font-black text-ink">No cards due today</p>
+        <p className="mt-1 text-sm font-bold text-muted">You are all caught up! Continue to the next step.</p>
         <div className="mt-4">
           <ChunkyButton full color="green" onClick={onComplete}>
-            Verder
+            Continue
           </ChunkyButton>
         </div>
       </div>
@@ -179,7 +179,7 @@ export function BlitzStage({ day, rescue = false, lesson, api, onComplete }: Bli
     <div className="space-y-3">
       <div className="flex items-center justify-between text-xs font-black uppercase tracking-wide text-muted">
         <span className="inline-flex items-center gap-1.5">
-          <Layers size={14} /> FSRS Blitz {rescue ? '• Redding' : ''}
+          <Layers size={14} /> FSRS Blitz {rescue ? '• Rescue' : ''}
         </span>
         <span>
           {idx + 1} / {Math.max(items?.length ?? 0, totalPlanned)}
@@ -195,16 +195,16 @@ export function BlitzStage({ day, rescue = false, lesson, api, onComplete }: Bli
       >
         <div className="flex items-center justify-center gap-2">
           <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wider ${row.kind === 'error' ? 'bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-200' : row.kind === 'phrase' ? 'bg-purple-100 text-purple-700 dark:bg-purple-500/20 dark:text-purple-200' : 'bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-200'}`}>
-            {KIND_LABEL[row.kind] ?? 'WOORD'}
+            {KIND_LABEL[row.kind] ?? 'WORD'}
           </span>
-          {row.kind === 'word' && !row.article && <span className="text-[11px] font-bold text-muted">hoor → onthoud → herhaal</span>}
+          {row.kind === 'word' && !row.article && <span className="text-[11px] font-bold text-muted">hear → remember → repeat</span>}
         </div>
 
         <button
           type="button"
           onClick={() => void speakDutch(row.front, { audioKey: row.audioKey, rate: 0.85 })}
           className="mx-auto mt-3 flex h-14 w-14 items-center justify-center rounded-full border-2 border-brandSkyDark bg-brandSky text-white active:translate-y-[2px]"
-          aria-label="Beluister"
+          aria-label="Listen"
         >
           <Volume2 size={26} />
         </button>
@@ -214,11 +214,11 @@ export function BlitzStage({ day, rescue = false, lesson, api, onComplete }: Bli
           {articleCard ? (
             <>
               <p className="text-4xl font-black tracking-tight text-ink">{row.front}</p>
-              <p className="mt-1 text-sm font-bold text-muted">de of het?</p>
+              <p className="mt-1 text-sm font-bold text-muted">de or het?</p>
             </>
           ) : row.kind === 'error' ? (
             <>
-              <p className="text-xs font-black uppercase tracking-wide text-brandRed">Verbeter deze zin</p>
+              <p className="text-xs font-black uppercase tracking-wide text-brandRed">Fix this sentence</p>
               <p className="mt-1 text-2xl font-extrabold leading-snug text-ink">{row.front}</p>
             </>
           ) : (
@@ -252,11 +252,11 @@ export function BlitzStage({ day, rescue = false, lesson, api, onComplete }: Bli
         {!articleCard && phase === 'front' && (
           <div className="mt-4">
             <ChunkyButton full size="lg" color="purple" icon={<Eye size={18} />} disabled={busy || !textVisible} onClick={() => setPhase('reveal')}>
-              Toon antwoord
+              Show answer
             </ChunkyButton>
             <p className="mt-2 text-[11px] font-bold text-muted">
               <Headphones size={11} className="mr-1 inline" />
-              Zeg het antwoord eerst hardop voor je het onthult.
+              Say the answer out loud before you reveal it.
             </p>
           </div>
         )}
@@ -277,20 +277,20 @@ export function BlitzStage({ day, rescue = false, lesson, api, onComplete }: Bli
                 {englishHint(row.ar) && <p className="mt-1 text-xs font-bold text-ink/70">{englishHint(row.ar)}</p>}
                 {row.example && <p className="mt-1 text-xs font-bold text-muted">{row.example}</p>}
               </div>
-              <p className="mt-3 text-[11px] font-black uppercase tracking-wide text-muted">Hoe goed wist je het?</p>
+              <p className="mt-3 text-[11px] font-black uppercase tracking-wide text-muted">How well did you know it?</p>
               <div className="mt-1.5 grid grid-cols-4 gap-1.5">
               <WordTile3D state="wrong" size="sm" disabled={busy} onClick={() => void rateCard('again')} className="!flex-col !py-2 !text-xs">
                 <RotateCcw size={14} />
-                Opnieuw
+                Again
               </WordTile3D>
               <WordTile3D state="idle" size="sm" disabled={busy} onClick={() => void rateCard('hard')} className="!flex-col !border-orange-400 !bg-orange-100 !py-2 !text-xs !text-orange-800 dark:!bg-orange-500/20 dark:!text-orange-100">
-                Moeilijk
+                Hard
               </WordTile3D>
               <WordTile3D state="correct" size="sm" disabled={busy} onClick={() => void rateCard('good')} className="!flex-col !py-2 !text-xs">
-                Goed
+                Good
               </WordTile3D>
               <WordTile3D state="selected" size="sm" disabled={busy} onClick={() => void rateCard('easy')} className="!flex-col !py-2 !text-xs">
-                Makkelijk
+                Easy
               </WordTile3D>
               </div>
             </motion.div>

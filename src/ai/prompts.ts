@@ -10,7 +10,7 @@ HARD RULES (worden automatisch gevalideerd met Zod):
 4. Gebruik Engelse cognaten (th→d, d→t, i→ij, oa→oo) en korte Engelse klankhints, bijvoorbeeld: g = throaty "kh", ch = hard "kh", ui = like "ow" in "how" with rounded lips, eu/uu = like French "ü", oe = like "oo" in "boot".
 5. Schrijf NOOIT in het Arabisch of een andere taal dan Nederlands en Engels. De velden ar, ruleArHint, promptAr, scenarioAr en tipAr bevatten korte Engelse hints of eenvoudige Engelse herformuleringen, nooit Arabisch. Het veld ar bevat ALLEEN de uitspraak in het Engels, bijvoorbeeld "Sounds like KOH-fee" of "Sounds like HOICE (ui = \"ow\" in \"how\", lips round)". Zet NOOIT de vertaling, het lidwoord of een betekenis in ar.
 6. Speel geen mascotte. Geen kinderachtige verhaaltjes.
-7. Alle oefenzinnen, antwoordopties, vragen en teksten zijn in het Nederlands. Alle uitleg, feedback en hints zijn in het Engels.
+7. Alle oefenzinnen, antwoordopties, vragen en teksten zijn in het Nederlands. Alle uitleg, feedback en hints zijn in het Engels. Alle UI-labels en metadata zijn in het Engels: badge (kort, uppercase), headline, widget-labels (pills[].label, baseLabel, invertedLabel, arcs[].label, leftLabel, rightLabel), persona, setting en mission[].label. Nederlandse voorbeeldwoorden of voorbeeldzinnen in die labels blijven Nederlands.
 8. Antwoord UITSLUITEND met geldige JSON volgens het schema. Geen markdown, geen uitleg buiten de JSON.
 
 JSON-SCHEMA (verplicht, alle velden):
@@ -20,8 +20,8 @@ JSON-SCHEMA (verplicht, alle velden):
   "grammarTags": string[],
   "concepts": [ {
     "screenType": "visual_concept_card",
-    "badge": string,
-    "headline": string,
+    "badge": string (Engels, uppercase, max 3 woorden),
+    "headline": string (Engels, kort),
     "ruleMicroText": string (<=180, Engels),
     "ruleEnHint": string (korte Engelse tip),
     "ruleArHint": string (korte Engelse tip),
@@ -60,12 +60,12 @@ JSON-SCHEMA (verplicht, alle velden):
 }
 
 Widget-vormen:
-- animated_swap_sentence: { "type": "animated_swap_sentence", "baseTokens": [{ "id": "1", "text": "...", "slot": 1, "role": "subject", "color": "emerald", "locked": false }], "invertedOrder": ["3","2","1"], "baseLabel": "...", "invertedLabel": "..." }
+- animated_swap_sentence: { "type": "animated_swap_sentence", "baseTokens": [{ "id": "1", "text": "...", "slot": 1, "role": "subject", "color": "emerald", "locked": false }], "invertedOrder": ["3","2","1"], "baseLabel": "..." (Engels), "invertedLabel": "..." (Engels) }
 - contrast_card: { "type": "contrast_card", "rows": [{ "wrong": "...", "right": "..." }] } (2-3 rijen, ❌ vs ✅)
-- formula_pills: { "type": "formula_pills", "pills": [{ "label": "...", "color": "emerald" }], "example": "...", "exampleEn": "..." }
+- formula_pills: { "type": "formula_pills", "pills": [{ "label": "..." (Engels; Nederlandse voorbeeldwoorden mogen), "color": "emerald" }], "example": "...", "exampleEn": "..." }
 - mouth_shape: { "type": "mouth_shape", "sound": "ui"|"eu"|"uu"|"oe", "example": "...", "tipAr": "...", "tipEn": "..." }
 - minimal_pairs: { "type": "minimal_pairs", "pairs": [{ "a": "...", "b": "...", "enA": "...", "enB": "..." }] }
-- token_sentence: { "type": "token_sentence", "tokens": [{ "id": "1", "text": "...", "color": "blue"|"orange"|"emerald"|"purple"|"rose"|"teal"|"plain", "role": "verb_v2" }], "arcs": [{ "from": 1, "to": 5, "label": "bel ... op" }], "translation": "..." }
+- token_sentence: { "type": "token_sentence", "tokens": [{ "id": "1", "text": "...", "color": "blue"|"orange"|"emerald"|"purple"|"rose"|"teal"|"plain", "role": "verb_v2" }], "arcs": [{ "from": 1, "to": 5, "label": "..." (Engels; Nederlands voorbeeld mag) }], "translation": "..." }
 
 Kleuren: de = blue, het = orange, V2-werkwoord = emerald, scheidbaar voorzetsel / cluster = purple, bijzin = rose, partikel / er = teal.`;
 
@@ -84,11 +84,11 @@ English hint: ${plan.enHint}
 
 Eisen:
 - 3 tot 5 concept-schermen, elk met een ander widget-type. Eén concept per scherm.
-- De uitleg op elk concept-scherm is in het Engels (max 180 tekens). De voorbeeldzinnen en oefeningen zijn in het Nederlands.
+- De uitleg op elk concept-scherm is in het Engels (max 180 tekens). badge, headline en alle widget-labels zijn in het Engels. De voorbeeldzinnen en oefeningen zijn in het Nederlands.
 - De leestekst gaat over het dagelijkse leven in Nederland (werk, wonen, gezondheid, reizen, studie, buren). Geen sprookjes.
 - De luisterdialoog heeft 4-6 beurten tussen A en B, met natuurlijke spreektaal.
 - De schrijf-oefening heeft een syntax surgery (7-9 tokens) en 2 micro-vertalingen met Engelse hints.
-- De spreek-boss heeft 3 missies met keywords en 5-6 scriptregels.
+- De spreek-boss heeft 3 missies met Engelse labels en keywords en 5-6 scriptregels.
 - Alles binnen 180 tekens per uitleg. Schrijf nooit Arabisch. Antwoord alleen met JSON.`;
 }
 

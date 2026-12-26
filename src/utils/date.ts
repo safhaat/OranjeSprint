@@ -12,24 +12,24 @@ export function yesterdayKey(): string {
 }
 
 export function formatNumber(n: number): string {
-  return n.toLocaleString('nl-NL');
+  return n.toLocaleString('en-US');
 }
 
 export function relativeDay(ts: number): string {
   const diff = Date.now() - ts;
   const mins = Math.round(diff / 60000);
-  if (mins < 1) return 'net nu';
-  if (mins < 60) return `${mins} min geleden`;
+  if (mins < 1) return 'just now';
+  if (mins < 60) return `${mins} min ago`;
   const hours = Math.round(mins / 60);
-  if (hours < 24) return `${hours} uur geleden`;
+  if (hours < 24) return `${hours} hour${hours === 1 ? '' : 's'} ago`;
   const days = Math.round(hours / 24);
-  return `${days} dag${days === 1 ? '' : 'en'} geleden`;
+  return `${days} day${days === 1 ? '' : 's'} ago`;
 }
 
 export function greeting(): string {
   const h = new Date().getHours();
-  if (h < 6) return 'Goedenacht';
-  if (h < 12) return 'Goedemorgen';
-  if (h < 18) return 'Goedemiddag';
-  return 'Goedenavond';
+  if (h < 6) return 'Good night';
+  if (h < 12) return 'Good morning';
+  if (h < 18) return 'Good afternoon';
+  return 'Good evening';
 }

@@ -22,7 +22,7 @@ const PERSONAS: Persona[] = [
   {
     id: 'barista',
     name: 'Barista Noor',
-    setting: 'In een druk café in Utrecht. Jij bestelt iets te drinken.',
+    setting: 'In a busy café in Utrecht. You are ordering a drink.',
     opening: { nl: 'Hoi! Wat mag ik voor je inschenken vandaag?', en: 'Hi! What can I pour for you today?' },
     turns: [
       { nl: 'Wil je er ook iets lekkers bij? We hebben verse appeltaart.', en: 'Would you like something tasty with it? We have fresh apple pie.' },
@@ -33,8 +33,8 @@ const PERSONAS: Persona[] = [
   },
   {
     id: 'buurvrouw',
-    name: 'Buurvrouw Anne',
-    setting: 'Op straat voor je huis. Je buurvrouw heeft je zien lopen.',
+    name: 'Neighbour Anne',
+    setting: 'On the street in front of your house. Your neighbour saw you walking.',
     opening: { nl: 'Hé buur! Ik zie je eindelijk weer. Hoe gaat het met je?', en: 'Hey neighbour! I finally see you again. How are you doing?' },
     turns: [
       { nl: 'Wat fijn om te horen. Ben je al gewend aan de buurt?', en: 'Good to hear. Are you used to the neighbourhood yet?' },
@@ -45,8 +45,8 @@ const PERSONAS: Persona[] = [
   },
   {
     id: 'huisarts',
-    name: 'Huisarts De Vries',
-    setting: 'In de spreekkamer van de huisarts. Je bent er voor een klacht.',
+    name: 'Doctor De Vries',
+    setting: "In the doctor's office. You are there with a complaint.",
     opening: { nl: 'Goedemorgen, kom erin. Wat zijn uw klachten?', en: 'Good morning, come in. What are your symptoms?' },
     turns: [
       { nl: 'Sinds wanneer heeft u daar last van?', en: 'Since when have you been suffering from that?' },
@@ -57,8 +57,8 @@ const PERSONAS: Persona[] = [
   },
   {
     id: 'collega',
-    name: 'Collega Tom',
-    setting: 'Bij het koffieautomaat op kantoor. Je collega Tom begint een praatje.',
+    name: 'Colleague Tom',
+    setting: 'At the coffee machine in the office. Your colleague Tom starts a chat.',
     opening: { nl: 'Hé, jij bent er ook vroeg bij vandaag! Alles goed?', en: 'Hey, you are early today too! Everything okay?' },
     turns: [
       { nl: 'Drukke dag zeker? Wat staat er op je planning?', en: 'Busy day for sure? What is on your schedule?' },
@@ -69,7 +69,14 @@ const PERSONAS: Persona[] = [
   },
 ];
 
-const SOURCES = ['Bluey', 'Brugklas', 'De Luizenmoeder', 'Podcast', 'Gesprek', 'Andere'];
+const SOURCES = ['Bluey', 'Brugklas', 'De Luizenmoeder', 'Podcast', 'Conversation', 'Other'];
+
+/** Old rows may still store the Dutch source names. */
+function sourceLabel(source: string): string {
+  if (source === 'Gesprek') return 'Conversation';
+  if (source === 'Andere') return 'Other';
+  return source;
+}
 
 interface Bubble {
   role: 'user' | 'assistant';
@@ -103,7 +110,7 @@ export function SpeakSandbox() {
 
   // phrase log
   const [phrases, setPhrases] = useState<PhraseRow[]>([]);
-  const [filterSource, setFilterSource] = useState('Alle');
+  const [filterSource, setFilterSource] = useState('All');
   const [newPhrase, setNewPhrase] = useState({ nl: '', en: '', source: SOURCES[0], note: '' });
 
   const day = Math.min(90, Math.max(1, profile.completedDays + 1));
@@ -175,7 +182,7 @@ export function SpeakSandbox() {
       });
       void speakDutch(reply.reply, { rate: 0.92 });
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'De AI reageerde niet. Probeer opnieuw.');
+      setError(e instanceof Error ? e.message : 'The AI did not reply. Try again.');
     } finally {
       setSending(false);
     }
@@ -196,7 +203,7 @@ export function SpeakSandbox() {
       const text = await listenOnceBrowser('nl-NL');
       if (text) setInput((prev) => (prev ? `${prev} ${text}` : text));
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Spraakherkenning mislukt.');
+      setError(e instanceof Error ? e.message : 'Speech recognition failed.');
     }
   };
 
@@ -207,7 +214,7 @@ export function SpeakSandbox() {
     }
     await savePhrase({ nl: draft.nl, en: draft.en || '—', source: draft.source, note: draft.note || undefined });
     setDraft(null);
-    setToast('Bewaard in je zinnenlog');
+    setToast('Saved to your phrase log');
     await loadPhrases();
     await refresh();
   };
@@ -221,7 +228,7 @@ export function SpeakSandbox() {
       note: newPhrase.note || undefined,
     });
     setNewPhrase({ nl: '', en: '', source: newPhrase.source, note: '' });
-    setToast('Zin toegevoegd aan je log');
+    setToast('Sentence added to your log');
     await loadPhrases();
     await refresh();
   };
@@ -233,10 +240,13 @@ export function SpeakSandbox() {
     await refresh();
   };
 
-  const filtered = filterSource === 'Alle' ? phrases : phrases.filter((p) => p.source === filterSource);
+  const filtered = filterSource === 'All' ? phrases : phrases.filter((p) => sourceLabel(p.source) === filterSource);
   const sourceCounts = useMemo(() => {
     const m = new Map<string, number>();
-    for (const p of phrases) m.set(p.source, (m.get(p.source) ?? 0) + 1);
+    for (const p of phrases) {
+      const key = sourceLabel(p.source);
+      m.set(key, (m.get(key) ?? 0) + 1);
+    }
     return m;
   }, [phrases]);
 
@@ -247,8 +257,8 @@ export function SpeakSandbox() {
           <Mic size={22} />
         </span>
         <div>
-          <h1 className="text-2xl font-black leading-tight text-ink">Spreek-sandbox</h1>
-          <p className="text-xs font-bold text-muted">Vrij Nederlands praten met een AI-persona + je immersion-zinnenlog.</p>
+          <h1 className="text-2xl font-black leading-tight text-ink">Speak sandbox</h1>
+          <p className="text-xs font-bold text-muted">Talk freely in Dutch with an AI persona + your immersion phrase log.</p>
         </div>
       </div>
 
@@ -258,7 +268,7 @@ export function SpeakSandbox() {
           onClick={() => setTab('chat')}
           className={`press3d flex items-center justify-center gap-1.5 rounded-2xl border-2 px-3 py-2 text-sm font-black ${tab === 'chat' ? 'border-brandSkyDark bg-brandSky text-white' : 'border-line bg-surface text-muted'}`}
         >
-          <MessageCircle size={16} /> Gesprek
+          <MessageCircle size={16} /> Chat
         </button>
         <button
           type="button"
@@ -268,7 +278,7 @@ export function SpeakSandbox() {
           }}
           className={`press3d flex items-center justify-center gap-1.5 rounded-2xl border-2 px-3 py-2 text-sm font-black ${tab === 'log' ? 'border-brandPurpleDark bg-brandPurple text-white' : 'border-line bg-surface text-muted'}`}
         >
-          <BookOpen size={16} /> Zinnenlog
+          <BookOpen size={16} /> Phrase log
           <span className={`rounded-full px-1.5 text-[10px] ${tab === 'log' ? 'bg-white/25' : 'bg-surface2'}`}>{phrases.length}</span>
         </button>
       </div>
@@ -297,18 +307,18 @@ export function SpeakSandbox() {
           {draft && (
             <div className="rounded-3xl border-2 border-brandPurple/60 bg-purple-50 p-3 dark:bg-purple-500/15">
               <p className="flex items-center gap-1.5 text-xs font-black uppercase tracking-wide text-brandPurple">
-                <BookmarkPlus size={14} /> Zin bewaren in je log
+                <BookmarkPlus size={14} /> Save sentence to your log
               </p>
               <input
                 value={draft.nl}
                 onChange={(e) => setDraft({ ...draft, nl: e.target.value })}
-                placeholder="Nederlandse zin"
+                placeholder="Dutch sentence"
                 className="mt-2 w-full rounded-xl border-2 border-line bg-surface px-3 py-2 text-sm font-bold text-ink outline-none focus:border-brandPurple"
               />
               <input
                 value={draft.en}
                 onChange={(e) => setDraft({ ...draft, en: e.target.value })}
-                placeholder="Engelse vertaling (optioneel)"
+                placeholder="English translation (optional)"
                 className="mt-1.5 w-full rounded-xl border-2 border-line bg-surface px-3 py-2 text-sm font-bold text-ink outline-none focus:border-brandPurple"
               />
               <div className="mt-1.5 grid grid-cols-2 gap-1.5">
@@ -326,16 +336,16 @@ export function SpeakSandbox() {
                 <input
                   value={draft.note}
                   onChange={(e) => setDraft({ ...draft, note: e.target.value })}
-                  placeholder="Notitie (optioneel)"
+                  placeholder="Note (optional)"
                   className="rounded-xl border-2 border-line bg-surface px-2 py-2 text-sm font-bold text-ink outline-none focus:border-brandPurple"
                 />
               </div>
               <div className="mt-2 flex gap-2">
                 <ChunkyButton size="sm" color="purple" onClick={() => void saveDraft()}>
-                  Bewaar
+                  Save
                 </ChunkyButton>
                 <ChunkyButton size="sm" color="white" onClick={() => setDraft(null)}>
-                  Annuleer
+                  Cancel
                 </ChunkyButton>
               </div>
             </div>
@@ -349,7 +359,7 @@ export function SpeakSandbox() {
                   <div key={i} className="flex items-end justify-end gap-1.5">
                     <button
                       type="button"
-                      aria-label="Bewaar zin"
+                      aria-label="Save sentence"
                       onClick={() => setDraft({ nl: b.nl, en: '', source: SOURCES[0], note: '' })}
                       className="rounded-full p-1 text-muted hover:text-brandPurple"
                     >
@@ -364,7 +374,7 @@ export function SpeakSandbox() {
                   <div className="max-w-[92%] rounded-2xl rounded-bl-md border-2 border-line bg-surface2 px-3 py-2">
                     <div className="flex items-center gap-1.5">
                       <span className="rounded-full bg-brandOrange px-1.5 py-0.5 text-[9px] font-black uppercase text-white">{persona.name.split(' ')[0]}</span>
-                      <button type="button" aria-label="Lees voor" onClick={() => void speakDutch(b.nl, { rate: 0.9 })} className="rounded-full p-0.5 text-muted hover:text-brandSky">
+                      <button type="button" aria-label="Read aloud" onClick={() => void speakDutch(b.nl, { rate: 0.9 })} className="rounded-full p-0.5 text-muted hover:text-brandSky">
                         <Volume2 size={14} />
                       </button>
                       {b.en && (
@@ -378,7 +388,7 @@ export function SpeakSandbox() {
                       )}
                       <button
                         type="button"
-                        aria-label="Bewaar zin"
+                        aria-label="Save sentence"
                         onClick={() => setDraft({ nl: b.nl, en: b.en ?? '', source: SOURCES[0], note: '' })}
                         className="ml-auto rounded-full p-1 text-muted hover:text-brandPurple"
                       >
@@ -398,7 +408,7 @@ export function SpeakSandbox() {
             })}
             {sending && (
               <div className="flex justify-start">
-                <div className="rounded-2xl rounded-bl-md border-2 border-line bg-surface2 px-3 py-2 text-sm font-bold text-muted">{persona.name} typt…</div>
+                <div className="rounded-2xl rounded-bl-md border-2 border-line bg-surface2 px-3 py-2 text-sm font-bold text-muted">{persona.name} is typing…</div>
               </div>
             )}
           </div>
@@ -416,7 +426,7 @@ export function SpeakSandbox() {
                   className={`press3d flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border-2 text-white disabled:opacity-50 ${
                     voice.recording ? 'animate-pulse border-brandRedDark bg-brandRed' : 'border-brandPurpleDark bg-brandPurple'
                   }`}
-                  aria-label={voice.recording ? 'Stop opnemen' : 'Spreek in'}
+                  aria-label={voice.recording ? 'Stop recording' : 'Speak'}
                 >
                   <Mic size={20} />
                 </button>
@@ -428,7 +438,7 @@ export function SpeakSandbox() {
                   if (e.key === 'Enter') void send();
                 }}
                 disabled={sending}
-                placeholder="Typ of spreek je Nederlandse antwoord…"
+                placeholder="Type or speak your Dutch answer…"
                 className="min-w-0 flex-1 rounded-2xl border-2 border-line bg-surface2 px-3 py-3 text-[15px] font-bold text-ink outline-none placeholder:text-muted focus:border-brandSky disabled:opacity-60"
                 autoCapitalize="none"
                 autoCorrect="off"
@@ -439,19 +449,19 @@ export function SpeakSandbox() {
                 onClick={() => void send()}
                 disabled={!input.trim() || sending}
                 className="press3d flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border-2 border-duolingoDark bg-duolingo text-white disabled:opacity-50"
-                aria-label="Verstuur"
+                aria-label="Send"
               >
                 <Send size={20} />
               </button>
             </div>
             <p className="mt-2 text-center text-[11px] font-bold text-muted">
               {voice.recording
-                ? 'Opnemen… tik nog eens op de mic om te stoppen.'
+                ? 'Recording… tap the mic again to stop.'
                 : voice.mode === 'groq'
-                  ? 'Tik op de mic, spreek je zin in het Nederlands en tik nog eens om te stoppen.'
+                  ? 'Tap the mic, say your sentence in Dutch, and tap again to stop.'
                   : voice.mode === 'browser'
-                    ? 'Tik op de mic en spreek je zin in het Nederlands.'
-                    : 'Geen microfoon beschikbaar. Typ je antwoord hieronder.'}
+                    ? 'Tap the mic and say your sentence in Dutch.'
+                    : 'No microphone available. Type your answer below.'}
             </p>
           </div>
         </div>
@@ -462,19 +472,19 @@ export function SpeakSandbox() {
         <div className="mt-3 space-y-3">
           <div className="rounded-3xl border-2 border-line bg-surface p-4">
             <p className="flex items-center gap-1.5 text-sm font-black text-ink">
-              <BookmarkPlus size={16} className="text-brandPurple" /> Nieuwe zin bewaren
+              <BookmarkPlus size={16} className="text-brandPurple" /> Save a new sentence
             </p>
-            <p className="mt-0.5 text-[11px] font-bold text-muted">Uit series zoals Bluey, Brugklas of De Luizenmoeder, of uit je eigen gesprekken.</p>
+            <p className="mt-0.5 text-[11px] font-bold text-muted">From series like Bluey, Brugklas or De Luizenmoeder, or from your own conversations.</p>
             <input
               value={newPhrase.nl}
               onChange={(e) => setNewPhrase({ ...newPhrase, nl: e.target.value })}
-              placeholder="Nederlandse zin, bijv. 'Dat is toch wel ff wennen, zeg maar.'"
+              placeholder="Dutch sentence, e.g. 'Dat is toch wel ff wennen, zeg maar.'"
               className="mt-2 w-full rounded-xl border-2 border-line bg-surface2 px-3 py-2 text-sm font-bold text-ink outline-none focus:border-brandPurple"
             />
             <input
               value={newPhrase.en}
               onChange={(e) => setNewPhrase({ ...newPhrase, en: e.target.value })}
-              placeholder="Engelse vertaling"
+              placeholder="English translation"
               className="mt-1.5 w-full rounded-xl border-2 border-line bg-surface2 px-3 py-2 text-sm font-bold text-ink outline-none focus:border-brandPurple"
             />
             <div className="mt-1.5 grid grid-cols-2 gap-1.5">
@@ -482,7 +492,7 @@ export function SpeakSandbox() {
                 value={newPhrase.source}
                 onChange={(e) => setNewPhrase({ ...newPhrase, source: e.target.value })}
                 className="rounded-xl border-2 border-line bg-surface2 px-2 py-2 text-sm font-bold text-ink outline-none"
-                aria-label="Bron"
+                aria-label="Source"
               >
                 {SOURCES.map((s) => (
                   <option key={s} value={s}>
@@ -493,21 +503,21 @@ export function SpeakSandbox() {
               <input
                 value={newPhrase.note}
                 onChange={(e) => setNewPhrase({ ...newPhrase, note: e.target.value })}
-                placeholder="Notitie, bijv. 'Bluey S2E4'"
+                placeholder="Note, e.g. 'Bluey S2E4'"
                 className="rounded-xl border-2 border-line bg-surface2 px-2 py-2 text-sm font-bold text-ink outline-none focus:border-brandPurple"
               />
             </div>
             <div className="mt-2">
               <ChunkyButton full size="md" color="purple" icon={<BookmarkPlus size={16} />} disabled={!newPhrase.nl.trim()} onClick={() => void addManualPhrase()}>
-                Bewaar zin
+                Save sentence
               </ChunkyButton>
             </div>
           </div>
 
           {/* filters */}
           <div className="no-scrollbar flex gap-1.5 overflow-x-auto pb-1">
-            {['Alle', ...SOURCES].map((s) => {
-              const count = s === 'Alle' ? phrases.length : sourceCounts.get(s) ?? 0;
+            {['All', ...SOURCES].map((s) => {
+              const count = s === 'All' ? phrases.length : sourceCounts.get(s) ?? 0;
               return (
                 <button
                   key={s}
@@ -524,9 +534,9 @@ export function SpeakSandbox() {
           {filtered.length === 0 ? (
             <div className="rounded-3xl border-2 border-dashed border-line bg-surface px-4 py-8 text-center">
               <BookOpen size={30} className="mx-auto text-muted" />
-              <p className="mt-2 text-sm font-black text-ink">Nog geen zinnen bewaard</p>
+              <p className="mt-2 text-sm font-black text-ink">No sentences saved yet</p>
               <p className="mt-1 text-xs font-bold text-muted">
-                Hoor je een lekkere zin in Bluey, Brugklas of De Luizenmoeder? Bewaar hem hier en oefen hem later in de spreek-sessie.
+                Hear a nice sentence in Bluey, Brugklas or De Luizenmoeder? Save it here and practise it later in the speaking session.
               </p>
             </div>
           ) : (
@@ -536,23 +546,23 @@ export function SpeakSandbox() {
                   <div className="flex items-start justify-between gap-2">
                     <p className="text-[15px] font-black leading-snug text-ink">{p.nl}</p>
                     <div className="flex shrink-0 gap-1">
-                      <button type="button" aria-label="Lees voor" onClick={() => void speakDutch(p.nl, { rate: 0.9 })} className="rounded-lg border-2 border-line bg-surface2 p-1.5 text-brandSky">
+                      <button type="button" aria-label="Read aloud" onClick={() => void speakDutch(p.nl, { rate: 0.9 })} className="rounded-lg border-2 border-line bg-surface2 p-1.5 text-brandSky">
                         <Volume2 size={14} />
                       </button>
-                      <button type="button" aria-label="Verwijder zin" onClick={() => void deletePhrase(p.id)} className="rounded-lg border-2 border-line bg-surface2 p-1.5 text-brandRed">
+                      <button type="button" aria-label="Delete sentence" onClick={() => void deletePhrase(p.id)} className="rounded-lg border-2 border-line bg-surface2 p-1.5 text-brandRed">
                         <Trash2 size={14} />
                       </button>
                     </div>
                   </div>
                   {p.en && p.en !== '—' && <p className="mt-0.5 text-xs font-bold text-muted">{p.en}</p>}
                   <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                    <span className="rounded-full bg-brandPurple/15 px-2 py-0.5 text-[10px] font-black uppercase tracking-wide text-brandPurple">{p.source}</span>
+                    <span className="rounded-full bg-brandPurple/15 px-2 py-0.5 text-[10px] font-black uppercase tracking-wide text-brandPurple">{sourceLabel(p.source)}</span>
                     {p.note && <span className="text-[11px] font-bold text-muted">📝 {p.note}</span>}
                     <span className="ml-auto text-[10px] font-bold text-muted">{relativeDay(p.createdAt)}</span>
                   </div>
                 </div>
               ))}
-              <p className="text-center text-[11px] font-bold text-muted">{formatNumber(phrases.length)} zinnen in je persoonlijke immersion-log.</p>
+              <p className="text-center text-[11px] font-bold text-muted">{formatNumber(phrases.length)} sentences in your personal immersion log.</p>
             </div>
           )}
         </div>

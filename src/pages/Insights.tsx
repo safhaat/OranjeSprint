@@ -27,27 +27,27 @@ import { ToneRing } from '../utils/ToneRing';
 import { formatNumber, relativeDay } from '../utils/date';
 
 const CEFR_BANDS = [
-  { label: 'A1', from: 1, to: 15, desc: 'Klanken, kern & V2', color: 'bg-duolingo' },
-  { label: 'A2', from: 16, to: 35, desc: 'Verleden tijd & bijzinnen', color: 'bg-brandSky' },
-  { label: 'B1', from: 36, to: 65, desc: 'Er, passief & relatief', color: 'bg-brandPurple' },
-  { label: 'B1+', from: 66, to: 90, desc: 'Partikels, spreektaal & examen', color: 'bg-brandOrange' },
+  { label: 'A1', from: 1, to: 15, desc: 'Sounds, core & V2', color: 'bg-duolingo' },
+  { label: 'A2', from: 16, to: 35, desc: 'Past tense & clauses', color: 'bg-brandSky' },
+  { label: 'B1', from: 36, to: 65, desc: 'Er, passive & relative clauses', color: 'bg-brandPurple' },
+  { label: 'B1+', from: 66, to: 90, desc: 'Particles, spoken Dutch & exam', color: 'bg-brandOrange' },
 ];
 
 const TAG_LABEL: Record<string, string> = {
-  v2_order: 'V2-volgorde',
+  v2_order: 'V2 word order',
   de_het: 'de / het',
-  dt_spelling: 'dt-spelling',
-  perfectum: 'perfectum',
-  bijzin: 'bijzin',
-  scheidbaar: 'scheidbaar',
+  dt_spelling: 'd/t spelling',
+  perfectum: 'perfect tense',
+  bijzin: 'subordinate clause',
+  scheidbaar: 'separable verbs',
   niet_geen: 'niet / geen',
-  modaal: 'modaal',
-  adjectief: 'adjectief',
-  woordkeuze: 'woordkeuze',
+  modaal: 'modal verbs',
+  adjectief: 'adjective',
+  woordkeuze: 'word choice',
   spelling: 'spelling',
-  luisteren: 'luisteren',
-  schrijven: 'schrijven',
-  overig: 'overig',
+  luisteren: 'listening',
+  schrijven: 'writing',
+  overig: 'other',
 };
 
 const inputCls =
@@ -73,8 +73,8 @@ function formatBytes(n: number): string {
 }
 
 function keyStatus(stored: string, baked: string, custom: boolean): string {
-  if (!stored.trim()) return 'leeg';
-  return custom ? 'eigen sleutel' : 'standaard ingebouwd';
+  if (!stored.trim()) return 'empty';
+  return custom ? 'own key' : 'built-in default';
 }
 
 export function Insights() {
@@ -157,10 +157,10 @@ export function Insights() {
       downloadJson(`oranje-request-dag${startDay}.json`, req);
       setPackMsg({
         ok: true,
-        text: `Verzoekbestand gedownload: ${req.items.length} zinnen voor dagen ${req.days[0]}–${req.days[req.days.length - 1]}. Run nu op je pc: python pc-helper/sync.py --request oranje-request-dag${startDay}.json`,
+        text: `Request file downloaded: ${req.items.length} sentences for days ${req.days[0]}–${req.days[req.days.length - 1]}. Run this on your PC: python pc-helper/sync.py --request oranje-request-dag${startDay}.json`,
       });
     } catch (e) {
-      setPackMsg({ ok: false, text: `Verzoek maken mislukt: ${e instanceof Error ? e.message : 'onbekende fout'}` });
+      setPackMsg({ ok: false, text: `Could not make the request: ${e instanceof Error ? e.message : 'unknown error'}` });
     } finally {
       setPackBusy(false);
     }
@@ -174,9 +174,9 @@ export function Insights() {
       const text = await file.text();
       const res = await importAudioPackJson(text);
       await loadAudio();
-      setPackMsg({ ok: true, text: `Audio-pack geïmporteerd: ${res.imported} clips${res.skipped ? `, ${res.skipped} overgeslagen` : ''}. Klaar voor offline karaoke.` });
+      setPackMsg({ ok: true, text: `Audio pack imported: ${res.imported} clips${res.skipped ? `, ${res.skipped} skipped` : ''}. Ready for offline karaoke.` });
     } catch (e) {
-      setPackMsg({ ok: false, text: `Import mislukt: ${e instanceof Error ? e.message : 'ongeldig pack-bestand'}` });
+      setPackMsg({ ok: false, text: `Import failed: ${e instanceof Error ? e.message : 'invalid pack file'}` });
     } finally {
       setPackBusy(false);
       if (fileRef.current) fileRef.current.value = '';
@@ -186,12 +186,12 @@ export function Insights() {
   const wipeAudio = async () => {
     await clearAudioPack();
     await loadAudio();
-    setPackMsg({ ok: true, text: 'Audio-cache gewist. Nieuwe zinnen worden opnieuw via Gemini TTS gemaakt.' });
+    setPackMsg({ ok: true, text: 'Audio cache cleared. New sentences are made again through Gemini TTS.' });
   };
 
   const wipeLessons = async () => {
     const n = await clearLessonCache();
-    setCacheMsg(`${n} les(es) uit de cache gewist. Ze worden opnieuw gemaakt.`);
+    setCacheMsg(`${n} lesson(s) removed from the cache. They will be made again.`);
   };
 
   return (
@@ -201,8 +201,8 @@ export function Insights() {
           <BarChart3 size={22} />
         </span>
         <div>
-          <h1 className="text-2xl font-black leading-tight text-ink">Inzichten</h1>
-          <p className="text-xs font-bold text-muted">Voortgang, fouten en audio.</p>
+          <h1 className="text-2xl font-black leading-tight text-ink">Insights</h1>
+          <p className="text-xs font-bold text-muted">Progress, mistakes and audio.</p>
         </div>
       </div>
 
@@ -211,23 +211,23 @@ export function Insights() {
         <div className="flex items-center gap-3">
           <ToneRing value={knownPct} size={68} stroke={8} label={currentLevel} />
           <div className="min-w-0 flex-1">
-            <p className="text-[11px] font-black uppercase tracking-wide text-muted">Actieve woordenschat</p>
+            <p className="text-[11px] font-black uppercase tracking-wide text-muted">Active vocabulary</p>
             <p className="text-2xl font-black leading-tight text-ink">
               {formatNumber(profile.knownWords)} <span className="text-base font-extrabold text-muted">/ 2.500</span>
             </p>
             <p className="text-xs font-bold text-muted">
-              {profile.knownWords >= 2500 ? 'Doel gehaald! Blijf herhalen.' : `Nog ${formatNumber(Math.max(0, 2500 - profile.knownWords))} woorden tot het B1+-doel.`}
+              {profile.knownWords >= 2500 ? 'Goal reached! Keep reviewing.' : `${formatNumber(Math.max(0, 2500 - profile.knownWords))} words to go to the B1+ goal.`}
             </p>
           </div>
         </div>
         <div className="mt-3 grid grid-cols-3 gap-2 text-center">
           {[
-            { v: stats.xp, l: 'Totaal XP', c: 'text-brandOrange' },
+            { v: stats.xp, l: 'Total XP', c: 'text-brandOrange' },
             { v: streak, l: 'Streak', c: 'text-brandRed' },
-            { v: `${profile.completedDays}/90`, l: 'Dagen', c: 'text-brandSky' },
-            { v: profile.dueCount, l: 'FSRS klaar', c: 'text-brandPurple' },
-            { v: stats.sessions, l: 'Sessies', c: 'text-duolingo' },
-            { v: `x${stats.bestCombo}`, l: 'Beste combo', c: 'text-brandOrange' },
+            { v: `${profile.completedDays}/90`, l: 'Days', c: 'text-brandSky' },
+            { v: profile.dueCount, l: 'Reviews due', c: 'text-brandPurple' },
+            { v: stats.sessions, l: 'Sessions', c: 'text-duolingo' },
+            { v: `x${stats.bestCombo}`, l: 'Best combo', c: 'text-brandOrange' },
           ].map((s) => (
             <div key={s.l} className="rounded-2xl border-2 border-line bg-surface2 px-2 py-2">
               <p className={`text-lg font-black ${s.c}`}>{s.v}</p>
@@ -240,8 +240,8 @@ export function Insights() {
       {/* 2. CEFR progress */}
       <section className="rounded-3xl border-2 border-line bg-surface p-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-base font-black text-ink">CEFR-voortgang</h2>
-          <span className="rounded-full bg-brandSky/15 px-2.5 py-0.5 text-xs font-black text-brandSky">Nu: {currentLevel}</span>
+          <h2 className="text-base font-black text-ink">CEFR progress</h2>
+          <span className="rounded-full bg-brandSky/15 px-2.5 py-0.5 text-xs font-black text-brandSky">Now: {currentLevel}</span>
         </div>
         <div className="mt-3 space-y-3">
           {CEFR_BANDS.map((b) => {
@@ -270,7 +270,7 @@ export function Insights() {
       {/* 3. Error journal */}
       <section className="rounded-3xl border-2 border-line bg-surface p-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-base font-black text-ink">Foutenlogboek</h2>
+          <h2 className="text-base font-black text-ink">Mistake log</h2>
           <span className="rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-black text-rose-700 dark:bg-rose-500/20 dark:text-rose-100">
             {profile.errorCount} open
           </span>
@@ -278,7 +278,7 @@ export function Insights() {
 
         {tags.length === 0 ? (
           <p className="mt-2 text-sm font-bold text-muted">
-            Nog geen fouten gelogd. Fouten uit schrijf- en luisteroefeningen komen hier automatisch binnen en worden morgen opnieuw gedrild via FSRS.
+            No mistakes logged yet. Mistakes from writing and listening exercises arrive here automatically and are drilled again tomorrow through FSRS.
           </p>
         ) : (
           <>
@@ -314,11 +314,11 @@ export function Insights() {
                   <div className="mt-1.5 flex justify-end">
                     {e.resolved ? (
                       <span className="inline-flex items-center gap-1 text-[11px] font-black uppercase text-duolingo">
-                        <CheckCircle2 size={13} /> opgelost
+                        <CheckCircle2 size={13} /> resolved
                       </span>
                     ) : (
                       <button type="button" onClick={() => void resolveError(e.id)} className="inline-flex items-center gap-1 rounded-full border-2 border-line bg-surface px-2 py-0.5 text-[11px] font-extrabold text-muted active:translate-y-[1px]">
-                        <Circle size={12} /> Markeer opgelost
+                        <Circle size={12} /> Mark resolved
                       </button>
                     )}
                   </div>
@@ -328,7 +328,7 @@ export function Insights() {
 
             <div className="mt-3 flex justify-end">
               <button type="button" onClick={() => void removeResolved()} className="inline-flex items-center gap-1 text-[11px] font-bold text-muted underline">
-                <Trash2 size={12} /> Verwijder opgeloste fouten
+                <Trash2 size={12} /> Delete resolved mistakes
               </button>
             </div>
           </>
@@ -338,49 +338,49 @@ export function Insights() {
       {/* 4. Audio */}
       <section className="rounded-3xl border-2 border-line bg-surface p-4">
         <h2 className="flex items-center gap-1.5 text-base font-black text-ink">
-          <Server size={17} className="text-brandPurple" /> Audio & uitspraak
+          <Server size={17} className="text-brandPurple" /> Audio & pronunciation
         </h2>
         <p className="mt-1 text-[11px] font-bold text-muted">
-          Elke Nederlandse uitspraak gaat eerst via Google Gemini TTS ({DEFAULT_TTS_MODEL}, stemmen {TTS_VOICES.A} en {TTS_VOICES.B}) met je sleutel. Elke clip wordt één keer gemaakt en daarna lokaal bewaard.
+          Every Dutch pronunciation goes first through Google Gemini TTS ({DEFAULT_TTS_MODEL}, voices {TTS_VOICES.A} and {TTS_VOICES.B}) with your key. Each clip is made once and then stored locally.
         </p>
 
         <div className="mt-3 grid grid-cols-3 gap-2 text-center">
           <div className="rounded-2xl border-2 border-line bg-surface2 px-2 py-2">
             <p className="text-lg font-black text-brandPurple">{audioStats.count}</p>
-            <p className="text-[10px] font-black uppercase tracking-wide text-muted">Clips bewaard</p>
+            <p className="text-[10px] font-black uppercase tracking-wide text-muted">Clips saved</p>
           </div>
           <div className="rounded-2xl border-2 border-line bg-surface2 px-2 py-2">
             <p className="text-lg font-black text-brandPurple">{formatBytes(audioStats.bytes)}</p>
-            <p className="text-[10px] font-black uppercase tracking-wide text-muted">Opslag</p>
+            <p className="text-[10px] font-black uppercase tracking-wide text-muted">Storage</p>
           </div>
           <div className="rounded-2xl border-2 border-line bg-surface2 px-2 py-2">
             <p className="text-sm font-black text-brandPurple">{audioStats.newest ? relativeDay(audioStats.newest) : '—'}</p>
-            <p className="text-[10px] font-black uppercase tracking-wide text-muted">Nieuwste</p>
+            <p className="text-[10px] font-black uppercase tracking-wide text-muted">Newest</p>
           </div>
         </div>
 
         <div className="mt-3 flex items-center justify-between gap-2">
-          <p className="text-[10px] font-bold text-muted">De app gebruikt eerst Gemini TTS met je sleutel. Bij een netwerk- of quotafout probeert hij een tweede Gemini TTS-model en daarna opnieuw. De browserstem is alleen de laatste terugvaloptie.</p>
+          <p className="text-[10px] font-bold text-muted">The app first uses Gemini TTS with your key. On a network or quota error it tries a second Gemini TTS model and then retries. The browser voice is only the last fallback.</p>
           <button type="button" onClick={() => void wipeAudio()} disabled={audioStats.count === 0} className="inline-flex shrink-0 items-center gap-1 text-[11px] font-bold text-muted underline disabled:opacity-40">
-            <Trash2 size={12} /> Wis audio-cache
+            <Trash2 size={12} /> Clear audio cache
           </button>
         </div>
 
         <details className="mt-3 rounded-2xl border-2 border-line bg-surface2 px-3 py-2">
-          <summary className="cursor-pointer text-xs font-extrabold text-ink">Optioneel: offline audiopack van je pc (edge-tts met woord-timings)</summary>
+          <summary className="cursor-pointer text-xs font-extrabold text-ink">Optional: offline audio pack from your PC (edge-tts with word timings)</summary>
           <p className="mt-2 text-[11px] font-bold text-muted">
-            1. Tik op <span className="font-black text-ink">Verzoekbestand</span>: je krijgt de zinnen van dagen {startDay}–{Math.min(90, startDay + 6)}.
+            1. Tap <span className="font-black text-ink">Request file</span>: you get the sentences for days {startDay}–{Math.min(90, startDay + 6)}.
             <br />
-            2. Run op je pc: <code className="rounded bg-surface px-1">python pc-helper/sync.py --request oranje-request-dag{startDay}.json</code>.
+            2. Run this on your PC: <code className="rounded bg-surface px-1">python pc-helper/sync.py --request oranje-request-dag{startDay}.json</code>.
             <br />
-            3. Importeer <span className="font-black text-ink">oranje-pack.json</span> hieronder. De app gebruikt die clips alleen als Gemini TTS niet werkt.
+            3. Import <span className="font-black text-ink">oranje-pack.json</span> below. The app uses those clips only when Gemini TTS does not work.
           </p>
           <div className="mt-2 grid grid-cols-2 gap-2">
             <ChunkyButton size="sm" color="purple" icon={<Download size={14} />} disabled={packBusy} onClick={() => void makeRequest()}>
-              Verzoekbestand
+              Request file
             </ChunkyButton>
             <ChunkyButton size="sm" color="sky" icon={<Upload size={14} />} disabled={packBusy} onClick={() => fileRef.current?.click()}>
-              Importeer pack
+              Import pack
             </ChunkyButton>
           </div>
           <input ref={fileRef} type="file" accept=".json,application/json" className="hidden" onChange={(e) => void onImportFile(e.target.files?.[0] ?? null)} />
@@ -398,9 +398,9 @@ export function Insights() {
         <button type="button" onClick={() => setShowAdvanced((v) => !v)} aria-expanded={showAdvanced} className="flex w-full items-center justify-between gap-2 text-left">
           <div>
             <h2 className="flex items-center gap-1.5 text-base font-black text-ink">
-              <KeyRound size={17} className="text-brandOrange" /> Geavanceerd & instellingen
+              <KeyRound size={17} className="text-brandOrange" /> Advanced & settings
             </h2>
-            <p className="mt-0.5 text-[11px] font-bold text-muted">AI werkt standaard. Hier kun je eigen sleutels, thema en cache beheren.</p>
+            <p className="mt-0.5 text-[11px] font-bold text-muted">AI works out of the box. Here you can manage your own keys, theme and cache.</p>
           </div>
           <ChevronDown size={20} className={`shrink-0 text-muted transition-transform ${showAdvanced ? 'rotate-180' : ''}`} />
         </button>
@@ -429,7 +429,7 @@ export function Insights() {
               <div className="mt-1.5 grid grid-cols-2 gap-2">
                 <div>
                   <label className={labelCls} htmlFor="gemini-model">
-                    Chatmodel
+                    Chat model
                   </label>
                   <input id="gemini-model" value={settings.geminiModel} onChange={(e) => updateSettings({ geminiModel: e.target.value })} className={inputCls} spellCheck={false} />
                 </div>
@@ -440,7 +440,7 @@ export function Insights() {
                 </div>
               </div>
               <p className="mt-1 text-[10px] font-bold text-muted">
-                Gebruikt voor lessen, schrijffeedback en TTS ({DEFAULT_TTS_MODEL}).
+                Used for lessons, writing feedback and TTS ({DEFAULT_TTS_MODEL}).
               </p>
             </div>
 
@@ -466,7 +466,7 @@ export function Insights() {
               <div className="mt-1.5 grid grid-cols-2 gap-2">
                 <div>
                   <label className={labelCls} htmlFor="groq-model">
-                    Chatmodel
+                    Chat model
                   </label>
                   <input id="groq-model" value={settings.groqModel} onChange={(e) => updateSettings({ groqModel: e.target.value })} className={inputCls} spellCheck={false} />
                 </div>
@@ -476,7 +476,7 @@ export function Insights() {
                   </ChunkyButton>
                 </div>
               </div>
-              <p className="mt-1 text-[10px] font-bold text-muted">Gebruikt voor Whisper-spraakherkenning en als AI-terugvaloptie.</p>
+              <p className="mt-1 text-[10px] font-bold text-muted">Used for Whisper speech recognition and as an AI fallback.</p>
             </div>
 
             {testResult && (
@@ -493,7 +493,7 @@ export function Insights() {
                 }}
                 className={`flex items-center justify-center gap-1.5 rounded-2xl border-2 px-3 py-2 text-sm font-black ${settings.theme === 'light' ? 'border-brandOrange bg-orange-100 text-orange-800' : 'border-line bg-surface2 text-muted'}`}
               >
-                <Sun size={16} /> Licht
+                <Sun size={16} /> Light
               </button>
               <button
                 type="button"
@@ -502,13 +502,13 @@ export function Insights() {
                 }}
                 className={`flex items-center justify-center gap-1.5 rounded-2xl border-2 px-3 py-2 text-sm font-black ${settings.theme === 'dark' ? 'border-brandSky bg-sky-100 text-sky-800 dark:bg-sky-500/20 dark:text-sky-100' : 'border-line bg-surface2 text-muted'}`}
               >
-                <Moon size={16} /> Donker
+                <Moon size={16} /> Dark
               </button>
             </div>
 
             <div className="mt-2 flex items-center justify-between rounded-2xl border-2 border-line bg-surface2 px-3 py-2">
               <span className="flex items-center gap-1.5 text-sm font-extrabold text-ink">
-                <Volume2 size={16} className="text-brandSky" /> Geluidseffecten
+                <Volume2 size={16} className="text-brandSky" /> Sound effects
               </span>
               <button
                 type="button"
@@ -523,17 +523,17 @@ export function Insights() {
 
             <div className="mt-2 flex items-center justify-between gap-2 rounded-2xl border-2 border-line bg-surface2 px-3 py-2">
               <div className="min-w-0">
-                <p className="text-xs font-extrabold text-ink">AI-lescache</p>
-                <p className="text-[10px] font-bold text-muted">Gegenereerde lessen worden lokaal bewaard.</p>
+                <p className="text-xs font-extrabold text-ink">AI lesson cache</p>
+                <p className="text-[10px] font-bold text-muted">Generated lessons are saved locally.</p>
               </div>
               <ChunkyButton size="sm" color="white" icon={<RefreshCw size={13} />} onClick={() => void wipeLessons()}>
-                Wis cache
+                Clear cache
               </ChunkyButton>
             </div>
             {cacheMsg && <p className="mt-1 text-[11px] font-bold text-muted">{cacheMsg}</p>}
 
             <p className="mt-3 text-[10px] font-bold text-muted">
-              {profile.totalLemmas} startwoorden in de database • {formatNumber(profile.knownWords)} actief gekend • fouten worden automatisch als FSRS-kaart voor morgen klaargezet.
+              {profile.totalLemmas} starter words in the database • {formatNumber(profile.knownWords)} actively known • mistakes are queued automatically as FSRS cards for tomorrow.
             </p>
           </div>
         )}

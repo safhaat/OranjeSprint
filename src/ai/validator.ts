@@ -132,7 +132,7 @@ export const readingSchema = z.object({
 });
 
 export const listeningSchema = z.object({
-  title: z.string().default('Luisteren'),
+  title: z.string().default('Listening'),
   script: z.array(z.object({ speaker: z.enum(['A', 'B']), text: z.string(), translation: z.string().optional() })).min(2),
   gistQuestion: z.object({
     question: z.string(),
@@ -140,7 +140,7 @@ export const listeningSchema = z.object({
     answerIndex: z.coerce.number(),
     translation: z.string().optional(),
   }),
-  dictation: z.object({ audioText: z.string(), hint: z.string().default('Typ wat je hoort.'), translation: z.string().optional() }),
+  dictation: z.object({ audioText: z.string(), hint: z.string().default('Type what you hear.'), translation: z.string().optional() }),
   minimalPairs: z.array(z.object({ a: z.string(), b: z.string(), enA: z.string(), enB: z.string() })).default([]),
 });
 
@@ -149,7 +149,7 @@ export const writingSchema = z.object({
     translation: z.string().default(''),
     brokenTokens: z.array(z.string()).min(2),
     correctOrder: z.array(z.string()).min(2),
-    hint: z.string().default('Zet de woorden in de goede volgorde.'),
+    hint: z.string().default('Put the words in the right order.'),
   }),
   translations: z
     .array(z.object({ promptEn: z.string(), promptAr: z.string().default(''), answer: z.string(), alt: z.array(z.string()).optional() }))
@@ -193,7 +193,7 @@ export const writingGradeSchema = z.object({
   diff: z
     .array(z.object({ type: z.enum(['same', 'del', 'ins']), text: z.string(), tag: z.string().optional() }))
     .default([]),
-  feedback: z.string().default('Goed geprobeerd!'),
+  feedback: z.string().default('Good try!'),
   errorTags: z.array(z.string()).default([]),
   translation: z.string().optional(),
 });
@@ -220,7 +220,7 @@ export function parseJsonLoose(text: string): unknown {
     if (start >= 0 && end > start) {
       return JSON.parse(s.slice(start, end + 1));
     }
-    throw new Error('AI antwoord was geen geldige JSON.');
+    throw new Error('AI reply was not valid JSON.');
   }
 }
 
@@ -270,7 +270,7 @@ export function sanitizeConcept(c: ConceptScreen): ConceptScreen {
   return {
     ...c,
     screenType: 'visual_concept_card',
-    badge: clampShort(c.badge || 'GRAMMATICA', 28),
+    badge: clampShort(c.badge || 'GRAMMAR', 28),
     headline: clampShort(c.headline, 80),
     ruleMicroText: clampProse(c.ruleMicroText),
     ruleEnHint: c.ruleEnHint ? clampShort(c.ruleEnHint, 150) : undefined,
@@ -353,7 +353,7 @@ export function validateLesson(raw: unknown): LessonAst {
   for (const c of lesson.concepts) {
     c.ruleMicroText = clampProse(c.ruleMicroText);
     if (!c.visualWidget || !c.visualWidget.type) {
-      throw new Error('Concept mist een verplicht visueel widget.');
+      throw new Error('Concept is missing a required visual widget.');
     }
   }
   return sanitizeLesson(lesson);
@@ -364,7 +364,7 @@ export function validateWritingGrade(raw: unknown): WritingGrade {
   return {
     corrected: parsed.corrected,
     diff: parsed.diff,
-    feedback: clampProse(parsed.feedback || 'Goed geprobeerd!'),
+    feedback: clampProse(parsed.feedback || 'Good try!'),
     errorTags: parsed.errorTags.map((t) => String(t).trim().toLowerCase().replace(/\s+/g, '_')).filter(Boolean).slice(0, 5),
     translation: parsed.translation ? clampShort(parsed.translation, 220) : undefined,
   };

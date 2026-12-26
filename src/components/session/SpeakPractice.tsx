@@ -21,7 +21,7 @@ interface SpeakPracticeProps {
 }
 
 /** Listen -> speak -> compare (Groq Whisper / SpeechRecognition / manual typing). Low-pressure by design. */
-export function SpeakPractice({ target, translation, focus, audioKey, api, onDone, selfRate = false, doneLabel = 'Volgende', sampleAnswer, compareTarget }: SpeakPracticeProps) {
+export function SpeakPractice({ target, translation, focus, audioKey, api, onDone, selfRate = false, doneLabel = 'Next', sampleAnswer, compareTarget }: SpeakPracticeProps) {
   const voice = useVoiceInput();
   const [heard, setHeard] = useState<string | null>(null);
   const [manual, setManual] = useState('');
@@ -74,9 +74,9 @@ export function SpeakPractice({ target, translation, focus, audioKey, api, onDon
         const { listenOnceBrowser } = await import('../../ai/speech');
         const text = await listenOnceBrowser('nl-NL', 8000);
         if (text) handleHeard(text);
-        else setMicError('Niets verstaan. Probeer opnieuw of typ je zin hieronder.');
+        else setMicError('Nothing heard. Try again or type your sentence below.');
       } catch (e) {
-        setMicError(e instanceof Error ? e.message : 'Spraakherkenning mislukt. Typ je zin hieronder.');
+        setMicError(e instanceof Error ? e.message : 'Speech recognition failed. Type your sentence below.');
       } finally {
         setListening(false);
       }
@@ -103,7 +103,7 @@ export function SpeakPractice({ target, translation, focus, audioKey, api, onDon
     if (good) {
       await api.correct(undefined, 12);
     } else {
-      await api.wrong({ title: 'Bijna!', message: 'Zeg de zin nog een keer hardop na.', correction: sampleAnswer ?? target });
+      await api.wrong({ title: 'Almost!', message: 'Say the sentence out loud again.', correction: sampleAnswer ?? target });
     }
     setRating(false);
     onDone();
@@ -120,7 +120,7 @@ export function SpeakPractice({ target, translation, focus, audioKey, api, onDon
         {translation && <p className="mt-1 text-xs font-bold text-muted">{translation}</p>}
         <div className="mt-3 flex justify-center gap-2">
           <ChunkyButton size="sm" color="sky" icon={<Volume2 size={15} />} onClick={playTarget}>
-            Luister
+            Listen
           </ChunkyButton>
         </div>
       </div>
@@ -136,28 +136,28 @@ export function SpeakPractice({ target, translation, focus, audioKey, api, onDon
               className={`press3d inline-flex h-16 w-16 items-center justify-center rounded-full border-2 text-white disabled:opacity-60 ${
                 voice.recording ? 'animate-pulse border-brandRedDark bg-brandRed' : 'border-brandPurpleDark bg-brandPurple'
               }`}
-              aria-label={voice.recording ? 'Stop met opnemen' : 'Spreek in'}
+              aria-label={voice.recording ? 'Stop recording' : 'Speak'}
             >
               {voice.recording ? <Square size={24} /> : <Mic size={26} />}
             </button>
             <p className="text-xs font-bold text-muted">
               {listening || voice.busy
-                ? 'Bezig met luisteren…'
+                ? 'Listening…'
                 : voice.recording
-                  ? 'Opnemen… tik om te stoppen.'
+                  ? 'Recording… tap to stop.'
                   : voice.mode === 'groq'
-                    ? 'Tik op de mic, spreek de zin na en tik weer om te stoppen.'
-                    : 'Tik op de mic en spreek de zin na.'}
+                    ? 'Tap the mic, repeat the sentence, and tap again to stop.'
+                    : 'Tap the mic and repeat the sentence.'}
             </p>
             {(micError || voice.error) && <p className="text-center text-xs font-bold text-brandRed">{micError || voice.error}</p>}
             <p className="text-center text-[11px] font-bold text-muted">
-              {voice.mode === 'groq' ? 'Spraakherkenning: Groq Whisper (nl)' : 'Spraakherkenning: browser (nl-NL)'}
+              {voice.mode === 'groq' ? 'Speech recognition: Groq Whisper (nl)' : 'Speech recognition: browser (nl-NL)'}
             </p>
           </div>
         ) : (
           <div className="flex flex-col items-center gap-2">
             <p className="text-center text-xs font-bold text-muted">
-              Geen microfoon-STT beschikbaar. Typ hieronder wat je zou zeggen (of zeg het hardop en tik daarna op Controleer).
+              No microphone speech recognition available. Type below what you would say (or say it out loud and then tap Check).
             </p>
           </div>
         )}
@@ -172,7 +172,7 @@ export function SpeakPractice({ target, translation, focus, audioKey, api, onDon
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') checkManual();
                 }}
-                placeholder={voice.mode === 'none' ? 'Typ je zin…' : 'Of typ je zin hier…'}
+                placeholder={voice.mode === 'none' ? 'Type your sentence…' : 'Or type your sentence here…'}
                 className="min-w-0 flex-1 rounded-2xl border-2 border-line bg-surface2 px-3 py-2 text-base font-bold text-ink outline-none placeholder:text-muted focus:border-brandSky"
                 autoCapitalize="none"
                 autoCorrect="off"
@@ -187,7 +187,7 @@ export function SpeakPractice({ target, translation, focus, audioKey, api, onDon
 
         {heard && result && (
           <div className="mt-3">
-            <p className="mb-1 text-[11px] font-black uppercase tracking-wide text-muted">Jij zei</p>
+            <p className="mb-1 text-[11px] font-black uppercase tracking-wide text-muted">You said</p>
             <p className="rounded-2xl bg-surface2 px-3 py-2 text-base font-bold text-ink">{heard}</p>
             <div className="mt-2 flex flex-wrap items-center gap-1.5">
               {result.words.map((w, i) => (
@@ -197,24 +197,24 @@ export function SpeakPractice({ target, translation, focus, audioKey, api, onDon
               ))}
             </div>
             <p className={`mt-2 text-sm font-black ${scorePct >= 80 ? 'text-duolingo' : scorePct >= 50 ? 'text-brandOrange' : 'text-brandRed'}`}>
-              {scorePct >= 90 ? `Top! ${scorePct}% herkend` : scorePct >= 60 ? `Goed bezig: ${scorePct}% herkend` : `Blijf oefenen: ${scorePct}% herkend`}
+              {scorePct >= 90 ? `Top! ${scorePct}% recognised` : scorePct >= 60 ? `Nice work: ${scorePct}% recognised` : `Keep practising: ${scorePct}% recognised`}
             </p>
             {result.words.some((w) => !w.ok) && (
               <p className="mt-1 text-xs font-bold text-muted">
-                Lastige woorden: {result.words.filter((w) => !w.ok).map((w) => w.word).join(', ')}
+                Tricky words: {result.words.filter((w) => !w.ok).map((w) => w.word).join(', ')}
               </p>
             )}
             <div className="mt-3 flex gap-2">
               <ChunkyButton color="white" size="md" icon={<RotateCcw size={15} />} onClick={retry}>
-                Opnieuw
+                Retry
               </ChunkyButton>
               {selfRate ? (
                 <>
                   <ChunkyButton color="green" size="md" className="flex-1" onClick={() => void ratingBusy(true)} disabled={rating}>
-                    Goed
+                    Good
                   </ChunkyButton>
                   <ChunkyButton color="white" size="md" className="flex-1" onClick={() => void ratingBusy(false)} disabled={rating}>
-                    Nog niet
+                    Not yet
                   </ChunkyButton>
                 </>
               ) : (
@@ -226,13 +226,13 @@ export function SpeakPractice({ target, translation, focus, audioKey, api, onDon
                   onClick={() => {
                     if (scorePct >= 50) {
                       api.addXp(5);
-                      void api.correct(scorePct >= 80 ? 'Sterk nagezegd!' : 'Goed geprobeerd!', 5).then(onDone);
+                      void api.correct(scorePct >= 80 ? 'Great repetition!' : 'Good try!', 5).then(onDone);
                     } else {
                       onDone();
                     }
                   }}
                 >
-                  Volgende
+                  Next
                 </ChunkyButton>
               )}
             </div>
@@ -242,7 +242,7 @@ export function SpeakPractice({ target, translation, focus, audioKey, api, onDon
         {!heard && attempt > 0 && (
           <div className="mt-3 flex justify-center">
             <button type="button" onClick={onDone} className="text-xs font-bold text-muted underline">
-              Overslaan (niet verplicht)
+              Skip (optional)
             </button>
           </div>
         )}
@@ -250,7 +250,7 @@ export function SpeakPractice({ target, translation, focus, audioKey, api, onDon
 
       {heard && sampleAnswer && selfRate && (
         <div className="rounded-2xl border-2 border-dashed border-line bg-surface2 px-3 py-2">
-          <p className="text-[11px] font-black uppercase tracking-wide text-muted">Voorbeeldantwoord</p>
+          <p className="text-[11px] font-black uppercase tracking-wide text-muted">Sample answer</p>
           <p className="text-sm font-extrabold text-ink">{sampleAnswer}</p>
         </div>
       )}
@@ -258,7 +258,7 @@ export function SpeakPractice({ target, translation, focus, audioKey, api, onDon
       {!heard && (
         <div className="text-center">
           <button type="button" onClick={onDone} className="text-xs font-bold text-muted underline">
-            {doneLabel === 'Volgende' ? 'Overslaan' : doneLabel}
+            {doneLabel === 'Next' ? 'Skip' : doneLabel}
           </button>
         </div>
       )}

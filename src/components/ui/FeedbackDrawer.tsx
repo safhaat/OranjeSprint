@@ -72,7 +72,7 @@ export function FeedbackDrawer({ feedback, onContinue }: FeedbackDrawerProps) {
                   onClick={onContinue}
                   autoFocus
                 >
-                  {feedback.buttonLabel ?? (feedback.kind === 'correct' ? 'DOORGAAN' : 'BEGREPEN')}
+                  {feedback.buttonLabel ?? (feedback.kind === 'correct' ? 'CONTINUE' : 'GOT IT')}
                 </ChunkyButton>
               </div>
             </div>

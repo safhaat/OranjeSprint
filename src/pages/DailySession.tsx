@@ -31,18 +31,18 @@ const RESCUE_STAGES = ['blitz', 'mini'] as const;
 
 const STAGE_LABEL: Record<string, string> = {
   blitz: '1 • FSRS Blitz',
-  spotlight: '2 • Visuele Spotlight',
-  input: '3 • Lezen & Luisteren',
-  writing: '4 • Schrijflab',
-  speaking: '5 • Spreek-Boss',
-  mini: 'Mini-dialoog',
+  spotlight: '2 • Visual Spotlight',
+  input: '3 • Reading & Listening',
+  writing: '4 • Writing Lab',
+  speaking: '5 • Speaking Boss',
+  mini: 'Mini-dialogue',
 };
 
 const SOURCE_LABEL: Record<LessonSource, string> = {
-  preloaded: 'vooraf geschreven les',
-  gemini: 'AI-les (Gemini)',
-  groq: 'AI-les (Groq)',
-  offline: 'offline les',
+  preloaded: 'pre-written lesson',
+  gemini: 'AI lesson (Gemini)',
+  groq: 'AI lesson (Groq)',
+  offline: 'offline lesson',
 };
 
 /** Rescue mini-dialogue: listen to 3 lines and answer 1 gist question. */
@@ -71,12 +71,12 @@ function MiniDialogue({ lesson, day, api, onComplete }: { lesson: LessonAst; day
     if (busy) return;
     setBusy(true);
     if (i === q.answerIndex) {
-      await api.correct('Goed geluisterd!', 10);
+      await api.correct('Good listening!', 10);
       setBusy(false);
       onComplete();
     } else {
       setWrongIdx(i);
-      await api.wrong({ title: 'Bijna!', message: 'Luister nog eens naar het gesprek.', correction: `Het juiste antwoord is: ${q.options[q.answerIndex]}` });
+      await api.wrong({ title: 'Almost!', message: 'Listen to the dialogue again.', correction: `The right answer is: ${q.options[q.answerIndex]}` });
       setWrongIdx(null);
       setBusy(false);
     }
@@ -85,7 +85,7 @@ function MiniDialogue({ lesson, day, api, onComplete }: { lesson: LessonAst; day
   return (
     <div className="space-y-3">
       <div className="rounded-3xl border-2 border-line bg-surface p-4">
-        <p className="text-[11px] font-black uppercase tracking-wide text-brandOrange">Mini-dialoog</p>
+        <p className="text-[11px] font-black uppercase tracking-wide text-brandOrange">Mini-dialogue</p>
         <h3 className="mt-0.5 text-lg font-black text-ink">{lesson.listening.title}</h3>
         <div className="mt-3 space-y-2">
           {lines.map((l, i) => (
@@ -105,7 +105,7 @@ function MiniDialogue({ lesson, day, api, onComplete }: { lesson: LessonAst; day
         </div>
         <div className="mt-3">
           <ChunkyButton full color="sky" icon={<Volume2 size={16} />} disabled={playing} onClick={() => void playAll()}>
-            {playing ? 'Bezig…' : 'Beluister het gesprek'}
+            {playing ? 'Playing…' : 'Play the dialogue'}
           </ChunkyButton>
         </div>
       </div>
@@ -162,7 +162,7 @@ export function DailySession({ day, mode, onExit }: DailySessionProps) {
       })
       .catch((e) => {
         if (!alive) return;
-        setLoadError(e instanceof Error ? e.message : 'Les laden mislukt.');
+        setLoadError(e instanceof Error ? e.message : 'Could not load the lesson.');
         setLoading(false);
       });
     return () => {
@@ -205,7 +205,7 @@ export function DailySession({ day, mode, onExit }: DailySessionProps) {
       const total = (gain ?? 10) + bonus;
       addXpLocal(total);
       feedback.correct(next);
-      await showFeedback({ kind: 'correct', title: 'Lekker bezig!', message, xp: total, buttonLabel: 'DOORGAAN' });
+      await showFeedback({ kind: 'correct', title: 'Nice work!', message, xp: total, buttonLabel: 'CONTINUE' });
     },
     [addXpLocal, showFeedback],
   );
@@ -217,10 +217,10 @@ export function DailySession({ day, mode, onExit }: DailySessionProps) {
       feedback.wrong();
       await showFeedback({
         kind: 'wrong',
-        title: opts.title ?? 'Bijna!',
+        title: opts.title ?? 'Almost!',
         message: opts.message,
         correction: opts.correction,
-        buttonLabel: 'BEGREPEN',
+        buttonLabel: 'GOT IT',
       });
     },
     [showFeedback],
@@ -231,7 +231,7 @@ export function DailySession({ day, mode, onExit }: DailySessionProps) {
       try {
         await recordError({ ...e, day: e.day ?? day });
       } catch (err) {
-        console.error('Fout loggen mislukt', err);
+        console.error('Could not log the mistake', err);
       }
     },
     [day, recordError],
@@ -270,7 +270,7 @@ export function DailySession({ day, mode, onExit }: DailySessionProps) {
       const known = profile.knownWords;
       setVictory({ firstTime, XP: gained, known });
     } catch (e) {
-      console.error('Afronden mislukt', e);
+      console.error('Could not finish the session', e);
       setVictory({ firstTime: false, XP: gained, known: profile.knownWords });
     } finally {
       finishingRef.current = false;
@@ -302,11 +302,11 @@ export function DailySession({ day, mode, onExit }: DailySessionProps) {
                 <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-brandOrange/15">
                   <Trophy size={44} className="text-brandOrange" />
                 </div>
-                <p className="mt-3 text-[11px] font-black uppercase tracking-widest text-brandOrange">Boss verslagen</p>
-                <h1 className="mt-1 text-3xl font-black leading-tight text-ink">{plan.isMilestone ? 'Chest geopend!' : `Dag ${day} klaar!`}</h1>
+                <p className="mt-3 text-[11px] font-black uppercase tracking-widest text-brandOrange">Boss defeated</p>
+                <h1 className="mt-1 text-3xl font-black leading-tight text-ink">{plan.isMilestone ? 'Chest opened!' : `Day ${day} done!`}</h1>
                 <p className="mt-1 text-sm font-bold text-muted">{plan.title}</p>
                 <p className="mt-4 rounded-2xl bg-surface2 px-3 py-3 text-base font-extrabold text-ink">
-                  Je herkent nu <span className="text-duolingo">{recognition}%</span> van het alledaagse gesproken Nederlands.
+                  You now understand <span className="text-duolingo">{recognition}%</span> of everyday spoken Dutch.
                 </p>
               </>
             ) : (
@@ -314,9 +314,9 @@ export function DailySession({ day, mode, onExit }: DailySessionProps) {
                 <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-orange-100 dark:bg-orange-500/20">
                   <ShieldCheck size={44} className="text-brandOrange" />
                 </div>
-                <p className="mt-3 text-[11px] font-black uppercase tracking-widest text-brandOrange">5-minuten redding</p>
-                <h1 className="mt-1 text-3xl font-black leading-tight text-ink">Streak gered!</h1>
-                <p className="mt-1 text-sm font-bold text-muted">Je 90-dagenreeks leeft verder. Morgen pak je de volle sessie weer op.</p>
+                <p className="mt-3 text-[11px] font-black uppercase tracking-widest text-brandOrange">5-minute rescue</p>
+                <h1 className="mt-1 text-3xl font-black leading-tight text-ink">Streak saved!</h1>
+                <p className="mt-1 text-sm font-bold text-muted">Your 90-day run lives on. Pick up the full session again tomorrow.</p>
               </>
             )}
 
@@ -327,20 +327,20 @@ export function DailySession({ day, mode, onExit }: DailySessionProps) {
               </div>
               <div className="rounded-2xl border-2 border-line bg-surface2 px-2 py-3">
                 <p className="text-xl font-black text-brandPurple">x{maxComboRef.current}</p>
-                <p className="text-[10px] font-black uppercase tracking-wide text-muted">Beste combo</p>
+                <p className="text-[10px] font-black uppercase tracking-wide text-muted">Best combo</p>
               </div>
               <div className="rounded-2xl border-2 border-line bg-surface2 px-2 py-3">
                 <p className="text-xl font-black text-brandSky">{formatNumber(victory.known)}</p>
-                <p className="text-[10px] font-black uppercase tracking-wide text-muted">Woorden</p>
+                <p className="text-[10px] font-black uppercase tracking-wide text-muted">Words</p>
               </div>
             </motion.div>
 
             {mode === 'full' && victory.firstTime && (
               <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-extrabold text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-100">
-                <Sparkles size={13} /> Nieuwe dag voltooid — {plan.isMilestone ? 'chest-beloning verzilverd!' : 'goed bezig!'}
+                <Sparkles size={13} /> New day complete — {plan.isMilestone ? 'chest reward claimed!' : 'nice work!'}
               </p>
             )}
-            {mode === 'full' && !victory.firstTime && <p className="mt-3 text-xs font-bold text-muted">Herhaling afgerond. Je FSRS-kaarten zijn bijgewerkt.</p>}
+            {mode === 'full' && !victory.firstTime && <p className="mt-3 text-xs font-bold text-muted">Review finished. Your FSRS cards are updated.</p>}
 
             <div className="mt-5">
               <ChunkyButton
@@ -352,7 +352,7 @@ export function DailySession({ day, mode, onExit }: DailySessionProps) {
                   onExit();
                 }}
               >
-                Terug naar het pad
+                Back to the path
               </ChunkyButton>
             </div>
           </motion.div>
@@ -368,7 +368,7 @@ export function DailySession({ day, mode, onExit }: DailySessionProps) {
         <div className="mx-auto flex w-full max-w-md items-center gap-3 px-4 py-3">
           <button
             type="button"
-            aria-label="Sessie verlaten"
+            aria-label="Leave session"
             onClick={() => {
               cancelSpeech();
               onExit();
@@ -387,7 +387,7 @@ export function DailySession({ day, mode, onExit }: DailySessionProps) {
           <div className="mb-3 flex items-center justify-between gap-2">
             <div className="min-w-0">
               <p className="truncate text-[11px] font-black uppercase tracking-wide text-muted">
-                {mode === 'rescue' ? `5-min redding • Dag ${day}` : `Dag ${day} • ${plan.cefr} • ${plan.title}`}
+                {mode === 'rescue' ? `5-min rescue • Day ${day}` : `Day ${day} • ${plan.cefr} • ${plan.title}`}
               </p>
               <p className="text-sm font-black text-ink">{STAGE_LABEL[currentStage]}</p>
             </div>
@@ -410,19 +410,19 @@ export function DailySession({ day, mode, onExit }: DailySessionProps) {
                 <div className="absolute inset-0 animate-spin rounded-full border-4 border-line border-t-brandOrange" />
                 <Sparkles size={18} className="animate-pulse text-brandOrange" />
               </div>
-              <p className="text-sm font-extrabold text-ink">Les klaarzetten…</p>
-              <p className="text-xs font-bold text-muted">FSRS-kaarten, audio en concepten worden geladen.</p>
+              <p className="text-sm font-extrabold text-ink">Setting up your lesson…</p>
+              <p className="text-xs font-bold text-muted">FSRS cards, audio and concepts are loading.</p>
             </div>
           )}
 
           {loadError && !loading && (
             <div className="rounded-3xl border-2 border-rose-300 bg-rose-50 p-5 text-center dark:border-rose-500/40 dark:bg-rose-500/10">
               <Heart size={30} className="mx-auto text-brandRed" />
-              <p className="mt-2 text-lg font-black text-ink">Les laden mislukt</p>
+              <p className="mt-2 text-lg font-black text-ink">Could not load the lesson</p>
               <p className="mt-1 text-sm font-bold text-muted">{loadError}</p>
               <div className="mt-4">
                 <ChunkyButton full color="red" onClick={onExit}>
-                  Terug
+                  Back
                 </ChunkyButton>
               </div>
             </div>
@@ -448,7 +448,7 @@ export function DailySession({ day, mode, onExit }: DailySessionProps) {
                   {currentStage === 'mini' && <MiniDialogue lesson={lesson} day={day} api={api} onComplete={handleStageComplete} />}
                 </motion.div>
               </AnimatePresence>
-              {source !== 'preloaded' && <p className="mt-4 text-center text-[11px] font-bold text-muted">Lesbron: {SOURCE_LABEL[source]}</p>}
+              {source !== 'preloaded' && <p className="mt-4 text-center text-[11px] font-bold text-muted">Lesson source: {SOURCE_LABEL[source]}</p>}
             </>
           )}
         </div>

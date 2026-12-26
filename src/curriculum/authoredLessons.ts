@@ -13,37 +13,37 @@ export const DAY_1_LESSON: LessonDraft = {
   title: 'De vier ronde klinkers',
   grammarTags: ['uitspraak', 'klinkers', 'ui', 'eu', 'uu', 'oe', 'g/ch'],
   concepts: [
-    c('UITSPRAAK', 'ui: lippen als een kusje', 'Round your lips as if you are giving a kiss. Your tongue moves forward: huis sounds between "hais" and "hois".', {
+    c('PRONUNCIATION', 'ui: lips like a kiss', 'Round your lips as if you are giving a kiss. Your tongue moves forward: huis sounds between "hais" and "hois".', {
       type: 'mouth_shape',
       sound: 'ui',
       example: 'huis — muis — tuin',
       tipEn: 'Round your lips tightly and glide from "uh" to "y".',
       tipAr: 'Round your lips as if to kiss, and make the sound from between them: hice.',
     }, { ruleArHint: 'Round your lips as if to kiss, and the sound is between \'ee\' and \'ow\'.', check: chk('Welk woord heeft de "ui"-klank?', ['boek', 'huis', 'deur'], 1) }),
-    c('UITSPRAAK', 'eu & uu: de "ü" van het Frans', 'eu and uu sound like the French "u" in "tu". Round your lips and keep your tongue high: deur, uur, muur.', {
+    c('PRONUNCIATION', 'eu & uu: the French "ü"', 'eu and uu sound like the French "u" in "tu". Round your lips and keep your tongue high: deur, uur, muur.', {
       type: 'mouth_shape',
       sound: 'uu',
       example: 'uur — muur — duur',
       tipEn: 'Like French "tu" or German "über".',
       tipAr: 'Like \'ew\' in French: round your lips and say \'ee\' at the same time.',
     }, { check: chk('Welk woord heeft de "uu"-klank?', ['vis', 'uur', 'kaas'], 1) }),
-    c('UITSPRAAK', 'oe: de "oo" van boot', 'oe sounds like the English "oo" in "boot". Make your lips round but slightly bigger than with uu: boek, brood, school.', {
+    c('PRONUNCIATION', 'oe: the "oo" of boot', 'oe sounds like the English "oo" in "boot". Make your lips round but slightly bigger than with uu: boek, brood, school.', {
       type: 'mouth_shape',
       sound: 'oe',
       example: 'boek — brood — school',
       tipEn: 'Like "oo" in English "boot".',
       tipAr: 'Like "oo" in the word boot: round your lips and open them slightly.',
     }, { check: chk('Welk woord heeft de "oe"-klank?', ['brood', 'blij', 'tijd'], 0) }),
-    c('MINIMALE PAREN', 'Hoor jij het verschil?', 'ui, eu, uu and oe look similar. Listen to the pairs and tap on each word to hear it.', {
+    c('MINIMAL PAIRS', 'Can you hear the difference?', 'ui, eu, uu and oe look similar. Listen to the pairs and tap on each word to hear it.', {
       type: 'minimal_pairs',
       pairs,
     }, { check: chk('Welk woord rijmt op "uur"?', ['oor', 'duur', 'deur'], 1) }),
     c('G & CH', 'G = gh, CH = kh', 'The Dutch g is a throaty sound (like Arabic gh), and ch is a hard kh. "goed" sounds like "khoot" and "nacht" like "nahkt".', {
       type: 'contrast_card',
       rows: [
-        { wrong: 'goed met een Engelse g', right: 'goed with a throaty g — sounds like "khoot"' },
-        { wrong: 'nacht met "tsj"', right: 'nacht with hard ch — sounds like "nahkt"' },
-        { wrong: 'rijst en reist klinken anders', right: 'ij en ei klinken precies hetzelfde' },
+        { wrong: 'goed with an English g', right: 'goed with a throaty g — sounds like "khoot"' },
+        { wrong: 'nacht with "tsj"', right: 'nacht with hard ch — sounds like "nahkt"' },
+        { wrong: 'rijst and reist sound different', right: 'ij and ei sound exactly the same' },
       ],
     }, { check: chk('Welke klank heeft de "g" in "goed"?', ['gh', 'kh', 'j'], 0) }),
   ],
@@ -105,7 +105,7 @@ export const DAY_2_LESSON: LessonDraft = {
   title: 'Cognaten-explosie',
   grammarTags: ['cognaten', 'th→d', 'd→t', 'ij', 'klinkers'],
   concepts: [
-    c('COGNATEN', 'th → d', 'The English th-sound often becomes d in Dutch: think → denken, three → drie, thank → danken.', {
+    c('COGNATES', 'th → d', 'The English th-sound often becomes d in Dutch: think → denken, three → drie, thank → danken.', {
       type: 'contrast_card',
       rows: [
         { wrong: 'think → "tink"', right: 'think → denken (th → d)' },
@@ -113,7 +113,7 @@ export const DAY_2_LESSON: LessonDraft = {
         { wrong: 'thank → "thank"', right: 'thank → danken' },
       ],
     }, { check: chk('Welk Nederlands woord hoort bij "thing"?', ['ding', 'tink', 'thing'], 0) }),
-    c('COGNATEN', 'd → t', 'The English d often becomes a t: bread → brood, heart → hart, street → straat. You already know hundreds of words!', {
+    c('COGNATES', 'd → t', 'The English d often becomes a t: bread → brood, heart → hart, street → straat. You already know hundreds of words!', {
       type: 'formula_pills',
       pills: [
         { label: 'bread', color: 'blue' },
@@ -123,7 +123,7 @@ export const DAY_2_LESSON: LessonDraft = {
       example: 'bread → brood, heart → hart, street → straat',
       exampleEn: 'English d often becomes Dutch t.',
     }, { check: chk('Wat hoort bij "bread"?', ['brood', 'broot', 'broad'], 0) }),
-    c('COGNATEN', 'i/y → ij, klinkt als "ai"', 'English i or y often becomes ij: tijd, wijn, mijn, ijs. IJ and ei sound exactly the same: both "ai".', {
+    c('COGNATES', 'i/y → ij, sounds like "ai"', 'English i or y often becomes ij: tijd, wijn, mijn, ijs. IJ and ei sound exactly the same: both "ai".', {
       type: 'contrast_card',
       rows: [
         { wrong: 'time = "tiem"', right: 'time → tijd (klinkt als "tait")' },
@@ -131,7 +131,7 @@ export const DAY_2_LESSON: LessonDraft = {
         { wrong: 'mine = "mien"', right: 'mine → mijn' },
       ],
     }, { check: chk('Welke spelling klinkt hetzelfde als "tijd"?', ['teid', 'tiet', 'ted'], 0, 'ij and ei both sound like "ai".') }),
-    c('COGNATEN', 'Cognaten in een zin', 'Many Dutch words look almost like English. Recognize them and you will read a text much faster.', {
+    c('COGNATES', 'Cognates in a sentence', 'Many Dutch words look almost like English. Recognize them and you will read a text much faster.', {
       type: 'token_sentence',
       tokens: [
         tok(1, 'De', { color: 'blue' }),
@@ -202,7 +202,7 @@ export const DAY_3_LESSON: LessonDraft = {
   title: 'Zijn & hebben',
   grammarTags: ['zijn', 'hebben', 'present', 'onregelmatig'],
   concepts: [
-    c('ZIJN', 'Ik ben, jij bent, hij is', 'Zijn is irregular. Learn the conjugation: ik ben, jij bent, hij is, wij zijn, jullie zijn, u bent.', {
+    c('TO BE', 'Ik ben, jij bent, hij is', 'Zijn is irregular. Learn the conjugation: ik ben, jij bent, hij is, wij zijn, jullie zijn, u bent.', {
       type: 'formula_pills',
       pills: [
         { label: 'ik', color: 'blue' },
@@ -211,7 +211,7 @@ export const DAY_3_LESSON: LessonDraft = {
       example: 'Ik ben moe. Jij bent blij. Hij is thuis. Wij zijn hier.',
       exampleEn: 'I am tired. You are happy. He is home. We are here.',
     }, { check: chk('Welke vorm hoort bij "wij"?', ['ben', 'bent', 'zijn'], 2) }),
-    c('HEBBEN', 'Ik heb, jij hebt, hij heeft', 'Hebben is also irregular: ik heb, jij hebt, hij heeft, wij hebben, jullie hebben, u heeft.', {
+    c('TO HAVE', 'Ik heb, jij hebt, hij heeft', 'Hebben is also irregular: ik heb, jij hebt, hij heeft, wij hebben, jullie hebben, u heeft.', {
       type: 'formula_pills',
       pills: [
         { label: 'ik', color: 'blue' },
@@ -220,7 +220,7 @@ export const DAY_3_LESSON: LessonDraft = {
       example: 'Ik heb een fiets. Jij hebt tijd. Zij heeft koffie. Wij hebben les.',
       exampleEn: 'I have a bike. You have time. She has coffee. We have class.',
     }, { check: chk('Welke vorm hoort bij "hij"?', ['heb', 'hebt', 'heeft'], 2) }),
-    c('CONTRAST', 'Veelgemaakte fouten', 'The forms of zijn and haben look alike. Look closely at the subject before choosing the verb.', {
+    c('CONTRAST', 'Common mistakes', 'The forms of zijn and haben look alike. Look closely at the subject before choosing the verb.', {
       type: 'contrast_card',
       rows: [
         { wrong: 'Ik is blij.', right: 'Ik ben blij.' },
@@ -228,7 +228,7 @@ export const DAY_3_LESSON: LessonDraft = {
         { wrong: 'Wij bent thuis.', right: 'Wij zijn thuis.' },
       ],
     }, { check: chk('Wat is goed?', ['Zij heeft een boek.', 'Zij hebt een boek.'], 0) }),
-    c('WOORDVOLGORDE', 'Vandaag ben ik thuis', 'Is the time expression at the front? Then it inverts: the verb stays in position 2 and the subject goes behind it.', {
+    c('WORD ORDER', 'Vandaag ben ik thuis', 'Is the time expression at the front? Then it inverts: the verb stays in position 2 and the subject goes behind it.', {
       type: 'animated_swap_sentence',
       baseTokens: [
         tok(1, 'Ik', { slot: 1, role: 'subject' }),
@@ -237,8 +237,8 @@ export const DAY_3_LESSON: LessonDraft = {
         tok(4, 'thuis.', { slot: 4 }),
       ],
       invertedOrder: ['3', '2', '1', '4'],
-      baseLabel: 'Normaal',
-      invertedLabel: 'Vandaag eerst!',
+      baseLabel: 'Normal',
+      invertedLabel: 'Today first!',
     }, { check: chk('Welke zin is goed?', ['Vandaag ben ik thuis.', 'Vandaag ik ben thuis.'], 0) }),
   ],
   reading: {
@@ -298,7 +298,7 @@ export const DAY_4_LESSON: LessonDraft = {
   title: 'Ik, jij, wij: voornaamwoorden & -t',
   grammarTags: ['pronouns', 'present', 'inversie', 'dt'],
   concepts: [
-    c('VOORNAAMWOORDEN', 'jij = je, wij = we, zij = ze', 'Short and long forms mean the same thing. Use the short form in spoken language: Ik woon, jij woont / je woont.', {
+    c('PRONOUNS', 'jij = je, wij = we, zij = ze', 'Short and long forms mean the same thing. Use the short form in spoken language: Ik woon, jij woont / je woont.', {
       type: 'contrast_card',
       rows: [
         { wrong: 'Wij is thuis.', right: 'Wij zijn thuis. (wij = we)' },
@@ -306,7 +306,7 @@ export const DAY_4_LESSON: LessonDraft = {
         { wrong: 'Jij is moe.', right: 'Jij bent moe. (jij = je)' },
       ],
     }, { check: chk('Welke twee woorden betekenen hetzelfde?', ['jij = je', 'jij = zij', 'wij = ik'], 0) }),
-    c('PRESENT', 'Stam + t + en', 'The present tense: ik woon (stem), jij/hij woont (stem + t), wij/jullie wonen (stam + en).', {
+    c('PRESENT', 'Stem + t + en', 'The present tense: ik woon (stem), jij/hij woont (stem + t), wij/jullie wonen (stam + en).', {
       type: 'formula_pills',
       pills: [
         { label: 'stam', color: 'blue' },
@@ -316,7 +316,7 @@ export const DAY_4_LESSON: LessonDraft = {
       example: 'Ik woon. Jij woont. Hij woont. Wij wonen.',
       exampleEn: 'I live. You live. He lives. We live.',
     }, { check: chk('Wat hoort bij "wij"?', ['woont', 'wonen', 'woon'], 1) }),
-    c('INVERSIE', 'In Rotterdam woon ik', 'Do you put the place or time first? Then the subject comes after the verb: In Rotterdam woon ik.', {
+    c('INVERSION', 'In Rotterdam woon ik', 'Do you put the place or time first? Then the subject comes after the verb: In Rotterdam woon ik.', {
       type: 'animated_swap_sentence',
       baseTokens: [
         tok(1, 'Ik', { slot: 1, role: 'subject' }),
@@ -324,10 +324,10 @@ export const DAY_4_LESSON: LessonDraft = {
         tok(3, 'in Rotterdam.', { slot: 3, role: 'place', color: 'sky' }),
       ],
       invertedOrder: ['3', '2', '1'],
-      baseLabel: 'Normaal',
-      invertedLabel: 'Plaats eerst!',
+      baseLabel: 'Normal',
+      invertedLabel: 'Place first!',
     }, { check: chk('Welke zin is goed?', ['In Rotterdam woon ik.', 'In Rotterdam ik woon.'], 0) }),
-    c('DE -T-REGEL', 'Geen -t bij inversie', 'Is jij directly behind the verb? Then no -t: Jij werkt → Werk jij? For hij and zij always -t: Hij werkt.', {
+    c('THE -T-RULE', 'No -t with inversion', 'Is jij directly behind the verb? Then no -t: Jij werkt → Werk jij? For hij and zij always -t: Hij werkt.', {
       type: 'contrast_card',
       rows: [
         { wrong: 'Werkt jij vandaag?', right: 'Werk jij vandaag? (geen -t)' },
@@ -393,7 +393,7 @@ export const DAY_5_LESSON: LessonDraft = {
   title: 'De -t-regel',
   grammarTags: ['present', 'dt', 'stam', 'inversie'],
   concepts: [
-    c('DE -T-REGEL', 'Stam + t bij jij, hij, zij', 'For jij, hij and zij, a -t is added after the stem: hij werkt, zij woont, jij leert. For ik and wij not.', {
+    c('THE -T-RULE', 'Stem + t for jij, hij, zij', 'For jij, hij and zij, a -t is added after the stem: hij werkt, zij woont, jij leert. For ik and wij not.', {
       type: 'formula_pills',
       pills: [
         { label: 'stam', color: 'blue' },
@@ -402,7 +402,7 @@ export const DAY_5_LESSON: LessonDraft = {
       example: 'Hij werkt. Jij werkt. Zij werkt. Wij werken.',
       exampleEn: 'He works. You work. She works. We work.',
     }, { check: chk('Welke vorm is goed?', ['Hij werkt vandaag.', 'Hij werk vandaag.'], 0) }),
-    c('STAM OP T/D', 'Hij wacht, hij vindt', 'Does the stem already end in -t? Then no extra t is added: wachten → hij wacht. Does the stem end in -d? Then yes: vinden → hij vindt.', {
+    c('STEM ON T/D', 'Hij wacht, hij vindt', 'Does the stem already end in -t? Then no extra t is added: wachten → hij wacht. Does the stem end in -d? Then yes: vinden → hij vindt.', {
       type: 'contrast_card',
       rows: [
         { wrong: 'Hij wachtt.', right: 'Hij wacht. (stam eindigt al op t)' },
@@ -410,7 +410,7 @@ export const DAY_5_LESSON: LessonDraft = {
         { wrong: 'Zij werk.', right: 'Zij werkt.' },
       ],
     }, { check: chk('Wat is goed?', ['Hij wacht hier.', 'Hij wachtt hier.'], 0) }),
-    c('IN DE ZIN', 'Zij werkt elke dag in het café', 'Look at the subject and choose the correct form. Also pay attention to the word order: verb in position 2, then time, then place.', {
+    c('IN THE SENTENCE', 'Zij werkt elke dag in het café', 'Look at the subject and choose the correct form. Also pay attention to the word order: verb in position 2, then time, then place.', {
       type: 'token_sentence',
       tokens: [
         tok(1, 'Zij'),
@@ -423,7 +423,7 @@ export const DAY_5_LESSON: LessonDraft = {
       ],
       translation: 'She works every day in the café.',
     }, { check: chk('Welke vorm hoort bij "hij"?', ['werk', 'werkt', 'werken'], 1) }),
-    c('INVERSIE', 'Jij werkt → Werk jij?', 'Is jij directly behind the verb? Then the verb loses the -t: Jij werkt. → Werk jij? For hij and zij the -t always remains.', {
+    c('INVERSION', 'Jij werkt → Werk jij?', 'Is jij directly behind the verb? Then the verb loses the -t: Jij werkt. → Werk jij? For hij and zij the -t always remains.', {
       type: 'contrast_card',
       rows: [
         { wrong: 'Werkt jij hier?', right: 'Werk jij hier? (geen -t)' },

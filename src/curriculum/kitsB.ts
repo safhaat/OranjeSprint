@@ -4,8 +4,8 @@ import { c, chk, tok, type Kit } from './kitTypes';
 export const KIT_SEPARABLE: Kit = {
   concepts: [
     c(
-      'SCHEIDBARE WERKWOORDEN',
-      'Bel ... op: de split-arc',
+      'SEPARABLE VERBS',
+      'Bel ... op: the split arc',
       'Separable verbs split in main clauses: the preposition goes to the end. Ik bel mijn moeder op.',
       {
         type: 'token_sentence',
@@ -16,8 +16,8 @@ export const KIT_SEPARABLE: Kit = {
       { check: chk('Welke zin is goed?', ['Ik opbel mijn moeder.', 'Ik bel mijn moeder op.'], 1) },
     ),
     c(
-      'BIJZIN & INFINITIEF',
-      'In de bijzin blijft het bij elkaar',
+      'CLAUSE & INFINITIVE',
+      'In the subclause they stick together',
       'After a modal verb or in a subordinate clause, the separable verb stays as one word: Ik moet mijn moeder opbellen.',
       {
         type: 'contrast_card',
@@ -82,8 +82,8 @@ export const KIT_SEPARABLE: Kit = {
 export const KIT_PERFECTUM: Kit = {
   concepts: [
     c(
-      'VOLTOOIDE TIJD',
-      'Hebben + voltooid deelwoord',
+      'PERFECT TENSE',
+      'Hebben + past participle',
       'The perfect tense describes past events that matter now. The past participle goes at the end: Ik heb een boek gekocht.',
       {
         type: 'formula_pills',
@@ -100,8 +100,8 @@ export const KIT_PERFECTUM: Kit = {
       { check: chk('Wat is goed?', ['Ik heb gisteren gekocht een boek.', 'Ik heb gisteren een boek gekocht.'], 1) },
     ),
     c(
-      'HEBBEN OF ZIJN?',
-      'Beweging en blijven → zijn',
+      'HEBBEN OR ZIJN?',
+      'Movement and staying → zijn',
       'Most verbs take hebben. Movement from A to B and zijn, blijven, gebeuren take zijn.',
       {
         type: 'contrast_card',
@@ -166,7 +166,7 @@ export const KIT_PERFECTUM: Kit = {
 export const KIT_IMPERFECTUM: Kit = {
   concepts: [
     c(
-      'IMPERFECTUM',
+      'IMPERFECT',
       'Vroeger woonde ik...',
       'The imperfect tense describes past habits and background. Rule: stem + te/de; plural + ten/den.',
       {
@@ -183,7 +183,7 @@ export const KIT_IMPERFECTUM: Kit = {
       { check: chk('Wat is goed?', ['Vroeger woonde ik in Caïro.', 'Vroeger ik woonde in Caïro.'], 0) },
     ),
     c(
-      'STERKE VORMEN',
+      'STRONG FORMS',
       'was, had, ging, kwam, kon',
       'The most important irregular forms: ik was, ik had, ik ging, ik kwam, ik kon, ik wilde, ik moest, ik zou.',
       {
@@ -249,8 +249,8 @@ export const KIT_IMPERFECTUM: Kit = {
 export const KIT_BIJZIN: Kit = {
   concepts: [
     c(
-      'BIJZINNEN',
-      'Want = SVO, omdat = werkwoord achteraan',
+      'SUBCLAUSES',
+      'Want = SVO, omdat = verb at the end',
       'Want keeps the normal word order: want ik ben ziek. Omdat, dat, and als send the verb to the end: omdat ik ziek ben.',
       {
         type: 'token_sentence',
@@ -263,14 +263,14 @@ export const KIT_BIJZIN: Kit = {
           tok(6, 'ziek', { color: 'rose', role: 'clause' }),
           tok(7, 'ben.', { color: 'emerald', role: 'verb_end' }),
         ],
-        arcs: [{ from: 4, to: 6, label: 'bijzin: werkwoord achteraan' }],
+        arcs: [{ from: 4, to: 6, label: 'subclause: verb at the end' }],
         translation: 'I am staying home because I am sick.',
       },
       { check: chk('Welke zin is goed?', ['Ik blijf thuis, omdat ik ben ziek.', 'Ik blijf thuis, omdat ik ziek ben.'], 1) },
     ),
     c(
-      'VERGELIJK',
-      'Dezelfde betekenis, andere plek',
+      'COMPARE',
+      'Same meaning, different spot',
       'Want and omdat mean the same thing, but the word order differs. Pay close attention to the verb\'s position.',
       {
         type: 'contrast_card',
@@ -335,7 +335,7 @@ export const KIT_BIJZIN: Kit = {
 export const KIT_ADJECTIVES: Kit = {
   concepts: [
     c(
-      'ADJECTIEVEN',
+      'ADJECTIVES',
       'Een groot huis, maar het grote huis',
       'After "een" with het-words: no -e (een groot huis). In all other cases: yes -e (het grote huis, de grote tafel).',
       {
@@ -352,7 +352,7 @@ export const KIT_ADJECTIVES: Kit = {
       { check: chk('Wat is goed?', ['een grote huis', 'een groot huis'], 1) },
     ),
     c(
-      'VERGELIJKEN',
+      'COMPARING',
       'Groter dan, het grootst',
       'Always compare with "dan", never with "als". Short words: -er and -st. Exceptions: goed → beter → best, veel → meer → meest.',
       {

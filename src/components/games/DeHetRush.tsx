@@ -149,14 +149,14 @@ export function DeHetRush() {
   const accuracy = total ? Math.round((correctCount / total) * 100) : 0;
   const timePct = timeLeft / RUSH_SECONDS;
 
-  const swipeHint = useMemo(() => 'Veeg links = DE  •  Veeg rechts = HET', []);
+  const swipeHint = useMemo(() => 'Swipe left = DE  •  Swipe right = HET', []);
 
   return (
     <div className="rounded-3xl border-2 border-line bg-surface p-4">
       <div className="flex items-center justify-between">
         <div>
           <h3 className="text-lg font-black text-ink">de/het Swipe Rush</h3>
-          <p className="text-xs font-bold text-muted">45 seconden • combo-multiplier tot x5</p>
+          <p className="text-xs font-bold text-muted">45 seconds • combo multiplier up to x5</p>
         </div>
         <div className="flex items-center gap-1 rounded-full bg-surface2 px-2.5 py-1 text-xs font-black text-ink">
           <Trophy size={14} className="text-brandOrange" /> {best}
@@ -167,10 +167,10 @@ export function DeHetRush() {
         <div className="mt-4 flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-line bg-surface2 px-4 py-6 text-center">
           <p className="text-4xl font-black text-ink">de ? het ?</p>
           <p className="max-w-xs text-sm font-bold text-muted">
-            Tik of veeg zo snel als je kunt. Elke 2 goede antwoorden op rij verdubbelen je punten (x2, x3, x4, x5)!
+            Tap or swipe as fast as you can. Every 2 correct answers in a row raise your multiplier (x2, x3, x4, x5)!
           </p>
           {nouns.length === 0 ? (
-            <p className="text-xs font-bold text-muted">Woorden laden…</p>
+            <p className="text-xs font-bold text-muted">Loading words…</p>
           ) : (
             <ChunkyButton color="orange" size="lg" icon={<Timer size={18} />} onClick={start}>
               Start Rush
@@ -218,10 +218,10 @@ export function DeHetRush() {
                 <p className="text-4xl font-black tracking-tight text-ink">{current.nl}</p>
                 {lastResult ? (
                   <p className={`mt-2 text-sm font-black ${lastResult.correct ? 'text-emerald-600' : 'text-brandRed'}`}>
-                    {lastResult.correct ? 'Goed!' : `Het is: ${lastResult.answer} ${current.nl}`} <span className="font-bold text-muted">— {current.en}</span>
+                    {lastResult.correct ? 'Good!' : `It is: ${lastResult.answer} ${current.nl}`} <span className="font-bold text-muted">— {current.en}</span>
                   </p>
                 ) : (
-                  <p className="mt-2 text-xs font-bold text-muted">de of het?</p>
+                  <p className="mt-2 text-xs font-bold text-muted">de or het?</p>
                 )}
               </motion.div>
             </AnimatePresence>
@@ -250,14 +250,14 @@ export function DeHetRush() {
       {phase === 'done' && (
         <div className="mt-4 flex flex-col items-center gap-2 rounded-2xl border-2 border-line bg-surface2 px-4 py-6 text-center">
           <Trophy size={36} className="text-brandOrange" />
-          <p className="text-3xl font-black text-ink">{score} punten</p>
+          <p className="text-3xl font-black text-ink">{score} points</p>
           <p className="text-sm font-bold text-muted">
-            {correctCount} van {total} goed ({accuracy}%) • beste combo x{bestCombo || 0}
+            {correctCount} of {total} right ({accuracy}%) • best combo x{bestCombo || 0}
           </p>
-          {score >= best && score > 0 && <p className="text-xs font-black uppercase tracking-wide text-duolingo">Nieuw record!</p>}
+          {score >= best && score > 0 && <p className="text-xs font-black uppercase tracking-wide text-duolingo">New record!</p>}
           <div className="mt-2 flex gap-2">
             <ChunkyButton color="green" icon={<RotateCcw size={16} />} onClick={start}>
-              Opnieuw
+              Again
             </ChunkyButton>
           </div>
         </div>

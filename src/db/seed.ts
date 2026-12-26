@@ -41,12 +41,12 @@ export function seedDatabase(): Promise<void> {
         // Remove lessons cached before the hint rewrite (old ids and any lesson with Arabic).
         const cachedLessons = await db.lessonsCache.toArray();
         const staleLessons = cachedLessons.filter(
-          (r) => r.id.startsWith('day:') || r.id.startsWith('v2:') || hasArabic(JSON.stringify(r.lesson)),
+          (r) => r.id.startsWith('day:') || r.id.startsWith('v2:') || r.id.startsWith('v3:') || hasArabic(JSON.stringify(r.lesson)),
         );
         if (staleLessons.length) await db.lessonsCache.bulkDelete(staleLessons.map((r) => r.id));
 
         for (const day of [1, 2, 3, 4, 5]) {
-          const id = `v3:day:${day}`;
+          const id = `v4:day:${day}`;
           const cached = await db.lessonsCache.get(id);
           if (!cached) {
             await db.lessonsCache.put({
