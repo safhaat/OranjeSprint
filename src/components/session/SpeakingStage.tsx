@@ -1,0 +1,429 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { CheckCircle2, Circle, Flag, MessageCircle, Mic, Send, Target, Timer, Volume2 } from 'lucide-react';
+import type { ChatTurn, LessonAst } from '../../types';
+import { getDay } from '../../curriculum/curriculum90';
+import { roleplayReply } from '../../ai/providers';
+import { cancelSpeech, listenOnceBrowser, normalizeText, speakDutch } from '../../ai/speech';
+import type { SessionApi } from './types';
+import { SpeakPractice } from './SpeakPractice';
+import { useVoiceInput } from './useVoiceInput';
+import { ChunkyButton } from '../ui/ChunkyButton';
+import { audioKey } from '../../ai/audioPack';
+
+interface SpeakingStageProps {
+  lesson: LessonAst;
+  day: number;
+  api: SessionApi;
+  onComplete: () => void;
+}
+
+interface Bubble {
+  role: 'user' | 'assistant';
+  nl: string;
+  en?: string;
+  tipAr?: string;
+}
+
+function missionHit(keywords: string[], raw: string): boolean {
+  const normRaw = normalizeText(raw);
+  const lowerRaw = raw.toLowerCase();
+  return keywords.some((k) => {
+    if (k === '?') return raw.includes('?');
+    const nk = normalizeText(k);
+    if (!nk) return false;
+    return normRaw.includes(nk) || lowerRaw.includes(k.toLowerCase());
+  });
+}
+
+function BossChat({ lesson, day, api, onComplete }: SpeakingStageProps) {
+  const boss = lesson.speaking.boss;
+  const plan = useMemo(() => getDay(day), [day]);
+  const [bubbles, setBubbles] = useState<Bubble[]>([{ role: 'assistant', nl: boss.opening.nl, en: boss.opening.en }]);
+  const [input, setInput] = useState('');
+  const [sending, setSending] = useState(false);
+  const [missionDone, setMissionDone] = useState<boolean[]>(() => boss.mission.map(() => false));
+  const [openEn, setOpenEn] = useState<Record<number, boolean>>({ 0: false });
+  const [error, setError] = useState<string | null>(null);
+  const voice = useVoiceInput();
+  const userTextsRef = useRef<string[]>([]);
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+  const doneRef = useRef(false);
+  const [victory, setVictory] = useState(false);
+
+  useEffect(() => {
+    void speakDutch(boss.opening.nl, { rate: 0.92 });
+    return () => cancelSpeech();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' });
+  }, [bubbles, sending]);
+
+  const doneCount = missionDone.filter(Boolean).length;
+
+  const send = async (raw?: string) => {
+    const text = (raw ?? input).trim();
+    if (!text || sending || doneRef.current) return;
+    setError(null);
+    setInput('');
+    const userBubble: Bubble = { role: 'user', nl: text };
+    setBubbles((b) => [...b, userBubble]);
+    userTextsRef.current = [...userTextsRef.current, text];
+    const rawAll = userTextsRef.current.join(' ');
+    const nextDone = boss.mission.map((m, i) => missionDone[i] || missionHit(m.keywords, rawAll));
+    setMissionDone(nextDone);
+    setSending(true);
+
+    const history: ChatTurn[] = [
+      ...bubbles.map((b) => ({ role: b.role, content: b.nl })),
+      { role: 'user' as const, content: text },
+    ];
+
+    try {
+      const reply = await roleplayReply({
+        plan,
+        persona: boss.persona,
+        personaEn: boss.personaEn,
+        setting: boss.setting,
+        mission: boss.mission,
+        missionDone: nextDone,
+        history,
+        fallbackTurns: boss.turns,
+      });
+      setBubbles((b) => {
+        const next = [...b, { role: 'assistant' as const, nl: reply.reply, en: reply.translation, tipAr: reply.tipAr }];
+        setOpenEn((o) => ({ ...o, [next.length - 1]: false }));
+        return next;
+      });
+      void speakDutch(reply.reply, { rate: 0.92 });
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'De gesprekspartner reageerde niet. Probeer opnieuw.');
+      setBubbles((b) => [
+        ...b,
+        { role: 'assistant', nl: 'Sorry, ik verstond je niet goed. Kun je het nog eens zeggen?', en: 'Sorry, I did not hear you well. Could you say it again?' },
+      ]);
+    } finally {
+      setSending(false);
+    }
+
+    if (nextDone.every(Boolean) && !doneRef.current) {
+      doneRef.current = true;
+      setVictory(true);
+      window.setTimeout(() => {
+        void (async () => {
+          cancelSpeech();
+          await api.correct('Boss verslagen! Alle 3 missies zijn afgevinkt.', 25);
+          onComplete();
+        })();
+      }, 600);
+    }
+  };
+
+  const onMic = async () => {
+    if (voice.mode === 'none' || sending) return;
+    if (voice.mode === 'groq') {
+      if (voice.recording) {
+        const text = await voice.stop();
+        if (text) setInput((prev) => (prev ? `${prev} ${text}` : text));
+      } else {
+        await voice.start();
+      }
+      return;
+    }
+    try {
+      const text = await listenOnceBrowser('nl-NL');
+      if (text) setInput((prev) => (prev ? `${prev} ${text}` : text));
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Spraakherkenning mislukt.');
+    }
+  };
+
+  return (
+    <div className="space-y-3">
+      {/* boss header + mission checklist */}
+      <div className="rounded-3xl border-2 border-line bg-surface p-4">
+        <div className="flex items-start justify-between gap-2">
+          <div>
+            <p className="text-[11px] font-black uppercase tracking-wide text-brandOrange">Boss Dialogue Arena</p>
+            <h3 className="text-lg font-black text-ink">{boss.persona}</h3>
+            <p className="text-xs font-bold text-muted">{boss.setting}</p>
+          </div>
+          <span className="shrink-0 rounded-full bg-brandOrange/15 px-2.5 py-1 text-xs font-black text-brandOrange">
+            {doneCount}/3 missies
+          </span>
+        </div>
+        <div className="mt-3 space-y-1.5">
+          {boss.mission.map((m, i) => (
+            <div key={i} className={`flex items-start gap-2 rounded-xl px-2.5 py-1.5 text-sm font-bold ${missionDone[i] ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-100' : 'bg-surface2 text-ink'}`}>
+              {missionDone[i] ? <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-duolingo" /> : <Circle size={17} className="mt-0.5 shrink-0 text-muted" />}
+              <span>{m.label}</span>
+            </div>
+          ))}
+        </div>
+        {victory && <p className="mt-2 text-center text-xs font-black uppercase tracking-wide text-duolingo">Alle missies gehaald — ronde afronden…</p>}
+      </div>
+
+      {/* chat */}
+      <div ref={scrollRef} className="max-h-[46vh] space-y-2.5 overflow-y-auto rounded-3xl border-2 border-line bg-surface p-3">
+        {bubbles.map((b, i) => {
+          if (b.role === 'user') {
+            return (
+              <div key={i} className="flex justify-end">
+                <div className="max-w-[85%] rounded-2xl rounded-br-md bg-brandSky px-3 py-2 text-[15px] font-bold text-white">{b.nl}</div>
+              </div>
+            );
+          }
+          return (
+            <div key={i} className="flex justify-start">
+              <div className="max-w-[92%] rounded-2xl rounded-bl-md border-2 border-line bg-surface2 px-3 py-2">
+                <div className="flex items-center gap-1.5">
+                  <span className="rounded-full bg-brandOrange px-1.5 py-0.5 text-[9px] font-black uppercase text-white">{boss.persona}</span>
+                  <button type="button" aria-label="Lees voor" onClick={() => void speakDutch(b.nl, { rate: 0.9 })} className="rounded-full p-0.5 text-muted hover:text-brandSky">
+                    <Volume2 size={14} />
+                  </button>
+                  {b.en && (
+                    <button
+                      type="button"
+                      onClick={() => setOpenEn((o) => ({ ...o, [i]: !o[i] }))}
+                      className={`rounded-md px-1.5 py-0.5 text-[10px] font-black ${openEn[i] ? 'bg-brandSky text-white' : 'bg-surface text-muted'}`}
+                    >
+                      EN
+                    </button>
+                  )}
+                </div>
+                <p className="mt-1 text-[15px] font-bold leading-snug text-ink">{b.nl}</p>
+                {b.en && openEn[i] && <p className="mt-1 text-xs font-bold text-muted">{b.en}</p>}
+                {b.tipAr && (
+                  <p dir="rtl" className="mt-1.5 rounded-lg bg-amber-50 px-2 py-1 text-right text-xs font-bold text-amber-900 dark:bg-amber-500/15 dark:text-amber-100">
+                    💡 {b.tipAr}
+                  </p>
+                )}
+              </div>
+            </div>
+          );
+        })}
+        {sending && (
+          <div className="flex justify-start">
+            <div className="rounded-2xl rounded-bl-md border-2 border-line bg-surface2 px-3 py-2 text-sm font-bold text-muted">{boss.persona} typt…</div>
+          </div>
+        )}
+      </div>
+
+      {error && <p className="rounded-xl bg-rose-100 px-3 py-2 text-xs font-bold text-rose-800 dark:bg-rose-500/20 dark:text-rose-100">{error}</p>}
+      {voice.error && <p className="rounded-xl bg-rose-100 px-3 py-2 text-xs font-bold text-rose-800 dark:bg-rose-500/20 dark:text-rose-100">{voice.error}</p>}
+
+      {/* input row */}
+      <div className="rounded-3xl border-2 border-line bg-surface p-3">
+        <div className="flex items-end gap-2">
+          {voice.mode !== 'none' && (
+            <button
+              type="button"
+              onClick={() => void onMic()}
+              disabled={voice.busy || sending || victory}
+              className={`press3d flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border-2 text-white disabled:opacity-50 ${
+                voice.recording ? 'animate-pulse border-brandRedDark bg-brandRed' : 'border-brandPurpleDark bg-brandPurple'
+              }`}
+              aria-label={voice.recording ? 'Stop opnemen' : 'Spreek in'}
+            >
+              <Mic size={20} />
+            </button>
+          )}
+          <input
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') void send();
+            }}
+            disabled={sending || victory}
+            placeholder={voice.mode === 'groq' ? 'Typ of spreek je antwoord in het Nederlands…' : 'Typ je antwoord in het Nederlands…'}
+            className="min-w-0 flex-1 rounded-2xl border-2 border-line bg-surface2 px-3 py-3 text-[15px] font-bold text-ink outline-none placeholder:text-muted focus:border-brandSky disabled:opacity-60"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+          />
+          <button
+            type="button"
+            onClick={() => void send()}
+            disabled={!input.trim() || sending || victory}
+            className="press3d flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border-2 border-duolingoDark bg-duolingo text-white disabled:opacity-50"
+            aria-label="Verstuur"
+          >
+            <Send size={20} />
+          </button>
+        </div>
+        <p className="mt-2 text-center text-[11px] font-bold text-muted">
+          {voice.recording ? 'Opnemen… tik nog eens op de mic om te stoppen.' : `Gebruik de missies hierboven. ${voice.mode === 'groq' ? 'Mic = Groq Whisper.' : voice.mode === 'browser' ? 'Mic = browser-spraakherkenning.' : 'Geen mic-STT: typ je antwoord.'}`}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+export function SpeakingStage({ lesson, day, api, onComplete }: SpeakingStageProps) {
+  const shadowList = useMemo(() => lesson.speaking.shadowing.slice(0, 5), [lesson]);
+  const recallList = useMemo(() => lesson.speaking.recall.slice(0, 2), [lesson]);
+  const [phase, setPhase] = useState<'shadow' | 'recall' | 'boss'>('shadow');
+  const [shadowIdx, setShadowIdx] = useState(0);
+  const [recallIdx, setRecallIdx] = useState(0);
+  const [recallStage, setRecallStage] = useState<'cue' | 'count' | 'speak'>('cue');
+  const [countdown, setCountdown] = useState(3);
+
+  useEffect(() => {
+    if (phase === 'shadow') api.setFraction(shadowList.length ? (shadowIdx / shadowList.length) * 0.35 : 0.35);
+    else if (phase === 'recall') api.setFraction(0.35 + (recallList.length ? (recallIdx / recallList.length) * 0.2 : 0.2));
+    else api.setFraction(0.6);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase, shadowIdx, recallIdx]);
+
+  useEffect(() => {
+    if (phase !== 'recall' || recallStage !== 'count') return;
+    setCountdown(3);
+    let c = 3;
+    const id = window.setInterval(() => {
+      c -= 1;
+      if (c <= 0) {
+        window.clearInterval(id);
+        setCountdown(0);
+        setRecallStage('speak');
+      } else {
+        setCountdown(c);
+        feedbackTick();
+      }
+    }, 900);
+    return () => window.clearInterval(id);
+  }, [phase, recallStage, recallIdx]);
+
+  const nextShadow = () => {
+    if (shadowIdx + 1 < shadowList.length) setShadowIdx(shadowIdx + 1);
+    else {
+      setPhase('recall');
+      setRecallIdx(0);
+      setRecallStage('cue');
+    }
+  };
+
+  const nextRecall = () => {
+    if (recallIdx + 1 < recallList.length) {
+      setRecallIdx(recallIdx + 1);
+      setRecallStage('cue');
+    } else {
+      setPhase('boss');
+    }
+  };
+
+  if (phase === 'boss') {
+    return <BossChat lesson={lesson} day={day} api={api} onComplete={onComplete} />;
+  }
+
+  if (phase === 'shadow') {
+    const rep = shadowList[Math.min(shadowIdx, Math.max(0, shadowList.length - 1))];
+    if (!rep) {
+      setPhase('recall');
+      return null;
+    }
+    return (
+      <div className="space-y-3">
+        <div className="flex items-center justify-between text-xs font-black uppercase tracking-wide text-muted">
+          <span className="inline-flex items-center gap-1.5 text-brandPurple">
+            <MessageCircle size={14} /> Echo Shadowing (warm-up)
+          </span>
+          <span>
+            {shadowIdx + 1} / {shadowList.length}
+          </span>
+        </div>
+        <p className="rounded-2xl bg-surface2 px-3 py-2 text-center text-xs font-bold text-muted">
+          Lage druk: luister, spreek na en tik op Volgende. Je stem en tong worden warm voor de boss.
+        </p>
+        <SpeakPractice
+          key={`shadow-${shadowIdx}`}
+          target={rep.text}
+          translation={rep.translation}
+          focus={rep.focus}
+          audioKey={audioKey.shadow(day, shadowIdx)}
+          api={api}
+          onDone={nextShadow}
+          doneLabel="Volgende"
+        />
+      </div>
+    );
+  }
+
+  // recall
+  const rc = recallList[Math.min(recallIdx, Math.max(0, recallList.length - 1))];
+  if (!rc) return null;
+  return (
+    <div className="space-y-3">
+      <div className="flex items-center justify-between text-xs font-black uppercase tracking-wide text-muted">
+        <span className="inline-flex items-center gap-1.5 text-brandOrange">
+          <Timer size={14} /> 3-seconden recall
+        </span>
+        <span>
+          {recallIdx + 1} / {recallList.length}
+        </span>
+      </div>
+
+      {recallStage === 'cue' && (
+        <div className="rounded-3xl border-2 border-line bg-surface p-5 text-center">
+          <span className="inline-flex items-center gap-1 rounded-full bg-brandOrange/15 px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wide text-brandOrange">
+            <Target size={12} /> Scenario
+          </span>
+          <p className="mt-3 text-xl font-black leading-snug text-ink">{rc.scenarioEn}</p>
+          <p dir="rtl" className="mt-2 text-right text-sm font-bold text-muted">
+            {rc.scenarioAr}
+          </p>
+          <div className="mt-4">
+            <ChunkyButton
+              full
+              size="lg"
+              color="orange"
+              icon={<Timer size={18} />}
+              onClick={() => {
+                setRecallStage('count');
+              }}
+            >
+              Klaar? 3… 2… 1… spreek!
+            </ChunkyButton>
+          </div>
+          <p className="mt-2 text-[11px] font-bold text-muted">Na het aftellen zie je alleen de cue. Zeg direct in het Nederlands wat je zou zeggen.</p>
+        </div>
+      )}
+
+      {recallStage === 'count' && (
+        <div className="flex flex-col items-center gap-3 rounded-3xl border-2 border-orange-300 bg-orange-50 px-4 py-10 text-center dark:border-orange-500/40 dark:bg-orange-500/10">
+          <p className="text-xs font-black uppercase tracking-wide text-brandOrange">Denk na…</p>
+          <div key={countdown} className="animate-pop text-8xl font-black text-brandOrange">
+            {countdown}
+          </div>
+          <p className="text-sm font-bold text-ink/80">{rc.scenarioEn}</p>
+        </div>
+      )}
+
+      {recallStage === 'speak' && (
+        <SpeakPractice
+          key={`recall-${recallIdx}`}
+          target={rc.cueNl}
+          compareTarget={rc.sampleAnswer}
+          translation={rc.scenarioEn}
+          api={api}
+          onDone={nextRecall}
+          selfRate
+          sampleAnswer={rc.sampleAnswer}
+          doneLabel="Volgende"
+        />
+      )}
+    </div>
+  );
+}
+
+function feedbackTick() {
+  try {
+    // soft tick sound via the shared feedback engine
+    void import('../../engines/feedback').then((m) => m.feedback.tap());
+  } catch {
+    /* ignore */
+  }
+}
+
+// Re-export for DailySession victory flag icon usage
+export const BOSS_ICON = Flag;

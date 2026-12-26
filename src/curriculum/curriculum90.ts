@@ -1,0 +1,146 @@
+// Deterministic 90-day curriculum graph (A0 → B1+), 4 phases, 90 days, milestones on 15/35/65/90.
+import type { CEFR, DayPlan, PhaseId } from '../types';
+
+export const PHASE_META: Record<PhaseId, { title: string; cefr: string; range: string; color: string }> = {
+  1: { title: 'FASE 1 • A0→A1: KLANKEN, KERN & V2', cefr: 'A0 → A1', range: 'Dag 1–15', color: 'emerald' },
+  2: { title: 'FASE 2 • A1→A2: VERLEDEN TIJD & BIJZINNEN', cefr: 'A1 → A2', range: 'Dag 16–35', color: 'sky' },
+  3: { title: 'FASE 3 • A2→B1: ER, PASSIEF & RELATIEF', cefr: 'A2 → B1', range: 'Dag 36–65', color: 'purple' },
+  4: { title: 'FASE 4 • B1→B1+: PARTIKELS & EXAMEN', cefr: 'B1 → B1+', range: 'Dag 66–90', color: 'orange' },
+};
+
+export const MILESTONE_DAYS = [15, 35, 65, 90];
+export const EXAM_DAYS = [87, 88, 89, 90];
+
+type Seed = [
+  day: number,
+  phase: PhaseId,
+  cefr: CEFR,
+  title: string,
+  subtitle: string,
+  tags: string[],
+  kit: string,
+  arHint: string,
+  enHint: string,
+  milestone?: boolean,
+  exam?: boolean,
+];
+
+const seeds: Seed[] = [
+  [1, 1, 'A0', 'De vier ronde klinkers', 'ui, eu, uu & oe + g/ch', ['uitspraak', 'klinkers'], 'review', 'ضم الشفتين: ui بوسة، eu/uu زي ü الفرنساوي، oe زي oo الإنجليزي.', 'Round your lips for ui/eu/uu/oe and say g as غ, ch as خ.'],
+  [2, 1, 'A0', 'Cognaten-explosie', '350+ woorden gratis via Engels', ['cognaten', 'th→d', 'd→t'], 'review', 'الإنجليزي صاحبك: th→d، d→t، i→ij، oa→oo.', 'Use English cognates: think→denken, bread→brood, time→tijd, boat→boot.'],
+  [3, 1, 'A0', 'Zijn & hebben', 'De twee belangrijkste werkwoorden', ['zijn', 'hebben', 'present'], 'review', 'ben/bent/is/zijn و heb/hebt/heeft/hebben—احفظهم زي ونين.', 'Ik ben, jij bent, hij is; ik heb, jij hebt, hij heeft.'],
+  [4, 1, 'A1', 'Ik, jij, wij', 'Voornaamwoorden, -t & inversie', ['pronouns', 'present', 'inversie'], 'review', 'jij = je، wij = we؛ Jij woont → Woon jij?', 'Present tense stem+t+en, and drop -t when jij follows the verb.'],
+  [5, 1, 'A1', 'De -t-regel', 'Stam, -t en inversie', ['present', 'dt'], 'review', 'هو بيشتغل = hij werkt؛ بيسأل = Werk jij?', 'Hij werkt. Jij werkt. Werk jij? Hij wacht (stam ends in t).'],
+  [6, 1, 'A1', 'Vragen stellen', 'Vraagwoorden & ja/nee-vragen', ['questions', 'inversie'], 'questions', 'أداة الاستفهام الأول، بعدها الفعل: Waar woon jij?', 'Question word first, then the verb. Yes/no question: verb first.'],
+  [7, 1, 'A1', 'De of het? De basis', 'Lidwoorden leren als één woord', ['de_het'], 'de_het', 'احفظ de/het مع الكلمة نفسها: de tafel, het raam.', 'Learn every noun with de or het. Plurals are always de.'],
+  [8, 1, 'A1', 'Het-woorden & -je', 'Verkleinwoorden zijn altijd het', ['de_het', 'verkleinwoord'], 'de_het', 'أي كلمة بتنتهي بـ je = het: het meisje, het broodje.', 'Any -je word is a het-word: het meisje, het broodje, het kopje.'],
+  [9, 1, 'A1', 'Getallen, tijd & geld', 'Tellen, klok & betalen', ['nummers', 'tijd', 'geld'], 'numbers_time', 'خد بالك: half drie = 2:30 مش 3:30!', 'Half drie = 2:30! Kwart over = :15, kwart voor = :45.'],
+  [10, 1, 'A1', 'De V2-magneet', 'Het werkwoord blijft op plek 2', ['v2', 'inversie'], 'v2', 'الفعل التاني دايماً في الخانة 2: Vandaag drink ik koffie.', 'The finite verb is always in slot 2. Time first? Subject moves to slot 3.'],
+  [11, 1, 'A1', 'Tijd, manier, plaats', 'TMP-volgorde in de zin', ['v2', 'tmp'], 'v2', 'الترتيب: وقت، بعدين طريقة، بعدين مكان.', 'Time → Manner → Place: Ik ga morgen met de trein naar Utrecht.'],
+  [12, 1, 'A1', 'Niet of geen?', 'Ontkenningen zonder stress', ['negatie', 'niet_geen'], 'niet_geen', 'geen مع الاسم، niet مع أي حاجة تانية.', 'Geen + noun (geen geld), niet for everything else (niet moe).'],
+  [13, 1, 'A1', 'Kunnen, moeten, willen', 'Modal verbs + infinitief', ['modals'], 'modals', 'الفعل الثاني يروح آخر الجملة: Ik wil naar huis gaan.', 'Modal + infinitive at the end: Ik wil naar huis gaan.'],
+  [14, 1, 'A1', 'Mogen, zullen & infinitief', 'Toestemming, toekomst & wandelen', ['modals', 'infinitief'], 'modals', 'mag = مسموح، moet = لازم، hoeft niet = مش لازم.', 'Mag = may, moet = must, hoeft niet = do not have to.'],
+  [15, 1, 'A1', 'Boss: Mijn eerste gesprek', 'Chest-boss: fase 1 afgerond!', ['review', 'present'], 'review', 'جاوب على الأسئلة بجمل كاملة واستخدم ik ben/ik heb.', 'Introduce yourself, ask questions and survive the first boss.', true],
+  [16, 2, 'A1', 'Losse werkwoorden (1)', 'Scheidbare werkwoorden: opbellen', ['scheidbaar'], 'separable', 'الفعل بينفصل: Ik bel mijn moeder op.', 'Separable verbs split: prefix goes to the end: Ik bel mijn moeder op.'],
+  [17, 2, 'A1', 'Losse werkwoorden (2)', 'Afspreken, opstaan, meenemen', ['scheidbaar'], 'separable', 'أفعال شائعة: afspreken, opstaan, thuiskomen, meenemen.', 'High-frequency separable verbs: afspreken, opstaan, meenemen.'],
+  [18, 2, 'A1', 'Thuiskomen & langsgaan', 'Split-arcs in de praktijk', ['scheidbaar', 'v2'], 'separable', 'لو الوقت الأول: Vanavond bel ik je op.', 'With inversion the prefix still stays at the end.'],
+  [19, 2, 'A1', 'Scheidbaar in de bijzin', 'Bij elkaar na omdat & modaal', ['scheidbaar', 'bijzin'], 'separable', 'في الجملة الفرعية الفعل بيتصل: omdat ik je opbel.', 'In clauses and after modals the verb stays together: opbellen.'],
+  [20, 2, 'A2', 'Het Perfectum: hebben', 'Voltooid deelwoord met hebben', ['perfectum', 'hebben'], 'perfectum', 'ge- في الأول والـ voltooid deelwoord في الآخر.', 'Ik heb gisteren een boek gekocht — participle at the end.'],
+  [21, 2, 'A2', 'Het Perfectum: zijn', 'Beweging en blijven → zijn', ['perfectum', 'zijn'], 'perfectum', 'الحركة والـ blijven بياخدوا zijn: Ik ben gegaan.', 'Verbs of movement and blijven take zijn: Ik ben naar Utrecht gegaan.'],
+  [22, 2, 'A2', "'t Ex-kofschip", 't of d in het voltooid deelwoord', ['perfectum', 'dt'], 'perfectum', 'لو آخر الـ stam حرف من t ex kofschip → -t، غير كده -d.', 'Stem ends in t, k, f, s, ch, p? Add -t. Otherwise -d.'],
+  [23, 2, 'A2', 'Onregelmatige voltooide tijd', 'geweest, gegaan, gedaan, gezien', ['perfectum', 'onregelmatig'], 'perfectum', 'أفعال شاذة لازم تحفظها: geweest, gegaan, gedaan, gezien.', 'Memorise top irregulars: geweest, gegaan, gedaan, gezien, gegeten.'],
+  [24, 2, 'A2', 'Perfectum in verhalen', 'Vertel wat er is gebeurd', ['perfectum', 'verhaal'], 'perfectum', 'استخدم perfectum تحكي عن يومك أو آخر أسبوع.', 'Use the perfectum to tell what happened in your week.'],
+  [25, 2, 'A2', 'Het Imperfectum: was & had', 'Vroeger en achtergrond', ['imperfectum'], 'imperfectum', 'was/had/ging/kon/wilde — أفعال الماضي الأساسية.', 'Imperfectum for habits and background: Vroeger woonde ik in Caïro.'],
+  [26, 2, 'A2', 'Ging, kwam, kon', 'Sterke verledentijdsvormen', ['imperfectum', 'onregelmatig'], 'imperfectum', 'شاذة بس سهلة: ging, kwam, kon, moest, wilde, zou.', 'Irregular stems: ging, kwam, kon, moest, wilde, zou.'],
+  [27, 2, 'A2', 'Zou & wilde (vroeger)', 'Dromen en plannen uit het verleden', ['imperfectum', 'zou'], 'imperfectum', 'zou = كان هـ / كنت هعمل.', 'Zou for hypothetical plans in the past: Ik zou naar zee gaan.'],
+  [28, 2, 'A2', 'Verhaal vertellen', 'Perfectum + imperfectum mixen', ['imperfectum', 'perfectum'], 'imperfectum', 'امزج الاتنين: الخلفية imperfectum والحدث perfectum.', 'Mix both: imperfectum sets the scene, perfectum tells the events.'],
+  [29, 2, 'A2', 'Want vs. omdat', 'Twee woorden voor "omdat"', ['bijzin', 'want', 'omdat'], 'bijzin', 'want + ترتيب عادي، omdat + الفعل في الآخر.', 'Want keeps SVO; omdat kicks the verb to the end.'],
+  [30, 2, 'A2', 'Dat, als, terwijl', 'Bijzin met verb-kick', ['bijzin', 'dat', 'als'], 'bijzin', 'بعد dat/als/terwijl الفعل آخر الجملة.', 'After dat, als, terwijl and omdat the verb goes last.'],
+  [31, 2, 'A2', 'Verb-kick in de bijzin', 'Scheidbaar + bijzin samen', ['bijzin', 'scheidbaar'], 'bijzin', 'في الـ bijzin الفعل المنفصل مبيتفصلش.', 'In a subordinate clause separable verbs stay together.'],
+  [32, 2, 'A2', 'Bijzin + hoofdzin mengen', 'De puntkomma-truc', ['bijzin', 'v2'], 'bijzin', 'لو الـ bijzin الأول: werkwoord + onderwerp مباشرة.', 'Bijzin first? Main clause starts with verb + subject.'],
+  [33, 2, 'A2', 'Adjectieven: -e of geen -e', 'een groot huis, het grote huis', ['adjectief', 'de_het'], 'adjectives', 'بعد een + het-woord من غير e، غير كده خد e.', 'Een + het-word: no -e (een groot huis). Else always -e.'],
+  [34, 2, 'A2', 'Vergelijken: -er & -st', 'Groter dan, het grootst', ['adjectief', 'comparatief'], 'adjectives', 'قارن بـ dan مش als: groter dan.', 'Compare with dan: groter dan. goed→beter→best, veel→meer→meest.'],
+  [35, 2, 'A2', 'Boss: Mijn verhaal', 'Chest-boss: fase 2 afgerond!', ['review', 'perfectum', 'imperfectum'], 'review', 'احكي قصة كاملة بالماضي وجاوب على الأسئلة.', 'Tell your story with perfectum + imperfectum and defeat the boss.', true],
+  [36, 3, 'A2', 'Er is / er zijn', 'Bestaan en aanwezigheid', ['er', 'existentieel'], 'er', 'er is للمفرد، er zijn للجمع: فيه/موجود.', 'Er is + singular, er zijn + plural: there is / there are.'],
+  [37, 3, 'A2', 'Er + plaats', 'Er woont, er staat, er ligt', ['er', 'plaats'], 'er', 'er + مكان: Er staat een tafel in de kamer.', 'Er + place: Er staat een tafel in de kamer.'],
+  [38, 3, 'A2', 'Er + aantal', 'Er zijn er drie / ik heb er twee', ['er', 'quantiteit'], 'er', 'er كعدد: Ik heb er twee. Hoeveel heb je er?', 'Er as a quantity: Ik heb er twee. Hoeveel heb je er?'],
+  [39, 3, 'B1', 'Er + voorzetsel', 'Ervoor, eraan, erop, ermee', ['er', 'voorzetsel'], 'er', 'اربط er + حرف الجر: erover, eraan, erop.', 'Ding na voorzetsel → er + prep: erover, eraan, erop, ermee.'],
+  [40, 3, 'B1', 'Er in vraagzinnen', 'Waar ...? / Er ...?', ['er', 'vragen'], 'er', 'اسأل بـ waar + حرف الجر: Waar denk je aan?', 'Ask with waar + prep: Waar denk je aan?'],
+  [41, 3, 'B1', 'Er-matrix herhaling', 'Alle soorten er in één tekst', ['er', 'review'], 'er', 'التدريب على كل استخدامات er في سياق واحد.', 'Consolidate all four uses of er in one dialogue.'],
+  [42, 3, 'B1', 'Relatieve bijzin: die/dat', 'De man die daar woont', ['relatief', 'bijzin'], 'relative', 'de → die، het → dat، والجمع → die.', 'De-words → die, het-words → dat, plural → die.'],
+  [43, 3, 'B1', 'Wat & waar + voorzetsel', 'Alles wat, waarover', ['relatief', 'waar'], 'relative', 'بعد alles/iets/niets استخدم wat: alles wat ik doe.', 'After alles, iets, niets, veel → wat. Things + prep → waarover.'],
+  [44, 3, 'B1', 'Relatief met voorzetsel', 'De man met wie, het huis waarin', ['relatief', 'voorzetsel'], 'relative', 'شخص: met wie. حاجة: waar + prep (waarin).', 'Person: met wie. Thing: waar + prep (waarin, waarover).'],
+  [45, 3, 'B1', 'Bijzin in bijzin', 'Langere zinnen bouwen', ['relatief', 'bijzin'], 'relative', 'ضم جملتين ببعض من غير ما تتلغبط في ترتيب الفعل.', 'Combine clauses while keeping verb-final word order.'],
+  [46, 3, 'B1', 'Relatief herhaling', 'Relatieve zinnen vloeiend maken', ['relatief', 'review'], 'relative', 'وصف الناس والأماكن بجمل نسبية قصيرة.', 'Describe people and places with smooth relative clauses.'],
+  [47, 3, 'B1', 'Passief: worden', 'Het huis wordt gebouwd', ['passief', 'worden'], 'passive', 'worden = العملية اللي بتحصل: Het huis wordt gebouwd.', 'Worden describes the process: Het huis wordt gebouwd.'],
+  [48, 3, 'B1', 'Passief: zijn (resultaat)', 'Het huis is gebouwd', ['passief', 'zijn'], 'passive', 'zijn = النتيجة خلصت: De deur is open.', 'Zijn describes the result: Het huis is gebouwd.'],
+  [49, 3, 'B1', 'Passief met modaal', 'Het moet gedaan worden', ['passief', 'modals'], 'passive', 'modaal + voltooid deelwoord + worden: Het moet gebeuren.', 'Modal + participle + worden: Het moet vandaag gedaan worden.'],
+  [50, 3, 'B1', 'Passief in het perfectum', 'Het is gebouwd geworden?', ['passief', 'perfectum'], 'passive', 'في الكلام العادي: is gebouwd / is geopend.', 'Spoken Dutch prefers zijn + participle: Het park is geopend.'],
+  [51, 3, 'B1', 'Passief herhaling', 'Processen beschrijven', ['passief', 'review'], 'passive', 'اوصف إجراءات: wordt gebeld, wordt betaald, wordt bezorgd.', 'Describe processes: wordt gebeld, wordt betaald, wordt bezorgd.'],
+  [52, 3, 'B1', 'Om ... te + infinitief', 'Doel van een handeling', ['infinitief', 'om_te'], 'infinitive', 'عشان + infinitief: om brood te kopen.', 'Purpose: Ik ga naar de winkel om brood te kopen.'],
+  [53, 3, 'B1', 'Te + infinitief', 'Proberen te, vergeten te, beginnen te', ['infinitief', 'te'], 'infinitive', 'أفعال زي proberen/vergeten/beginnen + te + infinitief.', 'Proberen te, vergeten te, beginnen te + infinitive.'],
+  [54, 3, 'B1', 'Zitten/staan/liggen te', 'Nu bezig zijn', ['infinitief', 'continu'], 'infinitive', 'قاعد بيعمل إيه = Hij zit te werken.', 'Zitten/staan/liggen + te + infinitive = to be doing.'],
+  [55, 3, 'B1', 'Lopen te & bezig zijn', 'Beweging + continuïteit', ['infinitief', 'continu'], 'infinitive', 'lopen te = بيتحرك وبيعمل حاجة، bezig zijn met = مشغول بـ.', 'Lopen te for ongoing movement; bezig zijn met + noun.'],
+  [56, 3, 'B1', 'Doen alsof & laten', 'Causatief en vergelijking', ['infinitief', 'laten'], 'infinitive', 'laten = يخلّي حد يعمل: Ik laat mijn fiets maken.', 'Laten = have something done: Ik laat mijn fiets maken.'],
+  [57, 3, 'B1', 'Zouden: beleefd vragen', 'Zou u mij kunnen helpen?', ['zou', 'beleefd'], 'zou_reflexive', 'Zou u ... = حضرتك تقدر ...؟ (أدب).', 'Polite request: Zou u mij kunnen helpen?'],
+  [58, 3, 'B1', 'Zouden: hypothetisch', 'Als ik rijk was, zou ik...', ['zou', 'voorwaardelijk'], 'zou_reflexive', 'لو + كان + zou: Als ik rijk was, zou ik reizen.', 'If + past, then zou: Als ik rijk was, zou ik reizen.'],
+  [59, 3, 'B1', 'Zich voelen & zich vergissen', 'Reflexieve werkwoorden', ['reflexief'], 'zou_reflexive', 'voel me, voelt je, voelt zich، vergis me، herinner me.', 'Reflexive pronouns: ik voel me, hij voelt zich, ik vergis me.'],
+  [60, 3, 'B1', 'Wederkerig & elkaar', 'Zich & elkaar', ['reflexief', 'elkaar'], 'zou_reflexive', 'elkaar = بعض: Wij helpen elkaar.', 'Elkaar = each other: Wij helpen elkaar.'],
+  [61, 3, 'B1', 'Zou + reflexief herhaling', 'Beleefd en voorzichtig zijn', ['zou', 'reflexief', 'review'], 'zou_reflexive', 'اطلب بأدب واوصف مواقف افتراضية.', 'Combine polite requests with hypothetical situations.'],
+  [62, 3, 'B1', 'Wonen & huren', 'Huis, huurbaas & afspraken', ['huis', 'wonen', 'vocab'], 'daily_life', 'كلمات البيت والإيجار: huur, huurbaas, rekening, afspraak.', 'Talk about renting: de huur, de huurbaas, de rekening.'],
+  [63, 3, 'B1', 'Werk & solliciteren', 'Collega, baas & salaris', ['werk', 'vocab'], 'daily_life', 'اتكلم عن شغلك: collega, baas, salaris, taken overnemen.', 'Talk about work: collega, baas, salaris, taken overnemen.'],
+  [64, 3, 'B1', 'Bij de huisarts', 'Klachten & advies', ['gezondheid', 'vocab'], 'daily_life', 'قول للدكتور: Ik heb koorts / hoofdpijn. U moet uitrusten.', 'Describe symptoms: koorts, hoofdpijn; doctor: U moet uitrusten.'],
+  [65, 3, 'B1', 'Boss: A2→B1 proef', 'Chest-boss: fase 3 afgerond!', ['review', 'passief', 'relatief', 'er'], 'review', 'استخدم er وpassief وdie/dat في مكالمة مع صاحب البيت.', 'Show er, passive and relative clauses in the landlord call.', true],
+  [66, 4, 'B1', 'Modal particles: wel & toch', 'Kleine woorden, grote nuance', ['partikels', 'wel', 'toch'], 'particles', 'wel = فعلاً/بصراحة، toch = برضه/مش كده؟', 'Wel = concession, toch = confirmation or insistence.'],
+  [67, 4, 'B1', 'Eens, even & maar', 'Zacht en vriendelijk klinken', ['partikels', 'eens', 'even'], 'particles', 'even = شوية، eens = مرة، maar = بس (بلطف).', 'Even = briefly, eens = once/softener, maar = softening command.'],
+  [68, 4, 'B1', 'Hoor, zeg & eigenlijk', 'Spreektaalnuances', ['partikels', 'hoor', 'eigenlijk'], 'particles', 'hoor = خلي بالك/بص، eigenlijk = في الحقيقة.', 'Hoor adds warmth, eigenlijk = actually, gewoon = just.'],
+  [69, 4, 'B1', 'Gewoon & nou', 'Nuchter en direct klinken', ['partikels', 'gewoon'], 'particles', 'gewoon = عادي، nou = خلاص/طيب.', 'Gewoon = just/simply, nou = well/come on.'],
+  [70, 4, 'B1', 'Partikels in gesprek', 'Toon begrijpen en gebruiken', ['partikels', 'review'], 'particles', 'اسمع النبرة: Partikels بتغير إحساس الجملة مش معناها.', 'Particles change tone, not facts. Listen for the feeling.'],
+  [71, 4, 'B1', 'Toon & nuance', 'Beleefd, direct of gezellig', ['partikels', 'register'], 'particles', 'اختار التوتر المناسب: gezellig toch? / gewoon even.', 'Match your tone: friendly, direct, or casual.'],
+  [72, 4, 'B1', 'Dubbele infinitieven', 'Ik had het moeten zeggen', ['infinitief', 'cluster'], 'clusters', 'الفعل المصدر في الآخر: had moeten zeggen.', 'Verb clusters: Ik had het moeten zeggen.'],
+  [73, 4, 'B1', 'Had moeten zeggen', 'Spijt uiten', ['infinitief', 'modals'], 'clusters', 'الندم: Ik had ... moeten doen / Ik had beter moeten opletten.', 'Regret: Ik had beter moeten opletten.'],
+  [74, 4, 'B1', 'Laten + infinitief cluster', 'Iets laten doen', ['infinitief', 'laten'], 'clusters', 'Ik heb mijn fiets laten maken = وديت العجلة تتصلح.', 'Ik heb mijn fiets laten maken.'],
+  [75, 4, 'B1', 'Zou hebben willen...', 'Hypothetische clusters', ['infinitief', 'zou'], 'clusters', 'Ik zou dat hebben moeten doen — ترتيب الفعل مهم.', 'Hypothetical clusters: Ik zou dat hebben moeten doen.'],
+  [76, 4, 'B1', 'Werkwoordclusters herhaling', 'Langere zinnen zonder fouten', ['infinitief', 'review'], 'clusters', 'راجع ترتيب الأفعال في آخر الجملة.', 'Consolidate verb order at the end of longer sentences.'],
+  [77, 4, 'B1+', "Spreektaal: 't, d'r, 's", 'Kortere vormen in series', ['spreektaal', 'contractie'], 'contractions', "'t = het، d'r = er، 's = eens، 'k heb = ik heb.", "In speech: 't = het, d'r = er, 'k heb = ik heb, effe = even."],
+  [78, 4, 'B1+', 'Effe, ff & zeg maar', 'Snel Nederlands begrijpen', ['spreektaal', 'fast'], 'contractions', 'effe = even، zeg maar = يعني/كده، hoor = خلي بالك.', 'Fast speech: effe, ff, zeg maar, hoor, joh.'],
+  [79, 4, 'B1+', 'Show shadowing: Bluey', 'Gezinsdialoog nastemmen', ['spreektaal', 'shadowing'], 'contractions', 'قلّد الإيقاع والانفعالات مش الكلمات بس.', 'Shadow the rhythm and melody, not just the words.'],
+  [80, 4, 'B1+', 'Show shadowing: Brugklas', 'Tienertaal & school', ['spreektaal', 'shadowing'], 'contractions', 'لغة المدرسة: snap je, effe, toch, vet.', 'Teen speech: snap je, effe, toch, echt waar.'],
+  [81, 4, 'B1+', 'Show shadowing: De Luizenmoeder', 'Oudertaal & humor', ['spreektaal', 'shadowing'], 'contractions', 'اسمع السخرية والنبرة: gezellig hoor!', 'Hear the irony and tone: gezellig hoor!'],
+  [82, 4, 'B1+', 'Argumenteren: bovendien & desondanks', 'Mening met kracht', ['argumentatie', 'register'], 'argumentation', 'bovendien = وكمان، desondanks = رغم كده، daarom = عشان كده.', 'Bovendien = extra point, desondanks = nevertheless, daarom = so.'],
+  [83, 4, 'B1+', 'Tenzij, hoewel & ondanks', 'Concessies en voorwaarden', ['argumentatie', 'bijzin'], 'argumentation', 'tenzij = إلا لو، hoewel = رغم إن، ondanks = رغم.', 'Tenzij, hoewel and ondanks + verb-final word order.'],
+  [84, 4, 'B1+', 'Formeel u vs. je', 'Register kiezen', ['register', 'beleefd'], 'argumentation', 'u للمدراء والغرباء، je للأصحاب والعيلة.', 'Use u with strangers, elders and your boss; je with friends.'],
+  [85, 4, 'B1+', 'Mening & essay', 'Kort betoog schrijven', ['argumentatie', 'schrijven'], 'argumentation', 'اكتب رأيك في ٣-٤ جمل: mening + argument + voorbeeld + conclusie.', 'Opinion paragraph: statement, argument, example, conclusion.'],
+  [86, 4, 'B1+', 'Debat & nuance', 'Reageren op tegenargumenten', ['argumentatie', 'spreken'], 'argumentation', 'رد على الرأي المخالف بهدوء: Ik begrijp het, maar...', 'Respond to counterarguments calmly: Ik begrijp het, maar...'],
+  [87, 4, 'B1+', 'Examen I: Lezen', 'Staatsexamen-leestekst', ['examen', 'lezen'], 'exam', 'اقرأ السؤال الأول، دوّر على الكلمات المفتاحية، وعلّم على الإجابة.', 'Exam reading: read the question first, find keywords, mark evidence.', false, true],
+  [88, 4, 'B1+', 'Examen I: Luisteren', 'Kernwoorden uit een fragment halen', ['examen', 'luisteren'], 'exam', 'اسمع الفكرة العامة الأول، بعدين التفاصيل والأرقام.', 'Exam listening: get the gist first, then numbers and details.', false, true],
+  [89, 4, 'B1+', 'Examen I: Schrijven', 'Korte tekst met duidelijke structuur', ['examen', 'schrijven'], 'exam', 'استخدم روابط: ten eerste, bovendien, toch, daarom.', 'Exam writing: use signposts and a clear structure.', false, true],
+  [90, 4, 'B1+', 'Examen I: Mondeling debat', 'Chest-boss: 20 minuten spreken!', ['examen', 'spreken'], 'exam', 'دافع عن رأيك: mening + مثال + سبب + خاتمة.', 'Final boss: defend your opinion with examples and reasons.', true, true],
+];
+
+export const DAYS: DayPlan[] = seeds.map(([day, phase, cefr, title, subtitle, grammarTags, kit, arHint, enHint, milestone, exam]) => ({
+  day,
+  phase,
+  phaseTitle: PHASE_META[phase].title,
+  cefr,
+  title,
+  subtitle,
+  grammarTags,
+  kit,
+  arHint,
+  enHint,
+  isMilestone: Boolean(milestone),
+  isExam: Boolean(exam),
+  focus: grammarTags,
+}));
+
+export function getDay(day: number): DayPlan {
+  return DAYS[Math.max(1, Math.min(90, day)) - 1];
+}
+
+export function phaseDays(phase: PhaseId): DayPlan[] {
+  return DAYS.filter((d) => d.phase === phase);
+}
+
+export { LEMMAS, LEMMA_BY_ID } from './seedLemmas';
+export { FALLBACK_LESSONS, buildOfflineLesson } from './fallbackLessons';

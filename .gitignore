@@ -1,0 +1,18 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+tsconfig.tsbuildinfo
+
+# local env / secrets
+.env
+.env.*
+*.local
+
+# tooling / OS
+.freebuff/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

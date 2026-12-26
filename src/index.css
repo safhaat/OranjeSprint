@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --c-bg: #f7f7f7;
+  --c-surface: #ffffff;
+  --c-surface2: #eef3f5;
+  --c-ink: #3c3c3c;
+  --c-muted: #7a858c;
+  --c-line: #e5e5e5;
+  color-scheme: light;
+}
+
+.dark {
+  --c-bg: #131f24;
+  --c-surface: #202f36;
+  --c-surface2: #2b3d46;
+  --c-ink: #f1f7fb;
+  --c-muted: #9db0ba;
+  --c-line: #37464f;
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  /* Block double-tap / pinch zoom on touch screens */
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* iOS Safari zooms the page when an input with font-size < 16px gets focus; keep inputs at 16px on iOS. */
+@supports (-webkit-touch-callout: none) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--c-bg);
+  color: var(--c-ink);
+  font-family: 'Nunito', ui-rounded, system-ui, -apple-system, sans-serif;
+  font-weight: 600;
+  overscroll-behavior-y: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.safe-bottom {
+  padding-bottom: max(env(safe-area-inset-bottom), 0px);
+}
+.safe-top {
+  padding-top: max(env(safe-area-inset-top), 0px);
+}
+
+/* Duolingo-style 3D press physics */
+.press3d {
+  @apply border-2 border-b-[5px] transition-all duration-75 active:border-b-0 active:translate-y-[4px];
+}
+
+/* Word token tone colours */
+.tok-blue {
+  @apply bg-sky-100 text-sky-700 border-sky-400 dark:bg-sky-500/20 dark:text-sky-200 dark:border-sky-400;
+}
+.tok-orange {
+  @apply bg-orange-100 text-orange-700 border-orange-400 dark:bg-orange-500/20 dark:text-orange-200 dark:border-orange-400;
+}
+.tok-emerald {
+  @apply bg-emerald-50 text-emerald-700 border-emerald-500 dark:bg-emerald-500/20 dark:text-emerald-200 dark:border-emerald-400 border-b-[4px];
+}
+.tok-purple {
+  @apply bg-purple-50 text-purple-700 border-purple-400 dark:bg-purple-500/20 dark:text-purple-200 dark:border-purple-400 border-dashed;
+}
+.tok-rose {
+  @apply bg-rose-50 text-rose-700 border-rose-400 rounded-2xl dark:bg-rose-500/20 dark:text-rose-200 dark:border-rose-400;
+}
+.tok-teal {
+  @apply bg-teal-100 text-teal-800 border-teal-400 rounded-full dark:bg-teal-500/20 dark:text-teal-200 dark:border-teal-400;
+}
+.tok-sky {
+  @apply bg-sky-100 text-sky-800 border-sky-400 rounded-xl dark:bg-sky-500/20 dark:text-sky-200 dark:border-sky-400;
+}
+.tok-plain {
+  @apply bg-surface2 text-ink border-transparent;
+}
+
+.hl-correct {
+  @apply rounded-md bg-emerald-200/80 text-emerald-900 dark:bg-emerald-500/30 dark:text-emerald-100;
+}
+.hl-wrong {
+  @apply rounded-md bg-rose-200/80 text-rose-900 line-through dark:bg-rose-500/30 dark:text-rose-100;
+}
+
+.glass {
+  background: color-mix(in srgb, var(--c-surface) 86%, transparent);
+  backdrop-filter: blur(10px);
+}
