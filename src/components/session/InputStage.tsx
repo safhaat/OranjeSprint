@@ -4,6 +4,7 @@ import type { LessonAst, ReadingVocab } from '../../types';
 import { answersMatch, cancelSpeech, speakDutch, speakWord } from '../../ai/speech';
 import { LEMMA_BY_ID } from '../../curriculum/seedLemmas';
 import { audioKey } from '../../ai/audioPack';
+import { englishHint } from '../../utils/text';
 import type { SessionApi } from './types';
 import { ChunkyButton } from '../ui/ChunkyButton';
 import { WordTile3D } from '../ui/WordTile3D';
@@ -359,11 +360,7 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
                   {popover.nl}
                 </p>
                 {popover.en && <p className="text-xs font-bold text-ink/80">EN: {popover.en}</p>}
-                {popover.ar && (
-                  <p dir="rtl" className="text-xs font-bold text-ink/80">
-                    {popover.ar}
-                  </p>
-                )}
+                {englishHint(popover.ar) && <p className="text-xs font-bold text-ink/70">{englishHint(popover.ar)}</p>}
                 {!popover.en && !popover.ar && <p className="text-xs font-bold text-muted">Staat niet in de woordenlijst. Luister en raad uit de context.</p>}
               </div>
               <button type="button" aria-label="Sluiten" onClick={() => setPopover(null)} className="rounded-full p-1 text-muted hover:bg-line">

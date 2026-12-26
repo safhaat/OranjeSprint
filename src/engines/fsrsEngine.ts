@@ -239,7 +239,7 @@ export async function logError(input: ErrorInput): Promise<ErrorRow> {
     front: input.prompt || input.userAnswer || input.tag,
     back: input.correction,
     errorTag: row.tag,
-    ar: `خطأ شائع: ${row.tag}`,
+    ar: `Common mistake: ${row.tag}`,
     ...emptyFields(due),
     due: due.getTime(),
     introducedDay: input.day ?? 0,

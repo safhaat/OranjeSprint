@@ -58,16 +58,12 @@ function PhaseSection({
 
   return (
     <section className="relative pb-6">
-      <div className="sticky top-14 z-30 -mx-4 mb-2 px-4 py-1.5">
-        <div className="glass flex items-center justify-between gap-2 rounded-2xl border-2 border-line px-3 py-2 shadow-sm">
-          <div className="min-w-0">
-            <p className="truncate text-[11px] font-black uppercase tracking-wider text-brandOrange">{meta.title}</p>
-            <p className="text-[10px] font-bold text-muted">
-              {meta.range} • {meta.cefr} • {doneInPhase}/{days.length} dagen
-            </p>
-          </div>
-          <span className="shrink-0 rounded-full bg-surface2 px-2 py-0.5 text-[10px] font-black text-muted">{Math.round((doneInPhase / days.length) * 100)}%</span>
+      <div className="mb-2 flex items-center gap-2 px-1">
+        <p className="min-w-0 flex-1 truncate text-[11px] font-black uppercase tracking-wider text-brandOrange">{meta.title}</p>
+        <div className="h-1.5 w-14 shrink-0 overflow-hidden rounded-full bg-line">
+          <div className="h-full rounded-full bg-brandOrange transition-all" style={{ width: `${(doneInPhase / days.length) * 100}%` }} />
         </div>
+        <span className="shrink-0 text-[10px] font-black text-muted">{doneInPhase}/{days.length}</span>
       </div>
 
       <div className="relative" style={{ height: rows * ROW_H + 28 }}>
@@ -197,7 +193,8 @@ export function HomePath({ onStart }: HomePathProps) {
   return (
     <div className="mx-auto w-full max-w-md px-4 pb-28 pt-3">
       {/* Hero */}
-      <section className="rounded-3xl border-2 border-line bg-surface p-4 shadow-sm">
+      <section className="lift animate-bounce-in relative overflow-hidden rounded-3xl border-2 border-line bg-surface p-4 shadow-sm">
+        <div className="pointer-events-none absolute -right-10 -top-12 h-32 w-32 rounded-full bg-brandOrange/10 blur-2xl" />
         {allDone ? (
           <>
             <p className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wide text-amber-800 dark:bg-amber-500/20 dark:text-amber-100">
@@ -216,33 +213,18 @@ export function HomePath({ onStart }: HomePathProps) {
           </>
         ) : activePlan ? (
           <>
-            <p className="text-[11px] font-black uppercase tracking-wider text-brandOrange">
-              Dag {activePlan.day} van 90 • Fase {activePlan.phase}
-            </p>
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-[11px] font-black uppercase tracking-wider text-brandOrange">
+                Dag {activePlan.day} van 90 • Fase {activePlan.phase}
+              </p>
+              <span className="rounded-full bg-brandSky/15 px-2 py-0.5 text-[10px] font-black uppercase tracking-wide text-brandSky">{activePlan.cefr}</span>
+            </div>
             <h1 className="mt-0.5 text-2xl font-black leading-tight text-ink">
               {activePlan.title}
             </h1>
             <p className="mt-1 text-sm font-bold text-muted">{activePlan.subtitle}</p>
 
-            <div className="mt-2 flex flex-wrap items-center gap-1.5">
-              <span className="rounded-full bg-brandSky/15 px-2 py-0.5 text-[10px] font-black uppercase tracking-wide text-brandSky">Niveau {activePlan.cefr}</span>
-              {activePlan.grammarTags.slice(0, 3).map((t) => (
-                <span key={t} className="rounded-full bg-brandPurple/15 px-2 py-0.5 text-[10px] font-black uppercase tracking-wide text-brandPurple">
-                  {t}
-                </span>
-              ))}
-              {MILESTONE_DAYS.includes(activePlan.day) && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-black uppercase tracking-wide text-amber-800 dark:bg-amber-500/20 dark:text-amber-100">
-                  <Sparkles size={11} /> chest-boss
-                </span>
-              )}
-            </div>
-
-            <p dir="rtl" className="mt-2.5 text-right text-[11px] font-bold leading-relaxed text-muted">
-              {activePlan.arHint}
-            </p>
-
-            <div className="mt-3">
+            <div className="mt-3.5">
               <ChunkyButton full size="lg" color="green" icon={<Play size={20} />} onClick={() => onStart(activePlan.day, 'full')}>
                 Start dag {activePlan.day}
               </ChunkyButton>
@@ -251,11 +233,19 @@ export function HomePath({ onStart }: HomePathProps) {
               </p>
             </div>
 
-            <div className="mt-2.5">
-              <ChunkyButton full size="md" color="orange" icon={<Timer size={16} />} onClick={() => onStart(activePlan.day, 'rescue')}>
-                5-min Redding
-              </ChunkyButton>
-              <p className="mt-1 text-center text-[11px] font-bold text-muted">Geen tijd? 10 kaarten + 1 korte dialoog. Je streak blijft leven.</p>
+            <button
+              type="button"
+              onClick={() => onStart(activePlan.day, 'rescue')}
+              className="press3d mt-2 flex w-full items-center justify-center gap-1.5 rounded-2xl border-2 border-brandOrangeDark bg-brandOrange/10 px-3 py-2 text-xs font-black text-brandOrangeDark dark:bg-brandOrange/15 dark:text-orange-200"
+            >
+              <Timer size={14} /> Geen tijd? 5-min Redding
+            </button>
+
+            <div className="mt-3 flex items-center gap-2.5 border-t-2 border-line pt-3">
+              <ToneRing value={Math.min(1, profile.knownWords / 2500)} size={34} stroke={5} />
+              <p className="text-xs font-black text-ink">
+                {profile.knownWords.toLocaleString('nl-NL')} / 2.500 woorden actief
+              </p>
             </div>
           </>
         ) : (
@@ -266,17 +256,8 @@ export function HomePath({ onStart }: HomePathProps) {
         )}
       </section>
 
-      {/* Word goal */}
-      <section className="mt-3 flex items-center gap-3 rounded-3xl border-2 border-line bg-surface px-3 py-2.5">
-        <ToneRing value={Math.min(1, profile.knownWords / 2500)} size={46} stroke={6} />
-        <div className="min-w-0 flex-1">
-          <p className="text-sm font-black text-ink">{profile.knownWords.toLocaleString('nl-NL')} / 2.500 woorden actief</p>
-          <p className="text-[11px] font-bold text-muted">FSRS herhaalt wat je leert automatisch.</p>
-        </div>
-      </section>
-
       {/* S-curve path */}
-      <div className="mt-4">
+      <div className="mt-3">
         {PHASES.map((p) => {
           const days = DAYS.filter((d) => d.phase === p);
           return <PhaseSection key={p} phase={p} days={days} completed={completed} activeDay={activeDay} onNodeClick={onNodeClick} />;

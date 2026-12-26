@@ -50,7 +50,7 @@ export function buildOfflineLesson(plan: DayPlan): LessonAst {
   if (recall.length < 2) {
     recall.push({
       scenarioEn: 'Introduce yourself in one sentence.',
-      scenarioAr: 'عرّف بنفسك في جملة واحدة.',
+      scenarioAr: 'Introduce yourself in one sentence.',
       cueNl: 'Ik ben ...',
       sampleAnswer: 'Ik ben Sam en ik leer Nederlands.',
       keywords: ['ik ben'],

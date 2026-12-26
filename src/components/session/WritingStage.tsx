@@ -34,7 +34,7 @@ export function WritingStage({ lesson, day, api, onComplete }: WritingStageProps
   const [busy, setBusy] = useState(false);
 
   const [trItems, setTrItems] = useState<{ item: TrItem; tries: number }[]>(() =>
-    (translations.length ? translations : [{ promptEn: 'Write one sentence about yourself.', promptAr: 'اكتب جملة عن نفسك.', answer: 'Ik ben een student.' }]).map((item) => ({ item, tries: 0 })),
+    (translations.length ? translations : [{ promptEn: 'Write one sentence about yourself.', promptAr: 'Write a sentence about yourself.', answer: 'Ik ben een student.' }]).map((item) => ({ item, tries: 0 })),
   );
   const [trIdx, setTrIdx] = useState(0);
   const [trInput, setTrInput] = useState('');
@@ -185,7 +185,7 @@ export function WritingStage({ lesson, day, api, onComplete }: WritingStageProps
 
       {/* A: syntax surgery */}
       {step === 'surgery' && (
-        <div className="rounded-3xl border-2 border-line bg-surface p-4">
+        <div className="animate-slide-up rounded-3xl border-2 border-line bg-surface p-4">
           <p className="text-[11px] font-black uppercase tracking-wide text-muted">Zet de zin in de goede volgorde</p>
           <p className="mt-1 text-base font-extrabold text-ink">“{surgery.translation}”</p>
           <div className={`mt-3 flex min-h-[62px] flex-wrap content-start items-center gap-1.5 rounded-2xl border-2 border-dashed px-2.5 py-2 ${surgStatus === 'wrong' ? 'border-brandRed bg-rose-50 dark:bg-rose-500/15' : 'border-line bg-surface'}`}>
@@ -219,14 +219,9 @@ export function WritingStage({ lesson, day, api, onComplete }: WritingStageProps
 
       {/* B: micro translations */}
       {step === 'translate' && currentTr && (
-        <div className="rounded-3xl border-2 border-line bg-surface p-4">
+        <div key={trIdx} className="animate-slide-up rounded-3xl border-2 border-line bg-surface p-4">
           <p className="text-[11px] font-black uppercase tracking-wide text-muted">Vertaal naar het Nederlands</p>
           <p className="mt-1 text-lg font-black text-ink">{currentTr.promptEn}</p>
-          {currentTr.promptAr && (
-            <p dir="rtl" className="mt-1 text-right text-sm font-bold text-muted">
-              {currentTr.promptAr}
-            </p>
-          )}
           <input
             ref={inputRef}
             value={trInput}
@@ -262,14 +257,9 @@ export function WritingStage({ lesson, day, api, onComplete }: WritingStageProps
 
       {/* C: free write */}
       {step === 'free' && (
-        <div className="rounded-3xl border-2 border-line bg-surface p-4">
+        <div className="animate-slide-up rounded-3xl border-2 border-line bg-surface p-4">
           <p className="text-[11px] font-black uppercase tracking-wide text-muted">Vrije schrijfopdracht</p>
           <p className="mt-1 text-base font-extrabold text-ink">{freeWrite.promptEn}</p>
-          {freeWrite.promptAr && (
-            <p dir="rtl" className="mt-1 text-right text-sm font-bold text-muted">
-              {freeWrite.promptAr}
-            </p>
-          )}
           <textarea
             value={freeText}
             onChange={(e) => setFreeText(e.target.value)}
@@ -308,7 +298,7 @@ export function WritingStage({ lesson, day, api, onComplete }: WritingStageProps
 
       {/* result with inline diff */}
       {step === 'result' && grade && (
-        <div className="rounded-3xl border-2 border-line bg-surface p-4">
+        <div className="animate-slide-up rounded-3xl border-2 border-line bg-surface p-4">
           <div className="flex items-center gap-2">
             <CheckCircle2 size={20} className="text-duolingo" />
             <p className="text-base font-black text-ink">Jouw tekst, nagekeken</p>

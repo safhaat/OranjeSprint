@@ -13,49 +13,49 @@ export const DAY_1_LESSON: LessonDraft = {
   title: 'De vier ronde klinkers',
   grammarTags: ['uitspraak', 'klinkers', 'ui', 'eu', 'uu', 'oe', 'g/ch'],
   concepts: [
-    c('UITSPRAAK', 'ui: lippen als een kusje', 'Rond je lippen alsof je een kusje geeft. De tong schuift vooruit: huis klinkt tussen "hais" en "hois".', {
+    c('UITSPRAAK', 'ui: lippen als een kusje', 'Round your lips as if you are giving a kiss. Your tongue moves forward: huis sounds between "hais" and "hois".', {
       type: 'mouth_shape',
       sound: 'ui',
       example: 'huis — muis — tuin',
       tipEn: 'Round your lips tightly and glide from "uh" to "y".',
-      tipAr: 'اضم شفتيك كأنك بتبوس، وطلع الصوت من بينهم: هَايْس.',
-    }, { ruleArHint: 'ضم الشفتين كأنك بتبوس، والصوت بين الآي والآو.', check: chk('Welk woord heeft de "ui"-klank?', ['boek', 'huis', 'deur'], 1) }),
-    c('UITSPRAAK', 'eu & uu: de "ü" van het Frans', 'eu en uu klinken als de Franse "u" in "tu". Rond je lippen en houd je tong hoog: deur, uur, muur.', {
+      tipAr: 'Round your lips as if to kiss, and make the sound from between them: hice.',
+    }, { ruleArHint: 'Round your lips as if to kiss, and the sound is between \'ee\' and \'ow\'.', check: chk('Welk woord heeft de "ui"-klank?', ['boek', 'huis', 'deur'], 1) }),
+    c('UITSPRAAK', 'eu & uu: de "ü" van het Frans', 'eu and uu sound like the French "u" in "tu". Round your lips and keep your tongue high: deur, uur, muur.', {
       type: 'mouth_shape',
       sound: 'uu',
       example: 'uur — muur — duur',
       tipEn: 'Like French "tu" or German "über".',
-      tipAr: 'زي "إيو" بالفرنساوي: ضم الشفتين وقل "إي" في نفس الوقت.',
+      tipAr: 'Like \'ew\' in French: round your lips and say \'ee\' at the same time.',
     }, { check: chk('Welk woord heeft de "uu"-klank?', ['vis', 'uur', 'kaas'], 1) }),
-    c('UITSPRAAK', 'oe: de "oo" van boot', 'oe klinkt als de Engelse "oo" in "boot". Maak je lippen rond maar iets groter dan bij uu: boek, brood, school.', {
+    c('UITSPRAAK', 'oe: de "oo" van boot', 'oe sounds like the English "oo" in "boot". Make your lips round but slightly bigger than with uu: boek, brood, school.', {
       type: 'mouth_shape',
       sound: 'oe',
       example: 'boek — brood — school',
       tipEn: 'Like "oo" in English "boot".',
-      tipAr: 'زي "أُو" في كلمة boot: ضم الشفتين وافتحهم شوية.',
+      tipAr: 'Like "oo" in the word boot: round your lips and open them slightly.',
     }, { check: chk('Welk woord heeft de "oe"-klank?', ['brood', 'blij', 'tijd'], 0) }),
-    c('MINIMALE PAREN', 'Hoor jij het verschil?', 'ui, eu, uu en oe lijken op elkaar. Luister naar de paren en tik op elk woord om het te horen.', {
+    c('MINIMALE PAREN', 'Hoor jij het verschil?', 'ui, eu, uu and oe look similar. Listen to the pairs and tap on each word to hear it.', {
       type: 'minimal_pairs',
       pairs,
     }, { check: chk('Welk woord rijmt op "uur"?', ['oor', 'duur', 'deur'], 1) }),
-    c('G & CH', 'G = غ, CH = خ', 'De Nederlandse g klinkt als de Egyptische غ, en ch als خ. "goed" klinkt als "خُوت" en "nacht" als "نَاخْت".', {
+    c('G & CH', 'G = gh, CH = kh', 'The Dutch g is a throaty sound (like Arabic gh), and ch is a hard kh. "goed" sounds like "khoot" and "nacht" like "nahkt".', {
       type: 'contrast_card',
       rows: [
-        { wrong: 'goed met een Engelse g', right: 'goed met غ: خُوت' },
-        { wrong: 'nacht met "tsj"', right: 'nacht met خ: نَاخْت' },
+        { wrong: 'goed met een Engelse g', right: 'goed with a throaty g — sounds like "khoot"' },
+        { wrong: 'nacht met "tsj"', right: 'nacht with hard ch — sounds like "nahkt"' },
         { wrong: 'rijst en reist klinken anders', right: 'ij en ei klinken precies hetzelfde' },
       ],
-    }, { check: chk('Welke klank heeft de "g" in "goed"?', ['غ', 'خ', 'ج'], 0) }),
+    }, { check: chk('Welke klank heeft de "g" in "goed"?', ['gh', 'kh', 'j'], 0) }),
   ],
   reading: {
     title: 'Een dag in Utrecht',
     text: 'Het is maandagochtend. Lisa woont in een oud huis in Utrecht. Ze drinkt koffie met warme melk en eet een broodje met kaas. Buiten loopt een muis over de straat. Lisa pakt haar fiets en gaat naar school. Om acht uur begint de les.',
     vocab: [
-      { nl: 'koffie', en: 'coffee', ar: 'القهوة — كُوفِي', article: 'de' },
-      { nl: 'broodje', en: 'sandwich', ar: 'عيش صغير — بْرُوتْشِ', article: 'het' },
-      { nl: 'muis', en: 'mouse', ar: 'الفار — مَايْس', article: 'de' },
-      { nl: 'fiets', en: 'bicycle', ar: 'العجلة — فِيتْس', article: 'de' },
-      { nl: 'school', en: 'school', ar: 'المدرسة — سْخُول', article: 'de' },
+      { nl: 'koffie', en: 'coffee', ar: 'Sounds like KOH-fee', article: 'de' },
+      { nl: 'broodje', en: 'sandwich', ar: 'Sounds like BROHT-yuh', article: 'het' },
+      { nl: 'muis', en: 'mouse', ar: 'Sounds like MOICE (ui = "ow" in "how", lips round)', article: 'de' },
+      { nl: 'fiets', en: 'bicycle', ar: 'Sounds like FEETS', article: 'de' },
+      { nl: 'school', en: 'school', ar: 'Sounds like SKOHL (ch = throaty "kh")', article: 'de' },
     ],
     gistQuestion: { question: 'Waar gaat Lisa naartoe?', answer: 'Lisa pakt haar fiets en gaat naar school.' },
     checks: [{ before: 'Ze drinkt koffie', after: 'warme melk.', options: ['met', 'op', 'naar'], answer: 'met' }],
@@ -69,33 +69,33 @@ export const DAY_1_LESSON: LessonDraft = {
       { speaker: 'B', text: 'Nee, dank u.', translation: 'No, thank you.' },
     ],
     gistQuestion: { question: 'Wat bestelt de klant?', options: ['Koffie en een broodje kaas', 'Thee en een appel', 'Melk en vis'], answerIndex: 0 },
-    dictation: { audioText: 'Ik wil graag koffie.', hint: 'Bestel koffie.', translation: 'I would like coffee.' },
+    dictation: { audioText: 'Ik wil graag koffie.', hint: 'Order coffee.', translation: 'I would like coffee.' },
     minimalPairs: MINIMAL_PAIRS.slice(0, 4),
   },
   writing: {
-    surgery: { translation: 'Lisa drinks coffee with milk.', brokenTokens: ['met', 'Lisa', 'melk.', 'koffie', 'drinkt'], correctOrder: ['Lisa', 'drinkt', 'koffie', 'met', 'melk.'], hint: 'Onderwerp + werkwoord + rest.' },
+    surgery: { translation: 'Lisa drinks coffee with milk.', brokenTokens: ['met', 'Lisa', 'melk.', 'koffie', 'drinkt'], correctOrder: ['Lisa', 'drinkt', 'koffie', 'met', 'melk.'], hint: 'Subject + verb + rest.' },
     translations: [
-      { promptEn: 'I would like coffee, please.', promptAr: 'عايز قهوة لو سمحت.', answer: 'Ik wil graag koffie, alstublieft.', alt: ['Ik wil koffie, graag.'] },
-      { promptEn: 'The house is small.', promptAr: 'البيت صغير.', answer: 'Het huis is klein.' },
+      { promptEn: 'I would like coffee, please.', promptAr: 'I\'d like a coffee please.', answer: 'Ik wil graag koffie, alstublieft.', alt: ['Ik wil koffie, graag.'] },
+      { promptEn: 'The house is small.', promptAr: 'The house is small.', answer: 'Het huis is klein.' },
     ],
     freeWrite: {
       promptEn: 'Write 2 short sentences with the words: huis, koffie, fiets.',
-      promptAr: 'اكتب جملتين قصار بالكلمات: huis, koffie, fiets.',
+      promptAr: 'Write two short sentences using the words: huis, koffie, fiets.',
       minSentences: 2,
       sample: 'Mijn huis is klein. Ik drink koffie en ga met de fiets naar school.',
     },
   },
   speaking: {
     shadowing: [
-      { text: 'Goedemorgen, ik wil graag koffie.', translation: 'Good morning, I would like coffee.', focus: 'g = غ' },
+      { text: 'Goedemorgen, ik wil graag koffie.', translation: 'Good morning, I would like coffee.', focus: 'g = gh' },
       { text: 'Het huis is klein.', translation: 'The house is small.', focus: 'ui' },
       { text: 'De fiets staat bij de deur.', translation: 'The bicycle is at the door.', focus: 'eu' },
       { text: 'Ik eet een broodje met kaas.', translation: 'I eat a cheese sandwich.', focus: 'oe' },
       { text: 'De muis loopt door de straat.', translation: 'The mouse walks through the street.', focus: 'ui' },
     ],
     recall: [
-      { scenarioEn: 'Order a coffee in a Dutch café.', scenarioAr: 'اطلب قهوة في كافيه هولندي.', cueNl: 'Ik wil graag ...', sampleAnswer: 'Ik wil graag koffie, alstublieft.', keywords: ['koffie', 'graag'] },
-      { scenarioEn: 'Say that you live in a small house.', scenarioAr: 'قول إنك ساكن في بيت صغير.', cueNl: 'Ik woon ...', sampleAnswer: 'Ik woon in een klein huis.', keywords: ['woon', 'huis'] },
+      { scenarioEn: 'Order a coffee in a Dutch café.', scenarioAr: 'Order a coffee in a Dutch cafe.', cueNl: 'Ik wil graag ...', sampleAnswer: 'Ik wil graag koffie, alstublieft.', keywords: ['koffie', 'graag'] },
+      { scenarioEn: 'Say that you live in a small house.', scenarioAr: 'Say that you live in a small house.', cueNl: 'Ik woon ...', sampleAnswer: 'Ik woon in een klein huis.', keywords: ['woon', 'huis'] },
     ],
   },
 };
@@ -105,7 +105,7 @@ export const DAY_2_LESSON: LessonDraft = {
   title: 'Cognaten-explosie',
   grammarTags: ['cognaten', 'th→d', 'd→t', 'ij', 'klinkers'],
   concepts: [
-    c('COGNATEN', 'th → d', 'Het Engelse th-geluid wordt in het Nederlands vaak d: think → denken, three → drie, thank → danken.', {
+    c('COGNATEN', 'th → d', 'The English th-sound often becomes d in Dutch: think → denken, three → drie, thank → danken.', {
       type: 'contrast_card',
       rows: [
         { wrong: 'think → "tink"', right: 'think → denken (th → d)' },
@@ -113,7 +113,7 @@ export const DAY_2_LESSON: LessonDraft = {
         { wrong: 'thank → "thank"', right: 'thank → danken' },
       ],
     }, { check: chk('Welk Nederlands woord hoort bij "thing"?', ['ding', 'tink', 'thing'], 0) }),
-    c('COGNATEN', 'd → t', 'De Engelse d wordt vaak een t: bread → brood, heart → hart, street → straat. Je kent al honderden woorden!', {
+    c('COGNATEN', 'd → t', 'The English d often becomes a t: bread → brood, heart → hart, street → straat. You already know hundreds of words!', {
       type: 'formula_pills',
       pills: [
         { label: 'bread', color: 'blue' },
@@ -123,15 +123,15 @@ export const DAY_2_LESSON: LessonDraft = {
       example: 'bread → brood, heart → hart, street → straat',
       exampleEn: 'English d often becomes Dutch t.',
     }, { check: chk('Wat hoort bij "bread"?', ['brood', 'broot', 'broad'], 0) }),
-    c('COGNATEN', 'i/y → ij, klinkt als "ai"', 'Engelse i of y wordt vaak ij: tijd, wijn, mijn, ijs. IJ en ei klinken precies hetzelfde: allebei "ai".', {
+    c('COGNATEN', 'i/y → ij, klinkt als "ai"', 'English i or y often becomes ij: tijd, wijn, mijn, ijs. IJ and ei sound exactly the same: both "ai".', {
       type: 'contrast_card',
       rows: [
         { wrong: 'time = "tiem"', right: 'time → tijd (klinkt als "tait")' },
         { wrong: 'wine = "wien"', right: 'wine → wijn' },
         { wrong: 'mine = "mien"', right: 'mine → mijn' },
       ],
-    }, { check: chk('Welke spelling klinkt hetzelfde als "tijd"?', ['teid', 'tiet', 'ted'], 0, 'ij en ei klinken allebei als "ai".') }),
-    c('COGNATEN', 'Cognaten in een zin', 'Veel Nederlandse woorden lijken bijna op het Engels. Herken ze en je leest een tekst veel sneller.', {
+    }, { check: chk('Welke spelling klinkt hetzelfde als "tijd"?', ['teid', 'tiet', 'ted'], 0, 'ij and ei both sound like "ai".') }),
+    c('COGNATEN', 'Cognaten in een zin', 'Many Dutch words look almost like English. Recognize them and you will read a text much faster.', {
       type: 'token_sentence',
       tokens: [
         tok(1, 'De', { color: 'blue' }),
@@ -148,11 +148,11 @@ export const DAY_2_LESSON: LessonDraft = {
     title: 'Een dag in de stad',
     text: 'Sam is een student in Utrecht. Hij woont naast het park en de bank. Vandaag heeft hij een test op de universiteit. Na de les drinkt hij koffie in het café en luistert hij naar muziek. Daarna gaat hij met de bus naar het hotel, want zijn familie komt op bezoek.',
     vocab: [
-      { nl: 'student', en: 'student', ar: 'طالب — سْتِيُودِنْت', article: 'de' },
-      { nl: 'park', en: 'park', ar: 'جنينة — بَارْك', article: 'het' },
-      { nl: 'test', en: 'test', ar: 'اختبار — تِسْت', article: 'de' },
-      { nl: 'universiteit', en: 'university', ar: 'جامعة — يُونِيفِيرْسِيتَايْت', article: 'de' },
-      { nl: 'familie', en: 'family', ar: 'عيلة — فَامِيلِي', article: 'de' },
+      { nl: 'student', en: 'student', ar: 'Sounds like stew-DENT (u = French "u")', article: 'de' },
+      { nl: 'park', en: 'park', ar: 'Sounds like PARK', article: 'het' },
+      { nl: 'test', en: 'test', ar: 'Sounds like TEST', article: 'de' },
+      { nl: 'universiteit', en: 'university', ar: 'Sounds like oo-nee-ver-see-TAYT', article: 'de' },
+      { nl: 'familie', en: 'family', ar: 'Sounds like fah-MEE-lee', article: 'de' },
     ],
     gistQuestion: { question: 'Waar woont Sam?', answer: 'Hij woont naast het park en de bank.' },
     checks: [{ before: 'Zijn familie komt', after: 'bezoek.', options: ['op', 'in', 'naar'], answer: 'op' }],
@@ -166,18 +166,18 @@ export const DAY_2_LESSON: LessonDraft = {
       { speaker: 'B', text: 'Ja, gratis wifi op de kamer.', translation: 'Yes, free Wi-Fi in the room.' },
     ],
     gistQuestion: { question: 'Wat vraagt de gast?', options: ['Of er internet is', 'Of er een restaurant is', 'Of er een taxi is'], answerIndex: 0 },
-    dictation: { audioText: 'Is er ook internet?', hint: 'Vraag naar internet.', translation: 'Is there also internet?' },
+    dictation: { audioText: 'Is er ook internet?', hint: 'Ask about the internet.', translation: 'Is there also internet?' },
     minimalPairs: MINIMAL_PAIRS.slice(4, 8),
   },
   writing: {
-    surgery: { translation: 'The family drinks coffee in the hotel.', brokenTokens: ['koffie', 'De', 'in', 'het', 'drinkt', 'familie', 'hotel.'], correctOrder: ['De', 'familie', 'drinkt', 'koffie', 'in', 'het', 'hotel.'], hint: 'Onderwerp, werkwoord, rest.' },
+    surgery: { translation: 'The family drinks coffee in the hotel.', brokenTokens: ['koffie', 'De', 'in', 'het', 'drinkt', 'familie', 'hotel.'], correctOrder: ['De', 'familie', 'drinkt', 'koffie', 'in', 'het', 'hotel.'], hint: 'Subject, verb, rest.' },
     translations: [
-      { promptEn: 'The student studies at the university.', promptAr: 'الطالب بيذاكر في الجامعة.', answer: 'De student studeert aan de universiteit.' },
-      { promptEn: 'We have a test today.', promptAr: 'عندنا اختبار النهاردة.', answer: 'Wij hebben vandaag een test.', alt: ['We hebben vandaag een test.'] },
+      { promptEn: 'The student studies at the university.', promptAr: 'The student is studying at the university.', answer: 'De student studeert aan de universiteit.' },
+      { promptEn: 'We have a test today.', promptAr: 'We have a test today.', answer: 'Wij hebben vandaag een test.', alt: ['We hebben vandaag een test.'] },
     ],
     freeWrite: {
       promptEn: 'Write 2 sentences about your family or your study. Use at least 2 cognates.',
-      promptAr: 'اكتب جملتين عن عيلتك أو دراستك. استخدم كلمتين قريبتين من الإنجليزي على الأقل.',
+      promptAr: 'Write two sentences about your family or studies. Use at least two words similar to English.',
       minSentences: 2,
       sample: 'Mijn familie woont in Caïro. Ik studeer aan de universiteit en heb veel tests.',
     },
@@ -191,8 +191,8 @@ export const DAY_2_LESSON: LessonDraft = {
       { text: 'Is er ook internet?', translation: 'Is there also internet?' },
     ],
     recall: [
-      { scenarioEn: 'Say you have a test today.', scenarioAr: 'قول إن عندك اختبار النهاردة.', cueNl: 'Ik heb ...', sampleAnswer: 'Ik heb vandaag een test.', keywords: ['heb', 'test'] },
-      { scenarioEn: 'Say your family lives in Cairo.', scenarioAr: 'قول إن عيلتك ساكنة في القاهرة.', cueNl: 'Mijn familie ...', sampleAnswer: 'Mijn familie woont in Caïro.', keywords: ['familie', 'woont'] },
+      { scenarioEn: 'Say you have a test today.', scenarioAr: 'Say that you have a test today.', cueNl: 'Ik heb ...', sampleAnswer: 'Ik heb vandaag een test.', keywords: ['heb', 'test'] },
+      { scenarioEn: 'Say your family lives in Cairo.', scenarioAr: 'Say that your family lives in Cairo.', cueNl: 'Mijn familie ...', sampleAnswer: 'Mijn familie woont in Caïro.', keywords: ['familie', 'woont'] },
     ],
   },
 };
@@ -202,7 +202,7 @@ export const DAY_3_LESSON: LessonDraft = {
   title: 'Zijn & hebben',
   grammarTags: ['zijn', 'hebben', 'present', 'onregelmatig'],
   concepts: [
-    c('ZIJN', 'Ik ben, jij bent, hij is', 'Zijn is onregelmatig. Leer het rijtje: ik ben, jij bent, hij is, wij zijn, jullie zijn, u bent.', {
+    c('ZIJN', 'Ik ben, jij bent, hij is', 'Zijn is irregular. Learn the conjugation: ik ben, jij bent, hij is, wij zijn, jullie zijn, u bent.', {
       type: 'formula_pills',
       pills: [
         { label: 'ik', color: 'blue' },
@@ -211,7 +211,7 @@ export const DAY_3_LESSON: LessonDraft = {
       example: 'Ik ben moe. Jij bent blij. Hij is thuis. Wij zijn hier.',
       exampleEn: 'I am tired. You are happy. He is home. We are here.',
     }, { check: chk('Welke vorm hoort bij "wij"?', ['ben', 'bent', 'zijn'], 2) }),
-    c('HEBBEN', 'Ik heb, jij hebt, hij heeft', 'Hebben is ook onregelmatig: ik heb, jij hebt, hij heeft, wij hebben, jullie hebben, u heeft.', {
+    c('HEBBEN', 'Ik heb, jij hebt, hij heeft', 'Hebben is also irregular: ik heb, jij hebt, hij heeft, wij hebben, jullie hebben, u heeft.', {
       type: 'formula_pills',
       pills: [
         { label: 'ik', color: 'blue' },
@@ -220,7 +220,7 @@ export const DAY_3_LESSON: LessonDraft = {
       example: 'Ik heb een fiets. Jij hebt tijd. Zij heeft koffie. Wij hebben les.',
       exampleEn: 'I have a bike. You have time. She has coffee. We have class.',
     }, { check: chk('Welke vorm hoort bij "hij"?', ['heb', 'hebt', 'heeft'], 2) }),
-    c('CONTRAST', 'Veelgemaakte fouten', 'De vormen van zijn en hebben lijken op elkaar. Kijk goed naar het onderwerp voordat je het werkwoord kiest.', {
+    c('CONTRAST', 'Veelgemaakte fouten', 'The forms of zijn and haben look alike. Look closely at the subject before choosing the verb.', {
       type: 'contrast_card',
       rows: [
         { wrong: 'Ik is blij.', right: 'Ik ben blij.' },
@@ -228,7 +228,7 @@ export const DAY_3_LESSON: LessonDraft = {
         { wrong: 'Wij bent thuis.', right: 'Wij zijn thuis.' },
       ],
     }, { check: chk('Wat is goed?', ['Zij heeft een boek.', 'Zij hebt een boek.'], 0) }),
-    c('WOORDVOLGORDE', 'Vandaag ben ik thuis', 'Staat de tijd vooraan? Dan draait het om: het werkwoord blijft op plek 2 en het onderwerp gaat erachter.', {
+    c('WOORDVOLGORDE', 'Vandaag ben ik thuis', 'Is the time expression at the front? Then it inverts: the verb stays in position 2 and the subject goes behind it.', {
       type: 'animated_swap_sentence',
       baseTokens: [
         tok(1, 'Ik', { slot: 1, role: 'subject' }),
@@ -245,10 +245,10 @@ export const DAY_3_LESSON: LessonDraft = {
     title: 'Een berichtje van Omar',
     text: 'Hoi Lisa, Ik ben Omar en ik ben nieuw in de klas. Ik heb een vraag: is de les morgen vroeg? Ik ben nog moe, want ik kom uit Caïro. Mijn broer is hier ook student. Wij hebben een klein huis, maar het is heel gezellig. Tot morgen! Omar',
     vocab: [
-      { nl: 'nieuw', en: 'new', ar: 'جديد — نِيُو' },
-      { nl: 'vraag', en: 'question', ar: 'سؤال — ڤْرَاخ', article: 'de' },
-      { nl: 'moe', en: 'tired', ar: 'تعبان — مُو' },
-      { nl: 'gezellig', en: 'cosy, nice', ar: 'دافي وليّه روح حلوة — خِيزِلِخ' },
+      { nl: 'nieuw', en: 'new', ar: 'Sounds like NEEW (ieuw = "ee" + "oo", lips round)' },
+      { nl: 'vraag', en: 'question', ar: 'Sounds like VRAKH (g = throaty "kh")', article: 'de' },
+      { nl: 'moe', en: 'tired', ar: 'Sounds like MOO (oe = "oo" in "boot")' },
+      { nl: 'gezellig', en: 'cosy, nice', ar: 'Sounds like khuh-ZEL-lukh (g = throaty "kh")' },
     ],
     gistQuestion: { question: 'Wat vraagt Omar?', answer: 'Ik heb een vraag: is de les morgen vroeg?' },
     checks: [{ before: 'Wij hebben een klein huis,', after: 'het is heel gezellig.', options: ['maar', 'en', 'omdat'], answer: 'maar' }],
@@ -262,18 +262,18 @@ export const DAY_3_LESSON: LessonDraft = {
       { speaker: 'B', text: 'Nee, ik heb nog geen boek.', translation: 'No, I do not have a book yet.' },
     ],
     gistQuestion: { question: 'Wat heeft Omar nog niet?', options: ['Een boek', 'Een fiets', 'Een huis'], answerIndex: 0 },
-    dictation: { audioText: 'Ik ben Omar en ik kom uit Egypte.', hint: 'Stel je voor met "ik ben".', translation: 'I am Omar and I come from Egypt.' },
+    dictation: { audioText: 'Ik ben Omar en ik kom uit Egypte.', hint: 'Introduce yourself with "ik ben".', translation: 'I am Omar and I come from Egypt.' },
     minimalPairs: MINIMAL_PAIRS.slice(0, 3),
   },
   writing: {
-    surgery: { translation: 'We have no class today.', brokenTokens: ['geen', 'Wij', 'vandaag', 'les.', 'hebben'], correctOrder: ['Wij', 'hebben', 'vandaag', 'geen', 'les.'], hint: 'Werkwoord op plek 2, "geen" voor het zelfstandig naamwoord.' },
+    surgery: { translation: 'We have no class today.', brokenTokens: ['geen', 'Wij', 'vandaag', 'les.', 'hebben'], correctOrder: ['Wij', 'hebben', 'vandaag', 'geen', 'les.'], hint: 'Verb in position 2, "geen" before the noun.' },
     translations: [
-      { promptEn: 'I am tired, but I am happy.', promptAr: 'أنا تعبان، بس مبسوط.', answer: 'Ik ben moe, maar ik ben blij.' },
-      { promptEn: 'Do you have coffee?', promptAr: 'عندك قهوة؟', answer: 'Heb je koffie?', alt: ['Heb jij koffie?'] },
+      { promptEn: 'I am tired, but I am happy.', promptAr: 'I\'m tired, but happy.', answer: 'Ik ben moe, maar ik ben blij.' },
+      { promptEn: 'Do you have coffee?', promptAr: 'Do you have coffee?', answer: 'Heb je koffie?', alt: ['Heb jij koffie?'] },
     ],
     freeWrite: {
       promptEn: 'Write 3 sentences about yourself with zijn and hebben.',
-      promptAr: 'اكتب ٣ جمل عن نفسك باستخدام zijn وhebben.',
+      promptAr: 'Write 3 sentences about yourself using zijn and hebben.',
       minSentences: 3,
       sample: 'Ik ben Omar. Ik heb een broer en een zus. Wij zijn studenten in Utrecht.',
     },
@@ -287,8 +287,8 @@ export const DAY_3_LESSON: LessonDraft = {
       { text: 'Heb je koffie?', translation: 'Do you have coffee?' },
     ],
     recall: [
-      { scenarioEn: 'Introduce yourself.', scenarioAr: 'عرّف بنفسك.', cueNl: 'Ik ben ...', sampleAnswer: 'Ik ben Omar en ik kom uit Egypte.', keywords: ['ik ben'] },
-      { scenarioEn: 'Say you are tired but happy.', scenarioAr: 'قول إنك تعبان بس مبسوط.', cueNl: 'Ik ben moe, maar ...', sampleAnswer: 'Ik ben moe, maar ik ben blij.', keywords: ['ben', 'moe'] },
+      { scenarioEn: 'Introduce yourself.', scenarioAr: 'Introduce yourself.', cueNl: 'Ik ben ...', sampleAnswer: 'Ik ben Omar en ik kom uit Egypte.', keywords: ['ik ben'] },
+      { scenarioEn: 'Say you are tired but happy.', scenarioAr: 'Say that you\'re tired but happy.', cueNl: 'Ik ben moe, maar ...', sampleAnswer: 'Ik ben moe, maar ik ben blij.', keywords: ['ben', 'moe'] },
     ],
   },
 };
@@ -298,7 +298,7 @@ export const DAY_4_LESSON: LessonDraft = {
   title: 'Ik, jij, wij: voornaamwoorden & -t',
   grammarTags: ['pronouns', 'present', 'inversie', 'dt'],
   concepts: [
-    c('VOORNAAMWOORDEN', 'jij = je, wij = we, zij = ze', 'Korte en lange vormen betekenen hetzelfde. Gebruik de korte vorm in spreektaal: Ik woon, jij woont / je woont.', {
+    c('VOORNAAMWOORDEN', 'jij = je, wij = we, zij = ze', 'Short and long forms mean the same thing. Use the short form in spoken language: Ik woon, jij woont / je woont.', {
       type: 'contrast_card',
       rows: [
         { wrong: 'Wij is thuis.', right: 'Wij zijn thuis. (wij = we)' },
@@ -306,7 +306,7 @@ export const DAY_4_LESSON: LessonDraft = {
         { wrong: 'Jij is moe.', right: 'Jij bent moe. (jij = je)' },
       ],
     }, { check: chk('Welke twee woorden betekenen hetzelfde?', ['jij = je', 'jij = zij', 'wij = ik'], 0) }),
-    c('PRESENT', 'Stam + t + en', 'De tegenwoordige tijd: ik woon (stam), jij/hij woont (stam + t), wij/jullie wonen (stam + en).', {
+    c('PRESENT', 'Stam + t + en', 'The present tense: ik woon (stem), jij/hij woont (stem + t), wij/jullie wonen (stam + en).', {
       type: 'formula_pills',
       pills: [
         { label: 'stam', color: 'blue' },
@@ -316,7 +316,7 @@ export const DAY_4_LESSON: LessonDraft = {
       example: 'Ik woon. Jij woont. Hij woont. Wij wonen.',
       exampleEn: 'I live. You live. He lives. We live.',
     }, { check: chk('Wat hoort bij "wij"?', ['woont', 'wonen', 'woon'], 1) }),
-    c('INVERSIE', 'In Rotterdam woon ik', 'Zet je de plaats of tijd vooraan? Dan komt het onderwerp achter het werkwoord: In Rotterdam woon ik.', {
+    c('INVERSIE', 'In Rotterdam woon ik', 'Do you put the place or time first? Then the subject comes after the verb: In Rotterdam woon ik.', {
       type: 'animated_swap_sentence',
       baseTokens: [
         tok(1, 'Ik', { slot: 1, role: 'subject' }),
@@ -327,7 +327,7 @@ export const DAY_4_LESSON: LessonDraft = {
       baseLabel: 'Normaal',
       invertedLabel: 'Plaats eerst!',
     }, { check: chk('Welke zin is goed?', ['In Rotterdam woon ik.', 'In Rotterdam ik woon.'], 0) }),
-    c('DE -T-REGEL', 'Geen -t bij inversie', 'Staat jij direct achter het werkwoord? Dan geen -t: Jij werkt → Werk jij? Bij hij en zij altijd -t: Hij werkt.', {
+    c('DE -T-REGEL', 'Geen -t bij inversie', 'Is jij directly behind the verb? Then no -t: Jij werkt → Werk jij? For hij and zij always -t: Hij werkt.', {
       type: 'contrast_card',
       rows: [
         { wrong: 'Werkt jij vandaag?', right: 'Werk jij vandaag? (geen -t)' },
@@ -340,10 +340,10 @@ export const DAY_4_LESSON: LessonDraft = {
     title: 'Nieuwe buren',
     text: 'Hoi! Wij zijn Tom en Emma. Wij wonen sinds maandag in deze straat. Tom werkt in een winkel en Emma werkt op een school. In het weekend koken wij graag voor vrienden. Woon jij ook in deze buurt? Kom je zaterdag gezellig langs? Wij hebben altijd koffie!',
     vocab: [
-      { nl: 'buren', en: 'neighbours', ar: 'الجيران — بُورِن' },
-      { nl: 'sinds', en: 'since', ar: 'من — سِينْتْس' },
-      { nl: 'buurt', en: 'neighbourhood', ar: 'الحي — بُورْت', article: 'de' },
-      { nl: 'langs', en: 'by, past', ar: 'عدّي / على طول — لَانْخْس' },
+      { nl: 'buren', en: 'neighbours', ar: 'Sounds like BEW-run (u = French "u")' },
+      { nl: 'sinds', en: 'since', ar: 'Sounds like SINDS' },
+      { nl: 'buurt', en: 'neighbourhood', ar: 'Sounds like BEWRT (uu = French "u")', article: 'de' },
+      { nl: 'langs', en: 'by, past', ar: 'Sounds like LAHNGS' },
     ],
     gistQuestion: { question: 'Wat vragen Tom en Emma?', answer: 'Woon jij ook in deze buurt?' },
     checks: [{ before: 'Kom je zaterdag gezellig', after: '?', options: ['langs', 'naar', 'op'], answer: 'langs' }],
@@ -357,18 +357,18 @@ export const DAY_4_LESSON: LessonDraft = {
       { speaker: 'B', text: 'Ik studeer. En jij werkt zeker?', translation: 'I study. And you work, right?' },
     ],
     gistQuestion: { question: 'Waar wonen Emma en de ander?', options: ['Allebei in Utrecht', 'Allebei in Rotterdam', 'In Amsterdam'], answerIndex: 0 },
-    dictation: { audioText: 'Woon jij hier?', hint: 'Ja/nee-vraag zonder -t.', translation: 'Do you live here?' },
+    dictation: { audioText: 'Woon jij hier?', hint: 'Yes/no question without -t.', translation: 'Do you live here?' },
     minimalPairs: MINIMAL_PAIRS.slice(1, 5),
   },
   writing: {
-    surgery: { translation: 'Do you live in Utrecht?', brokenTokens: ['jij', 'Utrecht?', 'Woon', 'in'], correctOrder: ['Woon', 'jij', 'in', 'Utrecht?'], hint: 'Werkwoord eerst, geen -t bij jij.' },
+    surgery: { translation: 'Do you live in Utrecht?', brokenTokens: ['jij', 'Utrecht?', 'Woon', 'in'], correctOrder: ['Woon', 'jij', 'in', 'Utrecht?'], hint: 'Verb first, no -t with jij.' },
     translations: [
-      { promptEn: 'Do you work or study?', promptAr: 'بتشتغل ولا بتذاكر؟', answer: 'Werk je of studeer je?', alt: ['Werk jij of studeer jij?'] },
-      { promptEn: 'We live in Rotterdam.', promptAr: 'إحنا ساكنين في روتردام.', answer: 'Wij wonen in Rotterdam.', alt: ['We wonen in Rotterdam.'] },
+      { promptEn: 'Do you work or study?', promptAr: 'Do you work or study?', answer: 'Werk je of studeer je?', alt: ['Werk jij of studeer jij?'] },
+      { promptEn: 'We live in Rotterdam.', promptAr: 'We live in Rotterdam.', answer: 'Wij wonen in Rotterdam.', alt: ['We wonen in Rotterdam.'] },
     ],
     freeWrite: {
       promptEn: 'Write 3 sentences: who are you, where do you live, what do you do?',
-      promptAr: 'اكتب ٣ جمل: مين إنت، ساكن فين، وبتعمل إيه؟',
+      promptAr: 'Write 3 sentences: who you are, where you live, and what you do.',
       minSentences: 3,
       sample: 'Ik ben Sam. Ik woon in Utrecht. Ik studeer en ik werk in een café.',
     },
@@ -382,8 +382,8 @@ export const DAY_4_LESSON: LessonDraft = {
       { text: 'Wij hebben altijd koffie!', translation: 'We always have coffee!' },
     ],
     recall: [
-      { scenarioEn: 'Say you live in Rotterdam.', scenarioAr: 'قول إنك ساكن في روتردام.', cueNl: 'Ik woon ...', sampleAnswer: 'Ik woon in Rotterdam.', keywords: ['woon', 'rotterdam'] },
-      { scenarioEn: 'Ask where someone lives (without -t).', scenarioAr: 'اسأل حد ساكن فين (بدون -t).', cueNl: 'Waar ...?', sampleAnswer: 'Waar woon jij?', keywords: ['woon'] },
+      { scenarioEn: 'Say you live in Rotterdam.', scenarioAr: 'Say that you live in Rotterdam.', cueNl: 'Ik woon ...', sampleAnswer: 'Ik woon in Rotterdam.', keywords: ['woon', 'rotterdam'] },
+      { scenarioEn: 'Ask where someone lives (without -t).', scenarioAr: 'Ask someone where they live (without -t).', cueNl: 'Waar ...?', sampleAnswer: 'Waar woon jij?', keywords: ['woon'] },
     ],
   },
 };
@@ -393,7 +393,7 @@ export const DAY_5_LESSON: LessonDraft = {
   title: 'De -t-regel',
   grammarTags: ['present', 'dt', 'stam', 'inversie'],
   concepts: [
-    c('DE -T-REGEL', 'Stam + t bij jij, hij, zij', 'Bij jij, hij en zij komt er een -t achter de stam: hij werkt, zij woont, jij leert. Bij ik en wij niet.', {
+    c('DE -T-REGEL', 'Stam + t bij jij, hij, zij', 'For jij, hij and zij, a -t is added after the stem: hij werkt, zij woont, jij leert. For ik and wij not.', {
       type: 'formula_pills',
       pills: [
         { label: 'stam', color: 'blue' },
@@ -402,7 +402,7 @@ export const DAY_5_LESSON: LessonDraft = {
       example: 'Hij werkt. Jij werkt. Zij werkt. Wij werken.',
       exampleEn: 'He works. You work. She works. We work.',
     }, { check: chk('Welke vorm is goed?', ['Hij werkt vandaag.', 'Hij werk vandaag.'], 0) }),
-    c('STAM OP T/D', 'Hij wacht, hij vindt', 'Eindigt de stam al op -t? Dan komt er geen extra t bij: wachten → hij wacht. Eindigt de stam op -d? Dan wel: vinden → hij vindt.', {
+    c('STAM OP T/D', 'Hij wacht, hij vindt', 'Does the stem already end in -t? Then no extra t is added: wachten → hij wacht. Does the stem end in -d? Then yes: vinden → hij vindt.', {
       type: 'contrast_card',
       rows: [
         { wrong: 'Hij wachtt.', right: 'Hij wacht. (stam eindigt al op t)' },
@@ -410,7 +410,7 @@ export const DAY_5_LESSON: LessonDraft = {
         { wrong: 'Zij werk.', right: 'Zij werkt.' },
       ],
     }, { check: chk('Wat is goed?', ['Hij wacht hier.', 'Hij wachtt hier.'], 0) }),
-    c('IN DE ZIN', 'Zij werkt elke dag in het café', 'Kijk naar het onderwerp en kies de juiste vorm. Let ook op de volgorde: werkwoord op plek 2, dan tijd, dan plaats.', {
+    c('IN DE ZIN', 'Zij werkt elke dag in het café', 'Look at the subject and choose the correct form. Also pay attention to the word order: verb in position 2, then time, then place.', {
       type: 'token_sentence',
       tokens: [
         tok(1, 'Zij'),
@@ -423,7 +423,7 @@ export const DAY_5_LESSON: LessonDraft = {
       ],
       translation: 'She works every day in the café.',
     }, { check: chk('Welke vorm hoort bij "hij"?', ['werk', 'werkt', 'werken'], 1) }),
-    c('INVERSIE', 'Jij werkt → Werk jij?', 'Staat jij direct achter het werkwoord? Dan verliest het werkwoord de -t: Jij werkt. → Werk jij? Bij hij en zij blijft de -t altijd.', {
+    c('INVERSIE', 'Jij werkt → Werk jij?', 'Is jij directly behind the verb? Then the verb loses the -t: Jij werkt. → Werk jij? For hij and zij the -t always remains.', {
       type: 'contrast_card',
       rows: [
         { wrong: 'Werkt jij hier?', right: 'Werk jij hier? (geen -t)' },
@@ -436,10 +436,10 @@ export const DAY_5_LESSON: LessonDraft = {
     title: 'Een drukke dag',
     text: 'Mijn zus werkt in een ziekenhuis. Zij begint elke dag om zeven uur en zij wacht nooit lang op de bus. Vandaag vindt zij een brief op tafel. Er staat: jij werkt te hard, neem vrijdag vrij. Mijn zus lacht en belt haar baas. Zij vraagt of dat echt mag.',
     vocab: [
-      { nl: 'ziekenhuis', en: 'hospital', ar: 'مستشفى — زِيكِنْهَايْس', article: 'het' },
-      { nl: 'wacht', en: 'waits', ar: 'يستنى — ڤَاخْت' },
-      { nl: 'brief', en: 'letter', ar: 'جواب — بْرِيف', article: 'de' },
-      { nl: 'vrij', en: 'free / off', ar: 'أجازة — ڤْرَاي' },
+      { nl: 'ziekenhuis', en: 'hospital', ar: 'Sounds like ZEE-kun-hoice (ui = "ow" in "how", lips round)', article: 'het' },
+      { nl: 'wacht', en: 'waits', ar: 'Sounds like VAKHT (ch = throaty "kh")' },
+      { nl: 'brief', en: 'letter', ar: 'Sounds like BREEF', article: 'de' },
+      { nl: 'vrij', en: 'free / off', ar: 'Sounds like FRAY (v = sounds like "f", ij = "ay" in "say")' },
     ],
     gistQuestion: { question: 'Wat staat er in de brief?', answer: 'Er staat: jij werkt te hard, neem vrijdag vrij.' },
     checks: [{ before: 'Zij wacht nooit lang', after: 'de bus.', options: ['op', 'aan', 'in'], answer: 'op' }],
@@ -453,18 +453,18 @@ export const DAY_5_LESSON: LessonDraft = {
       { speaker: 'B', text: 'Klopt, maar zaterdag rusten wij.', translation: 'True, but on Saturday we rest.' },
     ],
     gistQuestion: { question: 'Tot hoe laat werkt B?', options: ['Tot vijf uur', 'Tot zeven uur', 'Tot drie uur'], answerIndex: 0 },
-    dictation: { audioText: 'Wij werken allebei hard.', hint: 'Let op: wij + -en.', translation: 'We both work hard.' },
+    dictation: { audioText: 'Wij werken allebei hard.', hint: 'Note: wij + -en.', translation: 'We both work hard.' },
     minimalPairs: MINIMAL_PAIRS.slice(2, 6),
   },
   writing: {
-    surgery: { translation: 'She works in the hospital.', brokenTokens: ['het', 'Zij', 'ziekenhuis.', 'in', 'werkt'], correctOrder: ['Zij', 'werkt', 'in', 'het', 'ziekenhuis.'], hint: 'Onderwerp + werkt + plaats.' },
+    surgery: { translation: 'She works in the hospital.', brokenTokens: ['het', 'Zij', 'ziekenhuis.', 'in', 'werkt'], correctOrder: ['Zij', 'werkt', 'in', 'het', 'ziekenhuis.'], hint: 'Subject + works + place.' },
     translations: [
-      { promptEn: 'She works in a hospital.', promptAr: 'هي بتشتغل في مستشفى.', answer: 'Zij werkt in een ziekenhuis.', alt: ['Ze werkt in een ziekenhuis.'] },
-      { promptEn: 'Do you work today?', promptAr: 'بتشتغل النهاردة؟', answer: 'Werk je vandaag?', alt: ['Werk jij vandaag?'] },
+      { promptEn: 'She works in a hospital.', promptAr: 'She works in a hospital.', answer: 'Zij werkt in een ziekenhuis.', alt: ['Ze werkt in een ziekenhuis.'] },
+      { promptEn: 'Do you work today?', promptAr: 'Are you working today?', answer: 'Werk je vandaag?', alt: ['Werk jij vandaag?'] },
     ],
     freeWrite: {
       promptEn: 'Write 3 sentences about your work or study day. Use the -t rule.',
-      promptAr: 'اكتب ٣ جمل عن يوم شغلك أو دراستك. استخدم قاعدة الـ -t.',
+      promptAr: 'Write 3 sentences about your workday or studies. Use the -t rule.',
       minSentences: 3,
       sample: 'Ik werk in een winkel. Mijn broer werkt in een ziekenhuis. Wij werken elke dag hard.',
     },
@@ -478,8 +478,8 @@ export const DAY_5_LESSON: LessonDraft = {
       { text: 'Mijn zus wacht op de bus.', translation: 'My sister is waiting for the bus.' },
     ],
     recall: [
-      { scenarioEn: 'Say your sister works in a hospital.', scenarioAr: 'قول إن أختك بتشتغل في مستشفى.', cueNl: 'Mijn zus ...', sampleAnswer: 'Mijn zus werkt in een ziekenhuis.', keywords: ['zus', 'werkt'] },
-      { scenarioEn: 'Ask if someone works today (no -t).', scenarioAr: 'اسأل لو بيشتغل النهاردة (بدون -t).', cueNl: 'Werk ...?', sampleAnswer: 'Werk je vandaag?', keywords: ['werk'] },
+      { scenarioEn: 'Say your sister works in a hospital.', scenarioAr: 'Say that your sister works in a hospital.', cueNl: 'Mijn zus ...', sampleAnswer: 'Mijn zus werkt in een ziekenhuis.', keywords: ['zus', 'werkt'] },
+      { scenarioEn: 'Ask if someone works today (no -t).', scenarioAr: 'Ask if they are working today (without -t).', cueNl: 'Werk ...?', sampleAnswer: 'Werk je vandaag?', keywords: ['werk'] },
     ],
   },
 };

@@ -50,10 +50,14 @@ export function FeedbackDrawer({ feedback, onContinue }: FeedbackDrawerProps) {
                   <p className="text-xl font-black leading-tight">{feedback.title}</p>
                   {feedback.message && <p className="mt-0.5 text-sm font-bold opacity-90">{feedback.message}</p>}
                   {feedback.correction && (
-                    <p className="mt-2 inline-block rounded-xl bg-white/70 px-3 py-1.5 text-sm font-extrabold text-ink">
-                      {feedback.kind === 'correct' ? '✅ ' : '💡 '}
+                    <motion.p
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.08, duration: 0.2 }}
+                      className="mt-2 inline-block rounded-xl bg-white/80 px-3 py-1.5 text-sm font-extrabold text-[#1f2a2e]"
+                    >
                       {feedback.correction}
-                    </p>
+                    </motion.p>
                   )}
                   {typeof feedback.xp === 'number' && feedback.xp > 0 && (
                     <p className="mt-1 text-xs font-extrabold uppercase tracking-wide opacity-80">+{feedback.xp} XP</p>

@@ -6,19 +6,19 @@ export const KIT_QUESTIONS: Kit = {
     c(
       'VRAAGWOORDEN',
       'De vraagmagneet',
-      'Zet het vraagwoord vooraan en het werkwoord meteen daarna. De persoon komt achter het werkwoord.',
+      'Put the question word first and the verb immediately after. The subject comes after the verb.',
       {
         type: 'token_sentence',
         tokens: [tok(1, 'Waar', { color: 'rose', role: 'question' }), tok(2, 'woon', { color: 'emerald', role: 'verb_v2' }), tok(3, 'jij?', { role: 'subject' })],
         arcs: [{ from: 0, to: 2, label: 'vraagwoord ↔ werkwoord' }],
         translation: 'Where do you live?',
       },
-      { ruleArHint: 'أداة الاستفهام الأول، بعدها الفعل على طول، وبعدها الفاعل.', check: chk('Welke vraag is goed?', ['Waar jij woont?', 'Waar woon jij?', 'Waar woont jij?'], 1, 'Bij jij direct na het werkwoord: geen -t.') },
+      { ruleArHint: 'Question word first, then the verb immediately, then the subject.', check: chk('Welke vraag is goed?', ['Waar jij woont?', 'Waar woon jij?', 'Waar woont jij?'], 1, 'With jij directly after the verb: no -t.') },
     ),
     c(
       'JA/NEE-VRAGEN',
       'Eerste woord = vraag',
-      'Zet het werkwoord vooraan voor een ja/nee-vraag. Bij jij verliest het werkwoord de -t: Woon jij hier?',
+      'Put the verb first for a yes/no question. With jij, the verb loses the -t: Woon jij hier?',
       {
         type: 'formula_pills',
         pills: [
@@ -36,9 +36,9 @@ export const KIT_QUESTIONS: Kit = {
     title: 'Een appje van Lisa',
     text: 'Hoi Sam! Hoe gaat het? Ik woon nu in Utrecht. Mijn huis is klein, maar het is heel gezellig. Kom je zaterdag op bezoek? Wat neem je mee? Laat snel iets weten! Groetjes, Lisa',
     vocab: [
-      { nl: 'gezellig', en: 'cosy, nice', ar: 'دافي وليّه روح حلوة — خِيزِلِخ' },
-      { nl: 'op bezoek', en: 'on a visit', ar: 'في زيارة' },
-      { nl: 'meenemen', en: 'to bring along', ar: 'تاخد معاك' },
+      { nl: 'gezellig', en: 'cosy, nice', ar: 'Sounds like khuh-ZEL-lukh (g = throaty "kh")' },
+      { nl: 'op bezoek', en: 'on a visit', ar: 'Sounds like op buh-ZOUK (oe = "oo" in "boot")' },
+      { nl: 'meenemen', en: 'to bring along', ar: 'Sounds like MAY-nay-muhn' },
     ],
     gistQuestion: { question: 'Wat wil Lisa dat Sam doet?', answer: 'Kom je zaterdag op bezoek?' },
     checks: [{ before: 'Mijn huis is klein,', after: 'het is heel gezellig.', options: ['maar', 'omdat', 'want'], answer: 'maar' }],
@@ -52,17 +52,17 @@ export const KIT_QUESTIONS: Kit = {
       { speaker: 'B', text: 'Gaat u hier links en dan recht vooruit.', translation: 'Go left here and then straight ahead.' },
     ],
     gistQuestion: { question: 'Wat vraagt de man?', options: ['Waar het station is', 'Hoe laat het is', 'Waar de winkel is'], answerIndex: 0 },
-    dictation: { audioText: 'Waar is het station?', hint: 'Vraag naar het station.', translation: 'Where is the station?' },
+    dictation: { audioText: 'Waar is het station?', hint: 'Ask for the station.', translation: 'Where is the station?' },
   },
   writing: {
-    surgery: { translation: 'Where do you live?', brokenTokens: ['woon', 'Waar', 'jij?'], correctOrder: ['Waar', 'woon', 'jij?'], hint: 'Vraagwoord eerst, dan het werkwoord.' },
+    surgery: { translation: 'Where do you live?', brokenTokens: ['woon', 'Waar', 'jij?'], correctOrder: ['Waar', 'woon', 'jij?'], hint: 'Question word first, then the verb.' },
     translations: [
-      { promptEn: 'What is your name?', promptAr: 'إيه اسمك؟', answer: 'Hoe heet je?', alt: ['Hoe heet jij?', 'Wat is je naam?'] },
-      { promptEn: 'Excuse me, where is the station?', promptAr: 'لو سمحت، فين المحطة؟', answer: 'Pardon, waar is het station?', alt: ['Sorry, waar is het station?'] },
+      { promptEn: 'What is your name?', promptAr: 'what is your name?', answer: 'Hoe heet je?', alt: ['Hoe heet jij?', 'Wat is je naam?'] },
+      { promptEn: 'Excuse me, where is the station?', promptAr: 'excuse me, where is the station?', answer: 'Pardon, waar is het station?', alt: ['Sorry, waar is het station?'] },
     ],
     freeWrite: {
       promptEn: 'Write 2 questions to a new neighbour: ask their name and where they live.',
-      promptAr: 'اكتب سؤالين لجار جديد: اسمه وفين ساكن.',
+      promptAr: 'write two questions for a new neighbor: their name and where they live.',
       minSentences: 2,
       sample: 'Hoe heet je? Waar woon je?',
     },
@@ -74,8 +74,8 @@ export const KIT_QUESTIONS: Kit = {
       { text: 'Mag ik u iets vragen?', translation: 'May I ask you something?' },
     ],
     recall: [
-      { scenarioEn: 'You meet a new neighbour. Ask where they live.', scenarioAr: 'قابلت جار جديد. اسأله ساكن فين.', cueNl: 'Waar ...?', sampleAnswer: 'Waar woon je?', keywords: ['waar', 'woon'] },
-      { scenarioEn: 'Ask politely where the station is.', scenarioAr: 'اسأل بأدب عن مكان المحطة.', cueNl: 'Pardon, waar ...?', sampleAnswer: 'Pardon, waar is het station?', keywords: ['waar', 'station'] },
+      { scenarioEn: 'You meet a new neighbour. Ask where they live.', scenarioAr: 'you met a new neighbor. ask them where they live.', cueNl: 'Waar ...?', sampleAnswer: 'Waar woon je?', keywords: ['waar', 'woon'] },
+      { scenarioEn: 'Ask politely where the station is.', scenarioAr: 'ask politely where the station is.', cueNl: 'Pardon, waar ...?', sampleAnswer: 'Pardon, waar is het station?', keywords: ['waar', 'station'] },
     ],
   },
 };
@@ -85,7 +85,7 @@ export const KIT_DE_HET: Kit = {
     c(
       'DE OF HET',
       'De/het-truc: -je = het',
-      'Woorden die eindigen op -je zijn ALTIJD het-woorden. Meervoud is ALTIJD de: het huis → de huizen.',
+      'Words ending in -je are ALWAYS het-words. The plural is ALWAYS de: het huis → de huizen.',
       {
         type: 'contrast_card',
         rows: [
@@ -99,7 +99,7 @@ export const KIT_DE_HET: Kit = {
     c(
       'LIDWOORDEN',
       'Leer altijd de of het samen',
-      'Onthoud het lidwoord als deel van het woord: de tafel, het raam. Gebruik het woordenboek bij twijfel.',
+      'Memorize the article as part of the word: de tafel, het raam. Use the dictionary if in doubt.',
       {
         type: 'token_sentence',
         tokens: [tok(1, 'De', { color: 'blue', en: 'the (de-word)' }), tok(2, 'man', { en: 'the man' }), tok(3, 'leest', { color: 'emerald', en: 'reads' }), tok(4, 'het', { color: 'orange', en: 'the (het-word)' }), tok(5, 'boek.', { en: 'the book' })],
@@ -112,10 +112,10 @@ export const KIT_DE_HET: Kit = {
     title: 'In het nieuwe huis',
     text: 'Dit is ons huis. De woonkamer is groot en het raam is heel breed. In de keuken staat een tafel met vier stoelen. Het kindje speelt met de kat op de vloer. Boven is het bed en daar ligt het boek van mama. Wat is jullie huis mooi!',
     vocab: [
-      { nl: 'woonkamer', en: 'living room', ar: 'الصالة — ڤُونْكَامِر', article: 'de' },
-      { nl: 'breed', en: 'wide', ar: 'عريض — بْرِيت' },
-      { nl: 'vloer', en: 'floor', ar: 'الأرضية — ڤْلُور', article: 'de' },
-      { nl: 'boven', en: 'upstairs', ar: 'فوق — بُوفِن' },
+      { nl: 'woonkamer', en: 'living room', ar: 'Sounds like VOHN-kah-mur', article: 'de' },
+      { nl: 'breed', en: 'wide', ar: 'Sounds like BRAYT' },
+      { nl: 'vloer', en: 'floor', ar: 'Sounds like VLOOR (oe = "oo" in "boot")', article: 'de' },
+      { nl: 'boven', en: 'upstairs', ar: 'Sounds like BOH-vun' },
     ],
     gistQuestion: { question: 'Waar speelt het kindje?', answer: 'Het kindje speelt met de kat op de vloer.' },
     checks: [{ before: 'In de keuken staat een tafel', after: 'vier stoelen.', options: ['met', 'op', 'naar'], answer: 'met' }],
@@ -130,17 +130,17 @@ export const KIT_DE_HET: Kit = {
       { speaker: 'A', text: 'Dat is vijf euro, alstublieft.', translation: 'That is five euros, please.' },
     ],
     gistQuestion: { question: 'Wat bestelt de klant?', options: ['Een broodje en koffie', 'Een boek en thee', 'Een taart en melk'], answerIndex: 0 },
-    dictation: { audioText: 'Ik wil graag een broodje.', hint: 'Bestel een broodje.', translation: 'I would like a sandwich.' },
+    dictation: { audioText: 'Ik wil graag een broodje.', hint: 'Order a sandwich.', translation: 'I would like a sandwich.' },
   },
   writing: {
-    surgery: { translation: 'The book is on the table.', brokenTokens: ['ligt', 'op', 'Het', 'de', 'tafel.', 'boek'], correctOrder: ['Het', 'boek', 'ligt', 'op', 'de', 'tafel.'], hint: 'Onderwerp, werkwoord, plaats.' },
+    surgery: { translation: 'The book is on the table.', brokenTokens: ['ligt', 'op', 'Het', 'de', 'tafel.', 'boek'], correctOrder: ['Het', 'boek', 'ligt', 'op', 'de', 'tafel.'], hint: 'Subject, verb, place.' },
     translations: [
-      { promptEn: 'The house is small, but the living room is big.', promptAr: 'البيت صغير، بس الصالة كبيرة.', answer: 'Het huis is klein, maar de woonkamer is groot.' },
-      { promptEn: 'The girl has a cat.', promptAr: 'البنت عندها قطة.', answer: 'Het meisje heeft een kat.' },
+      { promptEn: 'The house is small, but the living room is big.', promptAr: 'the house is small, but the living room is big.', answer: 'Het huis is klein, maar de woonkamer is groot.' },
+      { promptEn: 'The girl has a cat.', promptAr: 'the girl has a cat.', answer: 'Het meisje heeft een kat.' },
     ],
     freeWrite: {
       promptEn: 'Describe your room in 2 sentences. Use at least one de-word and one het-word.',
-      promptAr: 'اوصف أوضتك في جملتين. استخدم كلمة de وكلمة het.',
+      promptAr: 'describe your room in two sentences. use the word de and the word het.',
       minSentences: 2,
       sample: 'Mijn kamer is klein. Het bed staat bij het raam en de stoel staat bij de tafel.',
     },
@@ -152,8 +152,8 @@ export const KIT_DE_HET: Kit = {
       { text: 'De sleutel ligt op de tafel.', translation: 'The key is on the table.' },
     ],
     recall: [
-      { scenarioEn: 'Order a coffee in a café.', scenarioAr: 'اطلب قهوة في كافيه.', cueNl: 'Mag ik ...?', sampleAnswer: 'Mag ik een koffie, alstublieft?', keywords: ['mag', 'koffie'] },
-      { scenarioEn: 'Say that the book is on the table.', scenarioAr: 'قول إن الكتاب على الترابيزة.', cueNl: 'Het boek ...', sampleAnswer: 'Het boek ligt op de tafel.', keywords: ['boek', 'tafel'] },
+      { scenarioEn: 'Order a coffee in a café.', scenarioAr: 'order a coffee at a cafe.', cueNl: 'Mag ik ...?', sampleAnswer: 'Mag ik een koffie, alstublieft?', keywords: ['mag', 'koffie'] },
+      { scenarioEn: 'Say that the book is on the table.', scenarioAr: 'say that the book is on the table.', cueNl: 'Het boek ...', sampleAnswer: 'Het boek ligt op de tafel.', keywords: ['boek', 'tafel'] },
     ],
   },
 };
@@ -163,7 +163,7 @@ export const KIT_NUMBERS_TIME: Kit = {
     c(
       'GETALLEN',
       'Tellen van 1 tot 10',
-      'Leer de getallen in paren: een-twee, drie-vier, vijf-zes, zeven-acht, negen-tien. Zo onthoud je ze sneller.',
+      'Learn numbers in pairs: een-twee, drie-vier, vijf-zes, zeven-acht, negen-tien. This helps you remember them faster.',
       {
         type: 'formula_pills',
         pills: [
@@ -181,23 +181,23 @@ export const KIT_NUMBERS_TIME: Kit = {
     c(
       'DE KLOK',
       'Half = dertig minuten vóór het uur',
-      'Let op: "half drie" betekent 2:30, niet 3:30! "Kwart over drie" is 3:15 en "kwart voor drie" is 2:45.',
+      'Note: "half drie" means 2:30, not 3:30! "Kwart over drie" is 3:15 and "kwart voor drie" is 2:45.',
       {
         type: 'token_sentence',
         tokens: [tok(1, 'Het', { color: 'orange' }), tok(2, 'is', { color: 'emerald' }), tok(3, 'kwart', { color: 'teal' }), tok(4, 'over'), tok(5, 'drie.', { color: 'rose' })],
         translation: 'It is a quarter past three.',
       },
-      { check: chk('Hoe zeg je 14:30 in het Nederlands?', ['Het is half drie.', 'Het is half vier.', 'Het is twee uur.'], 0, 'Half drie = 30 minuten vóór drie uur.') },
+      { check: chk('Hoe zeg je 14:30 in het Nederlands?', ['Het is half drie.', 'Het is half vier.', 'Het is twee uur.'], 0, 'Half drie = 30 minutes before three o\'clock.') },
     ),
   ],
   reading: {
     title: 'De NS-app: vertraging',
     text: 'Beste reiziger, de trein van 8:15 naar Utrecht vertrekt vandaag vijf minuten later. De trein komt om 8:20 aan op spoor 5. Een kaartje kost tien euro. U kunt betalen met de pinpas of contant. Heeft u vragen? Bel dan het station.',
     vocab: [
-      { nl: 'reiziger', en: 'traveller', ar: 'المسافر — رَايْزِخَر', article: 'de' },
-      { nl: 'spoor', en: 'platform / track', ar: 'رصيف القطر — سْبُور', article: 'het' },
-      { nl: 'kaartje', en: 'ticket', ar: 'تذكرة — كَارْتْشِ', article: 'het' },
-      { nl: 'contant', en: 'in cash', ar: 'كاش — كُونْتَانْت' },
+      { nl: 'reiziger', en: 'traveller', ar: 'Sounds like RYY-zi-khur (ei = "ay" in "say", g = throaty "kh")', article: 'de' },
+      { nl: 'spoor', en: 'platform / track', ar: 'Sounds like SPOOR', article: 'het' },
+      { nl: 'kaartje', en: 'ticket', ar: 'Sounds like KAIRT-yuh', article: 'het' },
+      { nl: 'contant', en: 'in cash', ar: 'Sounds like kohn-TAHNT' },
     ],
     gistQuestion: { question: 'Hoeveel later vertrekt de trein?', answer: 'de trein van 8:15 naar Utrecht vertrekt vandaag vijf minuten later.' },
     checks: [{ before: 'De trein vertrekt vandaag vijf minuten', after: '.', options: ['later', 'vroeger', 'nooit'], answer: 'later' }],
@@ -211,17 +211,17 @@ export const KIT_NUMBERS_TIME: Kit = {
       { speaker: 'B', text: 'Om negen uur, van spoor twee.', translation: 'At nine o\'clock, from platform two.' },
     ],
     gistQuestion: { question: 'Hoe laat is het?', options: ['Kwart voor negen', 'Kwart over negen', 'Half negen'], answerIndex: 0 },
-    dictation: { audioText: 'Het is kwart voor negen.', hint: 'Denk aan kwart voor.', translation: 'It is a quarter to nine.' },
+    dictation: { audioText: 'Het is kwart voor negen.', hint: 'Remember "kwart voor".', translation: 'It is a quarter to nine.' },
   },
   writing: {
-    surgery: { translation: 'I pay the bill tomorrow.', brokenTokens: ['morgen', 'Ik', 'de', 'betaal', 'rekening.'], correctOrder: ['Ik', 'betaal', 'morgen', 'de', 'rekening.'], hint: 'Tijd staat na het werkwoord.' },
+    surgery: { translation: 'I pay the bill tomorrow.', brokenTokens: ['morgen', 'Ik', 'de', 'betaal', 'rekening.'], correctOrder: ['Ik', 'betaal', 'morgen', 'de', 'rekening.'], hint: 'Time comes after the verb.' },
     translations: [
-      { promptEn: 'The train leaves at eight o\'clock.', promptAr: 'القطر بيمشي الساعة تمانية.', answer: 'De trein vertrekt om acht uur.', alt: ['De trein gaat om acht uur.'] },
-      { promptEn: 'How much does the ticket cost?', promptAr: 'التذكرة بكام؟', answer: 'Hoeveel kost het kaartje?' },
+      { promptEn: 'The train leaves at eight o\'clock.', promptAr: 'the train leaves at eight o\'clock.', answer: 'De trein vertrekt om acht uur.', alt: ['De trein gaat om acht uur.'] },
+      { promptEn: 'How much does the ticket cost?', promptAr: 'how much is the ticket?', answer: 'Hoeveel kost het kaartje?' },
     ],
     freeWrite: {
       promptEn: 'Write two sentences about your week: use days and times.',
-      promptAr: 'اكتب جملتين عن أسبوعك: استخدم أيام ومواعيد.',
+      promptAr: 'write two sentences about your week: use days and times.',
       minSentences: 2,
       sample: 'Op maandag werk ik van negen tot vijf. In het weekend ben ik vrij.',
     },
@@ -233,8 +233,8 @@ export const KIT_NUMBERS_TIME: Kit = {
       { text: 'Het kost tien euro.', translation: 'It costs ten euros.' },
     ],
     recall: [
-      { scenarioEn: 'Ask what time it is.', scenarioAr: 'اسأل عن الساعة.', cueNl: 'Hoe laat ...?', sampleAnswer: 'Hoe laat is het?', keywords: ['hoe', 'laat'] },
-      { scenarioEn: 'Buy a ticket to Amsterdam.', scenarioAr: 'اشتري تذكرة لأمستردام.', cueNl: 'Ik wil graag ...', sampleAnswer: 'Ik wil graag een kaartje naar Amsterdam.', keywords: ['kaartje', 'amsterdam'] },
+      { scenarioEn: 'Ask what time it is.', scenarioAr: 'ask for the time.', cueNl: 'Hoe laat ...?', sampleAnswer: 'Hoe laat is het?', keywords: ['hoe', 'laat'] },
+      { scenarioEn: 'Buy a ticket to Amsterdam.', scenarioAr: 'buy a ticket to Amsterdam.', cueNl: 'Ik wil graag ...', sampleAnswer: 'Ik wil graag een kaartje naar Amsterdam.', keywords: ['kaartje', 'amsterdam'] },
     ],
   },
 };
@@ -244,7 +244,7 @@ export const KIT_V2: Kit = {
     c(
       'WOORDVOLGORDE',
       'De V2-magneet',
-      'Het vervoegde werkwoord staat ALTIJD op plek 2. Zet je de tijd vooraan? Dan springt het onderwerp naar plek 3.',
+      'The conjugated verb is ALWAYS in second place. Do you put the time first? Then the subject jumps to third place.',
       {
         type: 'animated_swap_sentence',
         baseTokens: [
@@ -262,7 +262,7 @@ export const KIT_V2: Kit = {
     c(
       'TMP-REGEL',
       'Tijd → Manier → Plaats',
-      'Binnen de zin komt tijd eerst, dan manier, dan plaats. Zo zeg je: Ik ga morgen met de trein naar Utrecht.',
+      'Within the sentence, time comes first, then manner, then place. That is how you say: Ik ga morgen met de trein naar Utrecht.',
       {
         type: 'formula_pills',
         pills: [
@@ -280,10 +280,10 @@ export const KIT_V2: Kit = {
     title: 'Maandagochtend',
     text: 'Meestal fiets ik naar mijn werk. Maar vandaag regent het hard, dus neem ik de bus. Vaak ben ik om acht uur op kantoor. Soms drink ik daar eerst een koffie. Daarna begin ik meteen met mijn mail. Vanavond ga ik lekker vroeg naar bed.',
     vocab: [
-      { nl: 'meestal', en: 'usually', ar: 'غالباً — مِيسْتَال' },
-      { nl: 'regenen', en: 'to rain', ar: 'بتمطر — رِيخِنِن' },
-      { nl: 'meteen', en: 'immediately', ar: 'على طول — مِيتِين' },
-      { nl: 'vroeg', en: 'early', ar: 'بدري — ڤْرُوخ' },
+      { nl: 'meestal', en: 'usually', ar: 'Sounds like MAY-stahl' },
+      { nl: 'regenen', en: 'to rain', ar: 'Sounds like RAY-khu-nuh (g = throaty "kh")' },
+      { nl: 'meteen', en: 'immediately', ar: 'Sounds like muh-TAYN' },
+      { nl: 'vroeg', en: 'early', ar: 'Sounds like VROOKH (g = throaty "kh")' },
     ],
     gistQuestion: { question: 'Waarom neemt de schrijver vandaag de bus?', answer: 'Maar vandaag regent het hard, dus neem ik de bus.' },
     checks: [{ before: 'Vandaag regent het hard,', after: 'neem ik de bus.', options: ['en', 'dus', 'maar'], answer: 'dus' }],
@@ -297,17 +297,17 @@ export const KIT_V2: Kit = {
       { speaker: 'B', text: 'Ja, graag een stuk appeltaart.', translation: 'Yes, a piece of apple pie, please.' },
     ],
     gistQuestion: { question: 'Wat bestelt de klant?', options: ['Thee en appeltaart', 'Koffie en brood', 'Water en soep'], answerIndex: 0 },
-    dictation: { audioText: 'Ik wil graag thee.', hint: 'Bestel thee.', translation: 'I would like tea.' },
+    dictation: { audioText: 'Ik wil graag thee.', hint: 'Order tea.', translation: 'I would like tea.' },
   },
   writing: {
-    surgery: { translation: 'Tonight I drink tea.', brokenTokens: ['ik', 'Vanavond', 'thee.', 'drink'], correctOrder: ['Vanavond', 'drink', 'ik', 'thee.'], hint: 'Tijd eerst, dan werkwoord, dan onderwerp.' },
+    surgery: { translation: 'Tonight I drink tea.', brokenTokens: ['ik', 'Vanavond', 'thee.', 'drink'], correctOrder: ['Vanavond', 'drink', 'ik', 'thee.'], hint: 'Time first, then verb, then subject.' },
     translations: [
-      { promptEn: 'Tomorrow I go to Utrecht by train.', promptAr: 'بكرة هروح أوتريخت بالقطر.', answer: 'Morgen ga ik met de trein naar Utrecht.' },
-      { promptEn: 'Often I drink coffee in the morning.', promptAr: 'كتير بشرب قهوة الصبح.', answer: 'Vaak drink ik koffie in de ochtend.', alt: ['Vaak drink ik \'s ochtends koffie.'] },
+      { promptEn: 'Tomorrow I go to Utrecht by train.', promptAr: 'Tomorrow I\'m going to Utrecht by train.', answer: 'Morgen ga ik met de trein naar Utrecht.' },
+      { promptEn: 'Often I drink coffee in the morning.', promptAr: 'I drink a lot of coffee in the morning.', answer: 'Vaak drink ik koffie in de ochtend.', alt: ['Vaak drink ik \'s ochtends koffie.'] },
     ],
     freeWrite: {
       promptEn: 'Describe your day in 2-3 sentences. Start one sentence with a time word.',
-      promptAr: 'اوصف يومك في ٢-٣ جمل. ابدأ جملة بكلمة وقت.',
+      promptAr: 'Describe your day in 2-3 sentences. Start a sentence with the word time.',
       minSentences: 2,
       sample: 'Eerst drink ik koffie. Daarna ga ik met de fiets naar mijn werk. Vanavond kook ik met mijn vriend.',
     },
@@ -319,8 +319,8 @@ export const KIT_V2: Kit = {
       { text: 'Vaak ben ik om acht uur op kantoor.', translation: 'Often I am at the office at eight.' },
     ],
     recall: [
-      { scenarioEn: 'Say when you drink coffee (start with Vaak).', scenarioAr: 'قول إمتى بتشرب قهوة (ابدأ بـ Vaak).', cueNl: 'Vaak ...', sampleAnswer: 'Vaak drink ik koffie in de ochtend.', keywords: ['vaak', 'koffie'] },
-      { scenarioEn: 'Say you go to Utrecht tomorrow by train.', scenarioAr: 'قول إنك رايح أوتريخت بكرة بالقطر.', cueNl: 'Morgen ...', sampleAnswer: 'Morgen ga ik met de trein naar Utrecht.', keywords: ['morgen', 'trein', 'utrecht'] },
+      { scenarioEn: 'Say when you drink coffee (start with Vaak).', scenarioAr: 'Say when you drink coffee (start with Vaak).', cueNl: 'Vaak ...', sampleAnswer: 'Vaak drink ik koffie in de ochtend.', keywords: ['vaak', 'koffie'] },
+      { scenarioEn: 'Say you go to Utrecht tomorrow by train.', scenarioAr: 'Say you are going to Utrecht tomorrow by train.', cueNl: 'Morgen ...', sampleAnswer: 'Morgen ga ik met de trein naar Utrecht.', keywords: ['morgen', 'trein', 'utrecht'] },
     ],
   },
 };
@@ -330,7 +330,7 @@ export const KIT_NIET_GEEN: Kit = {
     c(
       'NIET OF GEEN',
       'Geen bij zelfstandig naamwoord',
-      'Geen staat voor een zelfstandig naamwoord zonder lidwoord: geen fiets, geen geld. Niet staat bij al het andere.',
+      'Geen precedes a noun without an article: geen fiets, geen geld. Niet is used with everything else.',
       {
         type: 'contrast_card',
         rows: [
@@ -344,7 +344,7 @@ export const KIT_NIET_GEEN: Kit = {
     c(
       'PLAATS VAN NIET',
       'Niet vooraan, maar achteraan',
-      '"Niet" staat meestal achter het werkwoord en vóór een voorzetsel of plaats: Ik ga niet naar school.',
+      '"Niet" usually comes after the verb and before a preposition or place: Ik ga niet naar school.',
       {
         type: 'token_sentence',
         tokens: [tok(1, 'Ik'), tok(2, 'ga', { color: 'emerald' }), tok(3, 'vandaag', { color: 'sky' }), tok(4, 'niet', { color: 'rose' }), tok(5, 'naar'), tok(6, 'mijn'), tok(7, 'werk.')],
@@ -357,10 +357,10 @@ export const KIT_NIET_GEEN: Kit = {
     title: 'Geen zin vandaag',
     text: 'Het is zondag en ik heb geen zin om te werken. Ik ga niet naar de sportschool. Er is geen melk meer in de koelkast, dus drink ik mijn koffie zwart. Mijn vriend belt niet, hij is waarschijnlijk nog moe. Wij doen vandaag helemaal niets. Morgen is er weer tijd genoeg.',
     vocab: [
-      { nl: 'zin hebben', en: 'to feel like', ar: 'نفسه في — زِن هِيْبِن' },
-      { nl: 'koelkast', en: 'fridge', ar: 'التلاجة — كُولْكَاسْت', article: 'de' },
-      { nl: 'waarschijnlijk', en: 'probably', ar: 'غالباً — ڤَارْسْخَايْنْلِك' },
-      { nl: 'genoeg', en: 'enough', ar: 'كافي — خِنُوخ' },
+      { nl: 'zin hebben', en: 'to feel like', ar: 'Sounds like ZIN HEB-buhn' },
+      { nl: 'koelkast', en: 'fridge', ar: 'Sounds like KOOL-kahst (oe = "oo" in "boot")', article: 'de' },
+      { nl: 'waarschijnlijk', en: 'probably', ar: 'Sounds like vahr-SHYN-lukh (ij = "ay" in "say", ch = throaty "kh")' },
+      { nl: 'genoeg', en: 'enough', ar: 'Sounds like khuh-NOOKH (g = throaty "kh", oe = "oo" in "boot")' },
     ],
     gistQuestion: { question: 'Waarom drinkt de schrijver koffie zwart?', answer: 'Er is geen melk meer in de koelkast, dus drink ik mijn koffie zwart.' },
     checks: [{ before: 'Er is geen melk meer in de koelkast,', after: 'drink ik mijn koffie zwart.', options: ['want', 'dus', 'maar'], answer: 'dus' }],
@@ -374,17 +374,17 @@ export const KIT_NIET_GEEN: Kit = {
       { speaker: 'B', text: 'Kaas hebben we wel, maar niet veel.', translation: 'We do have cheese, but not much.' },
     ],
     gistQuestion: { question: 'Wat heeft de winkel niet meer?', options: ['Brood', 'Kaas', 'Melk'], answerIndex: 0 },
-    dictation: { audioText: 'We hebben geen brood meer.', hint: 'Denk aan geen.', translation: 'We have no bread left.' },
+    dictation: { audioText: 'We hebben geen brood meer.', hint: 'Think of geen.', translation: 'We have no bread left.' },
   },
   writing: {
-    surgery: { translation: 'I am not going to school today.', brokenTokens: ['niet', 'Ik', 'naar', 'ga', 'vandaag', 'school.'], correctOrder: ['Ik', 'ga', 'vandaag', 'niet', 'naar', 'school.'], hint: 'Niet staat voor "naar".' },
+    surgery: { translation: 'I am not going to school today.', brokenTokens: ['niet', 'Ik', 'naar', 'ga', 'vandaag', 'school.'], correctOrder: ['Ik', 'ga', 'vandaag', 'niet', 'naar', 'school.'], hint: 'Niet comes before "naar".' },
     translations: [
-      { promptEn: 'I have no money.', promptAr: 'معيش فلوس.', answer: 'Ik heb geen geld.' },
-      { promptEn: 'I do not understand it.', promptAr: 'أنا مش فاهمه.', answer: 'Ik begrijp het niet.' },
+      { promptEn: 'I have no money.', promptAr: 'I have no money.', answer: 'Ik heb geen geld.' },
+      { promptEn: 'I do not understand it.', promptAr: 'I don\'t understand it.', answer: 'Ik begrijp het niet.' },
     ],
     freeWrite: {
       promptEn: 'Write 2 sentences about what you do NOT do today.',
-      promptAr: 'اكتب جملتين عن حاجات مش هتعملها النهاردة.',
+      promptAr: 'Write two sentences about things you won\'t do today.',
       minSentences: 2,
       sample: 'Vandaag ga ik niet naar mijn werk. Ik eet vandaag geen vlees.',
     },
@@ -396,8 +396,8 @@ export const KIT_NIET_GEEN: Kit = {
       { text: 'Vandaag ga ik niet naar mijn werk.', translation: 'Today I am not going to work.' },
     ],
     recall: [
-      { scenarioEn: 'Say you have no time.', scenarioAr: 'قول إن معندكش وقت.', cueNl: 'Ik heb geen ...', sampleAnswer: 'Ik heb geen tijd.', keywords: ['geen', 'tijd'] },
-      { scenarioEn: 'Say you do not understand.', scenarioAr: 'قول إنك مش فاهم.', cueNl: 'Ik begrijp ...', sampleAnswer: 'Ik begrijp het niet.', keywords: ['begrijp', 'niet'] },
+      { scenarioEn: 'Say you have no time.', scenarioAr: 'Say you don\'t have time.', cueNl: 'Ik heb geen ...', sampleAnswer: 'Ik heb geen tijd.', keywords: ['geen', 'tijd'] },
+      { scenarioEn: 'Say you do not understand.', scenarioAr: 'Say you don\'t understand.', cueNl: 'Ik begrijp ...', sampleAnswer: 'Ik begrijp het niet.', keywords: ['begrijp', 'niet'] },
     ],
   },
 };
@@ -407,7 +407,7 @@ export const KIT_MODALS: Kit = {
     c(
       'MODALE WERKWOORDEN',
       'Modaal + infinitief achteraan',
-      'Na kunnen, moeten, willen, mogen en zullen staat het hele werkwoord aan het einde: Ik wil naar huis gaan.',
+      'After kunnen, moeten, willen, mogen, and zullen, the infinitive verb goes to the end: Ik wil naar huis gaan.',
       {
         type: 'formula_pills',
         pills: [
@@ -424,7 +424,7 @@ export const KIT_MODALS: Kit = {
     c(
       'VORMEN',
       'Onregelmatige modalformen',
-      'Ik kan, jij kunt, hij kan, wij kunnen. Ik wil, jij wilt, hij wil, wij willen. Let op: hij wil, niet hij wilt.',
+      'Ik kan, jij kunt, hij kan, wij kunnen. Ik wil, jij wilt, hij wil, wij willen. Note: hij wil, not hij wilt.',
       {
         type: 'contrast_card',
         rows: [
@@ -440,10 +440,10 @@ export const KIT_MODALS: Kit = {
     title: 'Mag ik iets vragen?',
     text: 'Op maandag moet ik om zeven uur opstaan, want ik moet om negen uur beginnen. Ik kan niet met de fiets gaan, omdat het hard regent. Daarom wil ik de bus nemen. Maar ik mag van mijn baas pas om tien uur beginnen. Dat is fijn! Ik hoef vandaag niet zo vroeg op te staan.',
     vocab: [
-      { nl: 'opstaan', en: 'to get up', ar: 'تصحى من النوم — أُوبْسْتَان' },
-      { nl: 'beginnen', en: 'to begin', ar: 'تبدأ — بِخِينِن' },
-      { nl: 'de baas', en: 'the boss', ar: 'المدير — بَاس', article: 'de' },
-      { nl: 'hoeven', en: 'to need (with niet)', ar: 'يحتاج (مع niet) — هُوفِن' },
+      { nl: 'opstaan', en: 'to get up', ar: 'Sounds like OP-stahn' },
+      { nl: 'beginnen', en: 'to begin', ar: 'Sounds like buh-GIN-un' },
+      { nl: 'de baas', en: 'the boss', ar: 'Sounds like duh BAHS', article: 'de' },
+      { nl: 'hoeven', en: 'to need (with niet)', ar: 'Sounds like HOO-vuhn (oe = "oo" in "boot")' },
     ],
     gistQuestion: { question: 'Waarom wil de schrijver de bus nemen?', answer: 'Ik kan niet met de fiets gaan, omdat het hard regent.' },
     checks: [{ before: 'Ik kan niet met de fiets gaan,', after: 'het hard regent.', options: ['want', 'omdat', 'maar'], answer: 'omdat' }],
@@ -458,17 +458,17 @@ export const KIT_MODALS: Kit = {
       { speaker: 'A', text: 'Ja, en u hoeft niet bang te zijn.', translation: 'Yes, and you do not need to be afraid.' },
     ],
     gistQuestion: { question: 'Wat moet de patiënt doen?', options: ['Veel water drinken en niet werken', 'Naar het werk gaan', 'Meer koffie drinken'], answerIndex: 0 },
-    dictation: { audioText: 'U moet veel water drinken.', hint: 'Advies van de dokter.', translation: 'You must drink a lot of water.' },
+    dictation: { audioText: 'U moet veel water drinken.', hint: 'Advice from the doctor.', translation: 'You must drink a lot of water.' },
   },
   writing: {
-    surgery: { translation: 'I do not have to work today.', brokenTokens: ['niet', 'Ik', 'vandaag', 'hoef', 'te', 'werken.'], correctOrder: ['Ik', 'hoef', 'vandaag', 'niet', 'te', 'werken.'], hint: 'hoeven + niet + te + infinitief.' },
+    surgery: { translation: 'I do not have to work today.', brokenTokens: ['niet', 'Ik', 'vandaag', 'hoef', 'te', 'werken.'], correctOrder: ['Ik', 'hoef', 'vandaag', 'niet', 'te', 'werken.'], hint: 'hoeven + niet + te + infinitive.' },
     translations: [
-      { promptEn: 'I want to go home.', promptAr: 'عايز أروح البيت.', answer: 'Ik wil naar huis gaan.' },
-      { promptEn: 'You must not smoke here (formal).', promptAr: 'ممنوع تدخن هنا.', answer: 'U mag hier niet roken.' },
+      { promptEn: 'I want to go home.', promptAr: 'I want to go home.', answer: 'Ik wil naar huis gaan.' },
+      { promptEn: 'You must not smoke here (formal).', promptAr: 'Smoking is not allowed here.', answer: 'U mag hier niet roken.' },
     ],
     freeWrite: {
       promptEn: 'Write 2 sentences: one thing you must do today and one thing you may do.',
-      promptAr: 'اكتب جملتين: حاجة لازم تعملها النهاردة وحاجة مسموح تعملها.',
+      promptAr: 'Write two sentences: something you must do today and something you are allowed to do.',
       minSentences: 2,
       sample: 'Vandaag moet ik mijn huiswerk maken. Daarna mag ik een film kijken.',
     },
@@ -480,8 +480,8 @@ export const KIT_MODALS: Kit = {
       { text: 'Ik moet vandaag werken.', translation: 'I have to work today.' },
     ],
     recall: [
-      { scenarioEn: 'Ask politely: may I ask something?', scenarioAr: 'اسأل بأدب: ممكن أسأل حاجة؟', cueNl: 'Mag ik ...?', sampleAnswer: 'Mag ik iets vragen?', keywords: ['mag', 'vragen'] },
-      { scenarioEn: 'Say you cannot come tomorrow.', scenarioAr: 'قول إنك مش هتقدر تيجي بكرة.', cueNl: 'Ik kan morgen niet ...', sampleAnswer: 'Ik kan morgen niet komen.', keywords: ['kan', 'niet', 'komen'] },
+      { scenarioEn: 'Ask politely: may I ask something?', scenarioAr: 'Ask politely: May I ask something?', cueNl: 'Mag ik ...?', sampleAnswer: 'Mag ik iets vragen?', keywords: ['mag', 'vragen'] },
+      { scenarioEn: 'Say you cannot come tomorrow.', scenarioAr: 'Say you won\'t be able to come tomorrow.', cueNl: 'Ik kan morgen niet ...', sampleAnswer: 'Ik kan morgen niet komen.', keywords: ['kan', 'niet', 'komen'] },
     ],
   },
 };

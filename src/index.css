@@ -48,11 +48,31 @@ html {
 body {
   margin: 0;
   background-color: var(--c-bg);
+  background-image: radial-gradient(120% 55% at 50% 0%, rgba(255, 150, 0, 0.08), transparent 65%);
+  background-attachment: fixed;
   color: var(--c-ink);
   font-family: 'Nunito', ui-rounded, system-ui, -apple-system, sans-serif;
   font-weight: 600;
   overscroll-behavior-y: none;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Clear keyboard focus ring without showing it on touch taps. */
+:where(button, a, input, textarea, select, summary):focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--c-ink) 24%, transparent);
+  outline-offset: 2px;
+}
+
+/* Respect users who ask for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 button,
@@ -84,6 +104,17 @@ button {
 /* Duolingo-style 3D press physics */
 .press3d {
   @apply border-2 border-b-[5px] transition-all duration-75 active:border-b-0 active:translate-y-[4px];
+  will-change: transform;
+}
+
+/* Soft card hover lift for pointer devices. */
+@media (hover: hover) {
+  .lift:hover {
+    transform: translateY(-1px);
+  }
+}
+.lift {
+  transition: transform 150ms ease, box-shadow 150ms ease;
 }
 
 /* Word token tone colours */

@@ -1,9 +1,9 @@
-// Audio & speech pipeline: Gemini TTS (gemini-3.8-flash-tts) -> imported edge-tts blobs -> Web Speech nl-NL.
+// Audio & speech pipeline: Gemini TTS (gemini-3.8-flash-tts, always first) -> imported edge-tts blobs -> Web Speech nl-NL.
 // Also: MediaRecorder + Groq Whisper / SpeechRecognition for speech-to-text.
 import { db } from '../db/dexie';
 import type { AudioRow, SttMode } from '../types';
 import { loadSettings } from '../state/settings';
-import { DEFAULT_TTS_MODEL, TTS_VOICES } from './defaults';
+import { DEFAULT_TTS_MODEL, TTS_FALLBACK_MODELS, TTS_VOICES } from './defaults';
 
 export interface SpeakOptions {
   rate?: number;
@@ -19,6 +19,8 @@ let currentAudio: HTMLAudioElement | null = null;
 let currentUrl: string | null = null;
 let currentUtter: SpeechSynthesisUtterance | null = null;
 let speakToken = 0;
+/** One Gemini TTS request at a time, so fast playback does not hit rate limits. */
+let ttsQueue: Promise<unknown> = Promise.resolve();
 
 export function cancelSpeech(): void {
   speakToken++;
@@ -98,11 +100,11 @@ function base64ToBlob(b64: string, mime: string): Blob {
 }
 
 /** Gemini TTS (gemini-3.8-flash-tts): returns a WAV blob with Dutch speech. */
-async function fetchGeminiTts(text: string, voiceName: string, apiKey: string, timeoutMs = 20000): Promise<Blob> {
+async function fetchGeminiTts(text: string, voiceName: string, apiKey: string, model: string, timeoutMs = 45000): Promise<Blob> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${DEFAULT_TTS_MODEL}:generateContent`, {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
       method: 'POST',
       signal: controller.signal,
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
@@ -169,8 +171,46 @@ async function playAudioBlob(audio: AudioRow, clean: string, rate: number, opts:
   }
 }
 
+const TTS_MODELS = [DEFAULT_TTS_MODEL, ...TTS_FALLBACK_MODELS];
+
+function queuedGeminiTts(text: string, voiceName: string, apiKey: string, model: string): Promise<Blob> {
+  const run = ttsQueue.then(() => fetchGeminiTts(text, voiceName, apiKey, model));
+  ttsQueue = run.catch(() => undefined);
+  return run;
+}
+
+/** Return a cached or fresh Gemini TTS clip. Tries the main model, then fallback Gemini TTS models, and retries once. */
+async function getGeminiAudio(text: string, voiceName: string, apiKey: string): Promise<AudioRow> {
+  for (const model of TTS_MODELS) {
+    const cached = await db.audioBlobs.get(`tts:${model}:${voiceName}:${text}`).catch(() => undefined);
+    if (cached) return cached;
+  }
+  let lastError: unknown = new Error('Gemini TTS failed');
+  for (let round = 0; round < 2; round++) {
+    for (const model of TTS_MODELS) {
+      try {
+        const blob = await queuedGeminiTts(text, voiceName, apiKey, model);
+        const row: AudioRow = {
+          key: `tts:${model}:${voiceName}:${text}`,
+          text,
+          blob,
+          mime: blob.type || 'audio/wav',
+          voice: voiceName,
+          createdAt: Date.now(),
+        };
+        await db.audioBlobs.put(row).catch(() => undefined);
+        return row;
+      } catch (e) {
+        lastError = e;
+      }
+    }
+    if (round === 0) await new Promise((r) => setTimeout(r, 2500));
+  }
+  throw lastError;
+}
+
 /**
- * Speak Dutch text. Order: imported edge-tts clip -> Gemini TTS (cached in IndexedDB) -> window.speechSynthesis (nl-NL).
+ * Speak Dutch text. Order: Gemini TTS with the user's key (cached in IndexedDB) -> imported edge-tts clip -> window.speechSynthesis (nl-NL).
  */
 export async function speakDutch(text: string, opts: SpeakOptions = {}): Promise<void> {
   const clean = String(text ?? '').trim();
@@ -182,35 +222,28 @@ export async function speakDutch(text: string, opts: SpeakOptions = {}): Promise
   const token = ++speakToken;
   const rate = opts.rate ?? 1;
 
-  // 1) Imported edge-tts pack clip (has word timings for karaoke)
+  const voiceName = TTS_VOICES[opts.voice === 'B' ? 'B' : 'A'];
+  const apiKey = loadSettings().geminiKey.trim();
+
+  // 1) Gemini TTS with the key for EVERY utterance, cached locally by model + voice + text.
+  if (apiKey) {
+    try {
+      const row = await getGeminiAudio(clean, voiceName, apiKey);
+      if (token !== speakToken) return;
+      if (await playAudioBlob(row, clean, rate, opts, token)) return;
+    } catch {
+      // API/network failure after retries: use the local fallbacks below.
+    }
+  }
+  if (token !== speakToken) return;
+
+  // 2) Imported edge-tts pack clip (has word timings for karaoke), only when Gemini is not available.
   const packAudio = await getCachedAudio(opts.audioKey);
   if (token !== speakToken) return;
   if (packAudio && (await playAudioBlob(packAudio, clean, rate, opts, token))) return;
   if (token !== speakToken) return;
 
-  // 2) Gemini TTS for every utterance, cached locally by model + voice + text
-  const voiceName = TTS_VOICES[opts.voice === 'B' ? 'B' : 'A'];
-  const apiKey = loadSettings().geminiKey.trim();
-  if (apiKey) {
-    try {
-      const cacheKey = `tts:${DEFAULT_TTS_MODEL}:${voiceName}:${clean}`;
-      let row = await db.audioBlobs.get(cacheKey).catch(() => undefined);
-      if (token !== speakToken) return;
-      if (!row) {
-        const blob = await fetchGeminiTts(clean, voiceName, apiKey);
-        if (token !== speakToken) return;
-        row = { key: cacheKey, text: clean, blob, mime: blob.type || 'audio/wav', voice: voiceName, createdAt: Date.now() };
-        await db.audioBlobs.put(row).catch(() => undefined);
-      }
-      if (token !== speakToken) return;
-      if (await playAudioBlob(row, clean, rate, opts, token)) return;
-    } catch {
-      // API/network failure -> browser TTS fallback below
-    }
-  }
-  if (token !== speakToken) return;
-
-  // 3) Browser speechSynthesis (nl-NL) with boundary word events
+  // 3) Browser speechSynthesis (nl-NL) with boundary word events, last resort
   if ('speechSynthesis' in window) {
     try {
       const u = new SpeechSynthesisUtterance(clean);

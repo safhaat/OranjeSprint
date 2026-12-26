@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion } from 'motion/react';
 import { Ear, Gamepad2, Layers, Magnet } from 'lucide-react';
 import { DeHetRush } from '../components/games/DeHetRush';
 import { VerbMagnet } from '../components/games/VerbMagnet';
@@ -41,7 +42,7 @@ export function Arcade() {
               key={g.id}
               type="button"
               onClick={() => setGame(g.id)}
-              className={`press3d flex flex-col items-center gap-0.5 rounded-2xl border-2 px-2 py-2.5 text-center ${active ? activeCls : 'border-line bg-surface text-muted'}`}
+              className={`press3d flex flex-col items-center gap-0.5 rounded-2xl border-2 px-2 py-2.5 text-center transition-transform ${active ? activeCls : 'border-line bg-surface text-muted hover:-translate-y-0.5'}`}
             >
               {g.icon}
               <span className="text-[11px] font-black leading-tight">{g.label}</span>
@@ -51,11 +52,11 @@ export function Arcade() {
         })}
       </div>
 
-      <div className="mt-4">
+      <motion.div key={game} initial={{ opacity: 0, y: 12, scale: 0.99 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.22, ease: 'easeOut' }} className="mt-4">
         {game === 'rush' && <DeHetRush />}
         {game === 'magnet' && <VerbMagnet />}
         {game === 'sniper' && <PhonemeSniper />}
-      </div>
+      </motion.div>
 
       <p className="mt-4 text-center text-[11px] font-bold text-muted">
         Tip: gebruik de Arcade als opwarmer vóór je dagelijkse sessie of als je maar 3 minuten hebt.

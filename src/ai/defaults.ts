@@ -17,6 +17,9 @@ export const DEFAULT_GROQ_MODEL = 'openai/gpt-oss-120b';
 /** Gemini TTS model used for all spoken Dutch (words, sentences, dialogues). */
 export const DEFAULT_TTS_MODEL = 'gemini-3.8-flash-tts';
 
+/** Second Gemini TTS model, used only when the main model is rate-limited or unavailable. */
+export const TTS_FALLBACK_MODELS = ['gemini-3.8-flash-lite-tts'];
+
 /** Prebuilt Gemini voices: A = Kore (default narrator), B = Puck (second dialogue voice). */
 export const TTS_VOICES: Record<'A' | 'B', string> = { A: 'Kore', B: 'Puck' };
 

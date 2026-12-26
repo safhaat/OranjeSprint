@@ -6,7 +6,7 @@ export const KIT_DAILY_LIFE: Kit = {
     c(
       'BIJ DE HUISARTS',
       'Klachten en advies',
-      'Zeg wat je hebt: Ik heb koorts, hoofdpijn of buikpijn. De dokter zegt: U moet uitrusten en veel water drinken.',
+      'Say what you have: Ik heb koorts, hoofdpijn of buikpijn. De dokter zegt: U moet uitrusten en veel water drinken.',
       {
         type: 'contrast_card',
         rows: [
@@ -20,7 +20,7 @@ export const KIT_DAILY_LIFE: Kit = {
     c(
       'WONEN & WERK',
       'Huren, werken, regelen',
-      'Woorden die je vaak hoort: de huur, de huurbaas, de rekening, de afspraak, de collega, het salaris. Gebruik ze in korte zinnen.',
+      'Words you hear often: de huur, de huurbaas, de rekening, de afspraak, de collega, het salaris. Use them in short sentences.',
       {
         type: 'formula_pills',
         pills: [
@@ -39,10 +39,10 @@ export const KIT_DAILY_LIFE: Kit = {
     title: 'Een afspraak bij de huisarts',
     text: 'Mijn huurbaas belde gisteren dat de verwarming niet werkt. Het is koud in huis en ik voel me niet lekker. Vandaag maak ik een afspraak bij de huisarts, want ik heb al drie dagen koorts. De assistente zegt dat ik morgen om tien uur kan komen. Op mijn werk heb ik uitgelegd dat ik ziek ben. Mijn collega neemt mijn taken over. Hopelijk voel ik me snel beter.',
     vocab: [
-      { nl: 'verwarming', en: 'heating', ar: 'التدفئة — ڤِرْڤَارْمِينْخ', article: 'de' },
-      { nl: 'assistente', en: 'assistant', ar: 'مساعدة — آسِيسْتِنْتِ', article: 'de' },
-      { nl: 'taken overnemen', en: 'to take over tasks', ar: 'ياخد مهامك بدالك' },
-      { nl: 'hopelijk', en: 'hopefully', ar: 'يا رب — هُوبِلِك' },
+      { nl: 'verwarming', en: 'heating', ar: 'Sounds like vur-VAR-ming (v = sounds like "f")', article: 'de' },
+      { nl: 'assistente', en: 'assistant', ar: 'Sounds like a-sis-TEN-tuh', article: 'de' },
+      { nl: 'taken overnemen', en: 'to take over tasks', ar: 'Sounds like TAH-kun OH-vur-nay-mun' },
+      { nl: 'hopelijk', en: 'hopefully', ar: 'Sounds like HOH-puh-luk' },
     ],
     gistQuestion: { question: 'Waarom maakt de schrijver een afspraak bij de huisarts?', answer: 'Vandaag maak ik een afspraak bij de huisarts, want ik heb al drie dagen koorts.' },
     checks: [{ before: 'Vandaag maak ik een afspraak bij de huisarts,', after: 'ik heb al drie dagen koorts.', options: ['want', 'omdat', 'dus'], answer: 'want' }],
@@ -57,17 +57,17 @@ export const KIT_DAILY_LIFE: Kit = {
       { speaker: 'A', text: 'U heeft waarschijnlijk griep. Blijf thuis en drink veel water.', translation: 'You probably have the flu. Stay home and drink a lot of water.' },
     ],
     gistQuestion: { question: 'Wat heeft de patiënt waarschijnlijk?', options: ['Griep', 'Een gebroken been', 'Alleen hoofdpijn'], answerIndex: 0 },
-    dictation: { audioText: 'Ik voel me niet lekker.', hint: 'Zeg dat je je niet lekker voelt.', translation: 'I do not feel well.' },
+    dictation: { audioText: 'Ik voel me niet lekker.', hint: 'Say that you don\'t feel well.', translation: 'I do not feel well.' },
   },
   writing: {
-    surgery: { translation: 'I have made an appointment with the doctor.', brokenTokens: ['een', 'Ik', 'gemaakt.', 'heb', 'afspraak', 'bij', 'de', 'huisarts'], correctOrder: ['Ik', 'heb', 'een', 'afspraak', 'bij', 'de', 'huisarts', 'gemaakt.'], hint: 'Voltooid deelwoord achteraan.' },
+    surgery: { translation: 'I have made an appointment with the doctor.', brokenTokens: ['een', 'Ik', 'gemaakt.', 'heb', 'afspraak', 'bij', 'de', 'huisarts'], correctOrder: ['Ik', 'heb', 'een', 'afspraak', 'bij', 'de', 'huisarts', 'gemaakt.'], hint: 'Past participle at the end.' },
     translations: [
-      { promptEn: 'I am looking for a house with a garden.', promptAr: 'بدور على بيت فيه جنينة.', answer: 'Ik zoek een huis met een tuin.' },
-      { promptEn: 'I have had a headache since yesterday.', promptAr: 'عندي صداع من إمبارح.', answer: 'Ik heb sinds gisteren hoofdpijn.' },
+      { promptEn: 'I am looking for a house with a garden.', promptAr: 'I am looking for a house with a garden.', answer: 'Ik zoek een huis met een tuin.' },
+      { promptEn: 'I have had a headache since yesterday.', promptAr: 'I\'ve had a headache since yesterday.', answer: 'Ik heb sinds gisteren hoofdpijn.' },
     ],
     freeWrite: {
       promptEn: 'Write 2-3 sentences: describe a health problem and make an appointment.',
-      promptAr: 'اكتب ٢-٣ جمل: اوصف مشكلة صحية وحدد موعد.',
+      promptAr: 'Write 2-3 sentences: describe a health problem and schedule an appointment.',
       minSentences: 2,
       sample: 'Ik voel me niet lekker en ik heb koorts. Daarom maak ik een afspraak bij de huisarts. Ik hoop dat ik morgen beter ben.',
     },
@@ -79,8 +79,8 @@ export const KIT_DAILY_LIFE: Kit = {
       { text: 'Ik heb al drie dagen koorts.', translation: 'I have had a fever for three days.' },
     ],
     recall: [
-      { scenarioEn: 'Say you want to make an appointment with the doctor.', scenarioAr: 'قول إنك عايز تحدد موعد مع الدكتور.', cueNl: 'Ik wil graag ...', sampleAnswer: 'Ik wil graag een afspraak maken bij de huisarts.', keywords: ['afspraak', 'huisarts'] },
-      { scenarioEn: 'Explain you have a headache.', scenarioAr: 'قول إن عندك صداع.', cueNl: 'Ik heb ...', sampleAnswer: 'Ik heb hoofdpijn.', keywords: ['hoofdpijn'] },
+      { scenarioEn: 'Say you want to make an appointment with the doctor.', scenarioAr: 'Say you want to make an appointment with the doctor.', cueNl: 'Ik wil graag ...', sampleAnswer: 'Ik wil graag een afspraak maken bij de huisarts.', keywords: ['afspraak', 'huisarts'] },
+      { scenarioEn: 'Explain you have a headache.', scenarioAr: 'Say you have a headache.', cueNl: 'Ik heb ...', sampleAnswer: 'Ik heb hoofdpijn.', keywords: ['hoofdpijn'] },
     ],
   },
 };
@@ -90,7 +90,7 @@ export const KIT_PARTICLES: Kit = {
     c(
       'MODALE PARTIKELS',
       'Kleine woorden, grote toon',
-      'Partikels als even, gewoon, toch en wel veranderen de toon, niet de feiten. "Kom je even langs?" klinkt vriendelijk en informeel.',
+      'Particles like even, gewoon, toch and wel change the tone, not the facts. "Kom je even langs?" sounds friendly and informal.',
       {
         type: 'token_sentence',
         tokens: [tok(1, 'Kom', { color: 'emerald' }), tok(2, 'je'), tok(3, 'gezellig'), tok(4, 'even', { color: 'teal', role: 'particle' }), tok(5, 'langs?', { color: 'purple' })],
@@ -101,7 +101,7 @@ export const KIT_PARTICLES: Kit = {
     c(
       'WEL / TOCH / EENS / MAAR',
       'Wat elk partikel doet',
-      'Wel = toegeven, toch = bevestiging zoeken, even = kort en zacht, maar = zacht bevel of geruststelling, gewoon = zonder poespas.',
+      'Wel = admitting, toch = seeking confirmation, even = briefly and softly, maar = soft command or reassurance, gewoon = no-nonsense.',
       {
         type: 'contrast_card',
         rows: [
@@ -117,10 +117,10 @@ export const KIT_PARTICLES: Kit = {
     title: 'Een berichtje van Mo',
     text: 'Hé Sam, alles goed? Ik wilde je even vragen of je zin hebt om zaterdag te komen. We gaan gewoon bij mij thuis eten, niks speciaals. Mijn zus komt ook, gezellig toch? Ze neemt haar bekende lasagne mee. Je blijft toch wel slapen? Ik heb een logeerkamer voor je. Laat het me gewoon even weten. Groetjes, Mo',
     vocab: [
-      { nl: 'speciaals', en: 'special (thing)', ar: 'حاجة خاصة — سْبِيشَالْس' },
-      { nl: 'logeerkamer', en: 'guest room', ar: 'أوضة الضيوف — لُوخِيرْكَامِر', article: 'de' },
-      { nl: 'gewoon', en: 'just / simply', ar: 'عادي / ببساطة — خِڤُون' },
-      { nl: 'niks', en: 'nothing', ar: 'ولا حاجة — نِكْس' },
+      { nl: 'speciaals', en: 'special (thing)', ar: 'Sounds like spay-SHAHLS' },
+      { nl: 'logeerkamer', en: 'guest room', ar: 'Sounds like loh-GAYR-kah-mur', article: 'de' },
+      { nl: 'gewoon', en: 'just / simply', ar: 'Sounds like khuh-WOHN (g = throaty "kh")' },
+      { nl: 'niks', en: 'nothing', ar: 'Sounds like NIKS' },
     ],
     gistQuestion: { question: 'Wat wil Mo van Sam weten?', answer: 'Ik wilde je even vragen of je zin hebt om zaterdag te komen.' },
     checks: [{ before: 'We gaan gewoon bij mij thuis eten,', after: 'speciaals.', options: ['niks', 'niets', 'niet'], answer: 'niks' }],
@@ -134,17 +134,17 @@ export const KIT_PARTICLES: Kit = {
       { speaker: 'B', text: 'Ja, het is altijd druk op maandag. Maar over tien minuten zijn we er.', translation: 'Yes, it is always busy on Monday. But in ten minutes we are there.' },
     ],
     gistQuestion: { question: 'Wat zegt de reiziger over de trein?', options: ['Dat het druk is', 'Dat het stil is', 'Dat de trein vertraging heeft'], answerIndex: 0 },
-    dictation: { audioText: 'Het is toch wel druk vandaag.', hint: 'Let op de partikels toch en wel.', translation: 'It is quite busy today.' },
+    dictation: { audioText: 'Het is toch wel druk vandaag.', hint: 'Pay attention to the particles toch and wel.', translation: 'It is quite busy today.' },
   },
   writing: {
-    surgery: { translation: 'Will you come by for a bit? (casual)', brokenTokens: ['langs?', 'Kom', 'even', 'je', 'gezellig'], correctOrder: ['Kom', 'je', 'gezellig', 'even', 'langs?'], hint: 'Partikel "even" staat voor "langs".' },
+    surgery: { translation: 'Will you come by for a bit? (casual)', brokenTokens: ['langs?', 'Kom', 'even', 'je', 'gezellig'], correctOrder: ['Kom', 'je', 'gezellig', 'even', 'langs?'], hint: 'The particle "even" comes before "langs".' },
     translations: [
-      { promptEn: 'Just tell me. (soft)', promptAr: 'قولي بس.', answer: 'Zeg het maar.' },
-      { promptEn: 'You know that, right?', promptAr: 'إنت عارف كده برضه، مش كده؟', answer: 'Je weet dat toch?' },
+      { promptEn: 'Just tell me. (soft)', promptAr: 'Just tell me.', answer: 'Zeg het maar.' },
+      { promptEn: 'You know that, right?', promptAr: 'You know that too, right?', answer: 'Je weet dat toch?' },
     ],
     freeWrite: {
       promptEn: 'Write 2 short messages to a friend using even, gewoon, toch.',
-      promptAr: 'اكتب رسالتين قصار لصاحبك مستخدماً even وgewoon وtoch.',
+      promptAr: 'Write two short messages to your friend using even, gewoon, and toch.',
       minSentences: 2,
       sample: 'Kom je zaterdag even langs? We eten gewoon thuis. Je blijft toch wel slapen?',
     },
@@ -156,8 +156,8 @@ export const KIT_PARTICLES: Kit = {
       { text: 'Je blijft toch wel slapen?', translation: 'You are staying the night, right?' },
     ],
     recall: [
-      { scenarioEn: 'Invite a friend casually (use even).', scenarioAr: 'اعزم صاحبك بشكل عادي (استخدم even).', cueNl: 'Kom je even ...?', sampleAnswer: 'Kom je even langs?', keywords: ['even', 'langs'] },
-      { scenarioEn: 'Say it is just a simple dinner (use gewoon).', scenarioAr: 'قول إنه عشاء عادي (استخدم gewoon).', cueNl: 'We eten gewoon ...', sampleAnswer: 'We eten gewoon bij mij thuis.', keywords: ['gewoon'] },
+      { scenarioEn: 'Invite a friend casually (use even).', scenarioAr: 'Invite your friend casually (use even).', cueNl: 'Kom je even ...?', sampleAnswer: 'Kom je even langs?', keywords: ['even', 'langs'] },
+      { scenarioEn: 'Say it is just a simple dinner (use gewoon).', scenarioAr: 'Say it\'s a casual dinner (use gewoon).', cueNl: 'We eten gewoon ...', sampleAnswer: 'We eten gewoon bij mij thuis.', keywords: ['gewoon'] },
     ],
   },
 };
@@ -167,7 +167,7 @@ export const KIT_CLUSTERS: Kit = {
     c(
       'WERKWOORDCLUSTERS',
       'Had moeten zeggen',
-      'In een cluster staat het voltooid deelwoord vooraan en de infinitieven achteraan: Ik had het moeten zeggen.',
+      'In a cluster, the past participle comes first and the infinitives at the end: Ik had het moeten zeggen.',
       {
         type: 'formula_pills',
         pills: [
@@ -185,7 +185,7 @@ export const KIT_CLUSTERS: Kit = {
     c(
       'DUBBELE INFINITIEF',
       'Heeft niet kunnen komen',
-      'Bij hebben + modaal + infinitief krijg je twee infinitieven: Hij heeft niet kunnen komen (niet "gekund").',
+      'With hebben + modal + infinitive you get two infinitives: Hij heeft niet kunnen komen (not "gekund").',
       {
         type: 'token_sentence',
         tokens: [tok(1, 'Hij'), tok(2, 'heeft', { color: 'emerald' }), tok(3, 'niet', { color: 'rose' }), tok(4, 'kunnen', { color: 'purple' }), tok(5, 'komen.', { color: 'purple' })],
@@ -199,10 +199,10 @@ export const KIT_CLUSTERS: Kit = {
     title: 'Had ik maar...',
     text: 'Ik had gisteren beter moeten opletten. Ik heb mijn sleutels thuis laten liggen en daardoor heb ik niet binnen kunnen komen. Mijn buurvrouw heeft me moeten helpen. Zij heeft de slotenmaker moeten bellen. Ik zou eigenlijk een reservesleutel bij haar hebben moeten achterlaten. Volgende keer zal ik dat zeker doen. Hopelijk heeft de slotenmaker niet te veel gekost.',
     vocab: [
-      { nl: 'opletten', en: 'to pay attention', ar: 'تخد بالك — أُوبْلِتِن' },
-      { nl: 'slotenmaker', en: 'locksmith', ar: 'حداد — سْلُوتِنْمَاكِر', article: 'de' },
-      { nl: 'reservesleutel', en: 'spare key', ar: 'مفتاح احتياطي — رِيزِرْڤِسْلُوتِل', article: 'de' },
-      { nl: 'achterlaten', en: 'to leave behind', ar: 'تسيب — آخْتَرْلَاتِن' },
+      { nl: 'opletten', en: 'to pay attention', ar: 'Sounds like OP-let-un' },
+      { nl: 'slotenmaker', en: 'locksmith', ar: 'Sounds like SLOH-tun-mah-kur', article: 'de' },
+      { nl: 'reservesleutel', en: 'spare key', ar: 'Sounds like ray-ZER-vuh-SLUH-tul (eu = French "u")', article: 'de' },
+      { nl: 'achterlaten', en: 'to leave behind', ar: 'Sounds like AKH-tur-lah-tun (ch = throaty "kh")' },
     ],
     gistQuestion: { question: 'Waarom kon de schrijver niet binnenkomen?', answer: 'Ik heb mijn sleutels thuis laten liggen en daardoor heb ik niet binnen kunnen komen.' },
     checks: [{ before: 'Mijn buurvrouw heeft me', after: 'helpen.', options: ['moeten', 'moet', 'moest'], answer: 'moeten' }],
@@ -216,17 +216,17 @@ export const KIT_CLUSTERS: Kit = {
       { speaker: 'B', text: 'Ik zal het vandaag zeker afmaken.', translation: 'I will definitely finish it today.' },
     ],
     gistQuestion: { question: 'Waarom is het verslag niet klaar?', options: ['De spreker kon het niet afmaken', 'De spreker was ziek', 'De baas vergat het'], answerIndex: 0 },
-    dictation: { audioText: 'Ik heb het niet kunnen afmaken.', hint: 'Cluster: hebben + kunnen + infinitief.', translation: 'I could not finish it.' },
+    dictation: { audioText: 'Ik heb het niet kunnen afmaken.', hint: 'Cluster: hebben + kunnen + infinitive.', translation: 'I could not finish it.' },
   },
   writing: {
-    surgery: { translation: 'I should have said it.', brokenTokens: ['het', 'moeten', 'Ik', 'had', 'zeggen.'], correctOrder: ['Ik', 'had', 'het', 'moeten', 'zeggen.'], hint: 'had + object + moeten + infinitief.' },
+    surgery: { translation: 'I should have said it.', brokenTokens: ['het', 'moeten', 'Ik', 'had', 'zeggen.'], correctOrder: ['Ik', 'had', 'het', 'moeten', 'zeggen.'], hint: 'had + object + moeten + infinitive.' },
     translations: [
-      { promptEn: 'I should have called you.', promptAr: 'كان المفروض أتصل بيك.', answer: 'Ik had je moeten bellen.' },
-      { promptEn: 'He could not come.', promptAr: 'مكانش قدر يجي.', answer: 'Hij heeft niet kunnen komen.' },
+      { promptEn: 'I should have called you.', promptAr: 'I should have called you.', answer: 'Ik had je moeten bellen.' },
+      { promptEn: 'He could not come.', promptAr: 'He couldn\'t come.', answer: 'Hij heeft niet kunnen komen.' },
     ],
     freeWrite: {
       promptEn: 'Write 2 sentences about something you should have done (had moeten).',
-      promptAr: 'اكتب جملتين عن حاجة كان المفروض تعملها (had moeten).',
+      promptAr: 'Write two sentences about something you should have done (had moeten).',
       minSentences: 2,
       sample: 'Ik had mijn huiswerk eerder moeten maken. Ik had ook mijn moeder moeten bellen.',
     },
@@ -238,8 +238,8 @@ export const KIT_CLUSTERS: Kit = {
       { text: 'Ik had je moeten bellen.', translation: 'I should have called you.' },
     ],
     recall: [
-      { scenarioEn: 'Say you should have called.', scenarioAr: 'قول كان المفروض تتصل.', cueNl: 'Ik had je ...', sampleAnswer: 'Ik had je moeten bellen.', keywords: ['had', 'moeten'] },
-      { scenarioEn: 'Say you could not come yesterday.', scenarioAr: 'قول مكانش ينفع تيجي إمبارح.', cueNl: 'Ik heb gisteren niet ...', sampleAnswer: 'Ik heb gisteren niet kunnen komen.', keywords: ['kunnen', 'komen'] },
+      { scenarioEn: 'Say you should have called.', scenarioAr: 'Say you should have called.', cueNl: 'Ik had je ...', sampleAnswer: 'Ik had je moeten bellen.', keywords: ['had', 'moeten'] },
+      { scenarioEn: 'Say you could not come yesterday.', scenarioAr: 'Say you shouldn\'t have come yesterday.', cueNl: 'Ik heb gisteren niet ...', sampleAnswer: 'Ik heb gisteren niet kunnen komen.', keywords: ['kunnen', 'komen'] },
     ],
   },
 };
@@ -249,7 +249,7 @@ export const KIT_CONTRACTIONS: Kit = {
     c(
       'SPREEKTAAL',
       'Kortere woorden in series',
-      'In spreektaal worden woorden korter: het → \'t, er → d\'r, eens → \'s, even → effe. Je hoort ze vaak in Nederlandse series.',
+      'In spoken language, words become shorter: het → \'t, er → d\'r, eens → \'s, even → effe. You hear them often in Dutch series.',
       {
         type: 'contrast_card',
         rows: [
@@ -263,7 +263,7 @@ export const KIT_CONTRACTIONS: Kit = {
     c(
       'BROKJES',
       '\'k heb, \'t, effe, zeg maar',
-      'Leer deze brokjes als één geluid: \'k heb = ik heb, \'t = het, effe = even, zeg maar = als het ware, d\'r = er.',
+      'Learn these chunks as a single sound: \'k heb = ik heb, \'t = het, effe = even, zeg maar = als het ware, d\'r = er.',
       {
         type: 'formula_pills',
         pills: [
@@ -282,10 +282,10 @@ export const KIT_CONTRACTIONS: Kit = {
     title: 'Brugklas: de eerste dag',
     text: 'Hé, ben jij nieuw hier? Ja, ik kom uit Utrecht, maar mijn ouders komen uit Egypte. \'k Heb gehoord dat je uit Egypte komt, toch? Cool, dan snap je vast al wat Nederlands. Een beetje, maar ik moet nog veel leren, zeg maar. Geen zorgen, \'t komt goed. Kom, ik neem je effe mee door de school. M\'n vrienden zijn ook aardig, hoor.',
     vocab: [
-      { nl: 'brugklas', en: 'first year of secondary school', ar: 'أولى إعدادي — بْرُخْكْلَاس', article: 'de' },
-      { nl: 'snappen', en: 'to get / understand (informal)', ar: 'تفهم — سْنَبِن' },
-      { nl: 'zorgen', en: 'worries', ar: 'قلق — زُورْخِن' },
-      { nl: 'ouders', en: 'parents', ar: 'الوالدين — أَوْدِرْس' },
+      { nl: 'brugklas', en: 'first year of secondary school', ar: 'Sounds like BRUKH-klas (g = throaty "kh")', article: 'de' },
+      { nl: 'snappen', en: 'to get / understand (informal)', ar: 'Sounds like SNAP-un' },
+      { nl: 'zorgen', en: 'worries', ar: 'Sounds like ZOR-khun (g = throaty "kh")' },
+      { nl: 'ouders', en: 'parents', ar: 'Sounds like OW-durs' },
     ],
     gistQuestion: { question: 'Waar komen de ouders van de nieuwe leerling vandaan?', answer: 'Ja, ik kom uit Utrecht, maar mijn ouders komen uit Egypte.' },
     checks: [{ before: "Geen zorgen, 't komt", after: '.', options: ['goed', 'effe', 'zeg maar'], answer: 'goed' }],
@@ -300,17 +300,17 @@ export const KIT_CONTRACTIONS: Kit = {
       { speaker: 'A', text: 'Bij mij thuis, zeg maar. Kom je ook?', translation: 'At my place, sort of. Are you coming too?' },
     ],
     gistQuestion: { question: 'Wat is er veranderd?', options: ['De locatie van het feest', 'De tijd van het feest', 'De datum van het feest'], answerIndex: 0 },
-    dictation: { audioText: "Ik heb 't effe gedaan.", hint: 'Korte vormen in spreektaal.', translation: 'I just did it.' },
+    dictation: { audioText: "Ik heb 't effe gedaan.", hint: 'Short forms in spoken language.', translation: 'I just did it.' },
   },
   writing: {
     surgery: { translation: 'I just did it.', brokenTokens: ["'t", 'Ik', 'heb', 'effe', 'gedaan.'], correctOrder: ['Ik', 'heb', "'t", 'effe', 'gedaan.'], hint: "Ik heb + 't + effe + gedaan." },
     translations: [
-      { promptEn: 'I have done it, sort of.', promptAr: 'عملته يعني، كده يعني.', answer: "Ik heb 't gedaan, zeg maar." },
-      { promptEn: 'What do you think of it?', promptAr: 'إيه رأيك فيه؟', answer: "Wat dacht je d'rvan?" },
+      { promptEn: 'I have done it, sort of.', promptAr: 'You know, like that.', answer: "Ik heb 't gedaan, zeg maar." },
+      { promptEn: 'What do you think of it?', promptAr: 'What do you think of it?', answer: "Wat dacht je d'rvan?" },
     ],
     freeWrite: {
       promptEn: "Write 2 short informal chat messages to a classmate (use 't, effe, zeg maar).",
-      promptAr: 'اكتب رسالتين قصار لزميلك بالعامية.',
+      promptAr: 'Write two short messages to your colleague in slang.',
       minSentences: 2,
       sample: "Hé, heb jij 't boek al? Ik heb 't effe nodig, zeg maar.",
     },
@@ -322,8 +322,8 @@ export const KIT_CONTRACTIONS: Kit = {
       { text: "'t Komt goed, zeg maar.", translation: 'It will be fine, you know.' },
     ],
     recall: [
-      { scenarioEn: 'Invite a classmate casually: it is cosy for a bit.', scenarioAr: 'اعزم زميلك بشكل ودي: الجو حلو شوية.', cueNl: "'t Is effe ...", sampleAnswer: "'t Is effe gezellig bij mij thuis.", keywords: ['effe'] },
-      { scenarioEn: 'Ask what someone thinks of it.', scenarioAr: 'اسأل رأيه فيه.', cueNl: 'Wat dacht je ...?', sampleAnswer: "Wat dacht je d'rvan?", keywords: ["d'rvan"] },
+      { scenarioEn: 'Invite a classmate casually: it is cosy for a bit.', scenarioAr: 'Invite your colleague casually: The weather is a bit nice.', cueNl: "'t Is effe ...", sampleAnswer: "'t Is effe gezellig bij mij thuis.", keywords: ['effe'] },
+      { scenarioEn: 'Ask what someone thinks of it.', scenarioAr: 'Ask for his opinion about it.', cueNl: 'Wat dacht je ...?', sampleAnswer: "Wat dacht je d'rvan?", keywords: ["d'rvan"] },
     ],
   },
 };

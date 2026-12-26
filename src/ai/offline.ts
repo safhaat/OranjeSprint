@@ -112,11 +112,11 @@ export function offlineWritingGrade(prompt: string, text: string, sample?: strin
   const tagList = [...tags];
   let feedback: string;
   if (tagList.length) {
-    feedback = `Kijk goed naar: ${tagList.join(', ')}. Vergelijk jouw zin met de correctie.`;
+    feedback = `Look closely at: ${tagList.join(', ')}. Compare your sentence with the correction.`;
   } else if (sample) {
-    feedback = 'Geen duidelijke fout gevonden. Vergelijk je zin met het voorbeeld.';
+    feedback = 'No clear mistake found. Compare your sentence with the example.';
   } else {
-    feedback = 'Geen duidelijke fout gevonden. Blijf oefenen met korte, heldere zinnen.';
+    feedback = 'No clear mistake found. Keep practising short, clear sentences.';
   }
   if (feedback.length > 180) feedback = feedback.slice(0, 177) + '…';
   return {
@@ -144,8 +144,8 @@ export function offlineRoleplayReply(args: OfflineRoleplayArgs): RoleplayReply {
   const openIndex = args.missionDone.findIndex((d) => !d);
   const tipAr =
     openIndex >= 0
-      ? `جرّب تستخدم في ردك: ${args.missions[openIndex].label}`
-      : 'تمام! كمّل الحوار بجملة قصيرة كمان.';
+      ? `Try to use this in your reply: ${args.missions[openIndex].label}`
+      : 'Great! Add another short sentence.';
   return {
     reply: turn.nl,
     translation: turn.en,

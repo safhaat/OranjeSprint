@@ -140,7 +140,8 @@ export async function callLlm(system: string, user: string, json = true): Promis
   throw new Error(errors.length ? errors.join(' | ') : 'Geen API-sleutel ingesteld.');
 }
 
-const cacheId = (day: number) => `day:${day}`;
+// v3: lessons cached before the hint rewrite are rebuilt (pronunciation-only hints).
+const cacheId = (day: number) => `v3:day:${day}`;
 
 /** Load a lesson: cache -> AI (if keys) -> authored/offline fallback. Always resolves. */
 export async function generateLesson(day: number, opts: { force?: boolean } = {}): Promise<LessonResult> {

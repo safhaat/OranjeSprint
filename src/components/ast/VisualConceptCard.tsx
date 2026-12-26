@@ -167,9 +167,6 @@ function WidgetBody({ screen, day, index }: { screen: ConceptScreen; day: number
             </button>
           </div>
           <p className="mt-2 text-center text-xs font-bold text-ink">{w.tipEn ?? cfg.tipEn}</p>
-          <p dir="rtl" className="mt-1 text-center text-sm font-bold text-muted">
-            {w.tipAr ?? cfg.tipAr}
-          </p>
           <p className="mt-1 text-center text-[11px] font-extrabold uppercase tracking-wide text-muted">{cfg.examples}</p>
         </div>
       );
@@ -245,15 +242,10 @@ export function VisualConceptCard({ screen, day, index, api, onDone, doneLabel =
         </div>
         <h2 className="mt-1.5 text-2xl font-black leading-tight text-ink">{screen.headline}</h2>
         <p className="mt-1 text-[15px] font-bold leading-snug text-ink/90">{screen.ruleMicroText}</p>
-        {screen.ruleEnHint && (
+        {screen.ruleEnHint && screen.ruleEnHint.trim() !== screen.ruleMicroText.trim() && (
           <p className="mt-1.5 inline-flex items-start gap-1.5 rounded-lg bg-sky-50 px-2 py-1 text-xs font-bold text-sky-800 dark:bg-sky-500/15 dark:text-sky-200">
             <span className="rounded bg-brandSky px-1 text-[10px] font-black text-white">EN</span>
             {screen.ruleEnHint}
-          </p>
-        )}
-        {screen.ruleArHint && (
-          <p dir="rtl" className="mt-1.5 block rounded-lg bg-amber-50 px-2 py-1 text-right text-sm font-bold text-amber-900 dark:bg-amber-500/15 dark:text-amber-100">
-            {screen.ruleArHint}
           </p>
         )}
         <div className="mt-4">
@@ -262,7 +254,7 @@ export function VisualConceptCard({ screen, day, index, api, onDone, doneLabel =
       </div>
 
       {check ? (
-        <div className="rounded-3xl border-2 border-line bg-surface p-4">
+        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08, duration: 0.25 }} className="rounded-3xl border-2 border-line bg-surface p-4">
           <p className="text-sm font-black text-ink">{check.question}</p>
           <div className="mt-3 space-y-2">
             {check.options.map((opt, i) => (
@@ -278,7 +270,7 @@ export function VisualConceptCard({ screen, day, index, api, onDone, doneLabel =
               </WordTile3D>
             ))}
           </div>
-        </div>
+        </motion.div>
       ) : (
         <ChunkyButton full size="lg" color="green" onClick={onDone}>
           {doneLabel}

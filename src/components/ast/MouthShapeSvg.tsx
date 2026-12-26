@@ -8,7 +8,6 @@ interface MouthConfig {
   tongueRx: number;
   tongueRy: number;
   tipEn: string;
-  tipAr: string;
   examples: string;
   color: string;
 }
@@ -22,7 +21,6 @@ export const MOUTH_CONFIG: Record<Phoneme, MouthConfig> = {
     tongueRx: 22,
     tongueRy: 9,
     tipEn: 'Round your lips as if for a kiss; glide from "uh" to "y" (huis, muis).',
-    tipAr: 'اضم شفتيك كأنك بتبوس، وطلع الصوت بين الآي والآو: هَايْس.',
     examples: 'huis · muis · tuin · duur',
     color: '#CE82FF',
   },
@@ -34,7 +32,6 @@ export const MOUTH_CONFIG: Record<Phoneme, MouthConfig> = {
     tongueRx: 21,
     tongueRy: 11,
     tipEn: 'Lips rounded like French "tu" — tongue in the middle (deur, neus, reus).',
-    tipAr: 'ضم الشفتين زي "إيو" الفرنساوي، واللسان في النص: دُور.',
     examples: 'deur · neus · reus · leuk',
     color: '#1CB0F6',
   },
@@ -46,7 +43,6 @@ export const MOUTH_CONFIG: Record<Phoneme, MouthConfig> = {
     tongueRx: 20,
     tongueRy: 8,
     tipEn: 'Tightest lips, high front tongue — like German "über" (uur, muur, duur).',
-    tipAr: 'ضم الشفتين أكتر وقل "إي" في نفس الوقت: أُور (uu).',
     examples: 'uur · muur · duur · vuur',
     color: '#58CC02',
   },
@@ -58,7 +54,6 @@ export const MOUTH_CONFIG: Record<Phoneme, MouthConfig> = {
     tongueRx: 23,
     tongueRy: 12,
     tipEn: 'Lips rounded but a bit more open — like "oo" in English "boot" (boek, brood).',
-    tipAr: 'ضم الشفتين وافتحهم شوية زي "أُو" في boot: بُوك.',
     examples: 'boek · brood · school · voet',
     color: '#FF9600',
   },

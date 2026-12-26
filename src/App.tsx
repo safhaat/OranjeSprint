@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { BarChart3, Flame, Gamepad2, Map, Mic, Moon, Sun } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
+import { BarChart3, Flame, Gamepad2, Map, Mic, Zap } from 'lucide-react';
 import { useApp, effectiveStreak } from './state/AppContext';
 import { feedback } from './engines/feedback';
 import { HomePath } from './pages/HomePath';
@@ -19,10 +20,10 @@ const TABS: { id: Tab; label: string; icon: typeof Map }[] = [
 
 function BrandMark() {
   return (
-    <svg viewBox="0 0 64 64" className="h-9 w-9 shrink-0" aria-hidden="true">
+    <svg viewBox="0 0 64 64" className="h-10 w-10 shrink-0 drop-shadow-[0_3px_0_rgba(204,120,0,0.55)]" aria-hidden="true">
       <defs>
         <linearGradient id="os-bg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#FFAA14" />
+          <stop offset="0" stopColor="#FFB82E" />
           <stop offset="1" stopColor="#FF7800" />
         </linearGradient>
       </defs>
@@ -41,10 +42,11 @@ function BrandMark() {
 }
 
 export default function App() {
-  const { settings, toggleTheme, stats, refresh } = useApp();
+  const { stats, profile, refresh } = useApp();
   const [tab, setTab] = useState<Tab>('home');
   const [session, setSession] = useState<{ day: number; mode: 'full' | 'rescue' } | null>(null);
   const streak = effectiveStreak(stats);
+  const pathPct = Math.min(100, Math.round((profile.completedDays / 90) * 100));
 
   const startSession = (day: number, mode: 'full' | 'rescue') => {
     feedback.unlock();
@@ -60,43 +62,71 @@ export default function App() {
   return (
     <div className="min-h-full bg-page text-ink">
       {/* App header */}
-      <header className="safe-top glass sticky top-0 z-40 border-b-2 border-line">
-        <div className="mx-auto flex h-14 w-full max-w-md items-center justify-between gap-2 px-4">
-          <button type="button" onClick={() => switchTab('home')} className="flex items-center gap-2">
-            <BrandMark />
-            <span className="text-left leading-tight">
-              <span className="block text-base font-black tracking-tight text-ink">OranjeSprint</span>
-              <span className="block text-[10px] font-extrabold uppercase tracking-wider text-muted">Nederlands • 90 dagen</span>
-            </span>
-          </button>
-          <div className="flex items-center gap-1.5">
-            <span className="inline-flex items-center gap-1 rounded-full border-2 border-orange-300 bg-orange-50 px-2 py-1 text-xs font-black text-brandOrange dark:border-orange-500/40 dark:bg-orange-500/15">
-              <Flame size={13} className="fill-brandOrange text-brandOrange" />
-              {streak}
-            </span>
-            <span className="inline-flex items-center gap-1 rounded-full border-2 border-line bg-surface px-2 py-1 text-xs font-black text-ink">
-              {stats.xp} XP
-            </span>
-            <button
-              type="button"
-              onClick={() => {
-                feedback.tap();
-                toggleTheme();
-              }}
-              aria-label={settings.theme === 'dark' ? 'Schakel naar licht thema' : 'Schakel naar donker thema'}
-              className="flex h-9 w-9 items-center justify-center rounded-xl border-2 border-line bg-surface text-muted active:translate-y-[1px]"
-            >
-              {settings.theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+      <header className="safe-top sticky top-0 z-40">
+        <div className="glass relative overflow-hidden border-b-2 border-line">
+          <div className="pointer-events-none absolute inset-x-0 -top-20 h-28 bg-gradient-to-b from-brandOrange/25 to-transparent" />
+          <div className="relative mx-auto flex h-16 w-full max-w-md items-center justify-between gap-2 px-4">
+            <button type="button" onClick={() => switchTab('home')} className="flex items-center gap-2.5 transition-transform active:scale-[0.98]">
+              <BrandMark />
+              <span className="text-left leading-tight">
+                <span className="block text-[18px] font-black tracking-tight text-ink">
+                  Oranje<span className="text-brandOrange">Sprint</span>
+                </span>
+                <span className="mt-0.5 block text-[10px] font-extrabold uppercase tracking-[0.16em] text-muted">Nederlands • 90 dagen</span>
+              </span>
             </button>
+            <div className="flex items-center gap-1.5">
+              <motion.span
+                key={`streak-${streak}`}
+                initial={{ scale: 0.8 }}
+                animate={{ scale: 1 }}
+                transition={{ type: 'spring', stiffness: 520, damping: 16 }}
+                className="inline-flex items-center gap-1 rounded-full border-2 border-orange-300 bg-orange-50 px-2.5 py-1 text-xs font-black text-brandOrange shadow-sm dark:border-orange-500/40 dark:bg-orange-500/15"
+              >
+                <Flame size={13} className="fill-brandOrange text-brandOrange" />
+                {streak}
+              </motion.span>
+              <motion.span
+                key={`xp-${stats.xp}`}
+                initial={{ scale: 0.8 }}
+                animate={{ scale: 1 }}
+                transition={{ type: 'spring', stiffness: 520, damping: 16 }}
+                className="inline-flex items-center gap-1 rounded-full border-2 border-line bg-surface px-2.5 py-1 text-xs font-black text-ink shadow-sm"
+              >
+                <Zap size={12} className="fill-brandOrange text-brandOrange" />
+                {stats.xp} XP
+              </motion.span>
+            </div>
+          </div>
+          {/* Path progress */}
+          <div className="relative mx-auto w-full max-w-md px-4 pb-2">
+            <div className="h-1.5 overflow-hidden rounded-full bg-surface2" title={`${profile.completedDays}/90 dagen`}>
+              <motion.div
+                className="h-full rounded-full bg-gradient-to-r from-brandOrange via-amber-400 to-duolingo"
+                initial={false}
+                animate={{ width: `${pathPct}%` }}
+                transition={{ type: 'spring', stiffness: 140, damping: 24 }}
+              />
+            </div>
           </div>
         </div>
       </header>
 
       <main>
-        {tab === 'home' && <HomePath onStart={startSession} />}
-        {tab === 'arcade' && <Arcade />}
-        {tab === 'speak' && <SpeakSandbox />}
-        {tab === 'insights' && <Insights />}
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={tab}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
+          >
+            {tab === 'home' && <HomePath onStart={startSession} />}
+            {tab === 'arcade' && <Arcade />}
+            {tab === 'speak' && <SpeakSandbox />}
+            {tab === 'insights' && <Insights />}
+          </motion.div>
+        </AnimatePresence>
       </main>
 
       {/* Bottom navigation */}
@@ -113,10 +143,21 @@ export default function App() {
                   feedback.tap();
                   switchTab(t.id);
                 }}
-                className={`flex flex-col items-center gap-0.5 rounded-2xl px-2 py-1.5 transition-colors ${active ? 'bg-sky-100 text-brandSky dark:bg-sky-500/20' : 'text-muted'}`}
+                className="relative flex flex-col items-center gap-0.5 rounded-2xl px-2 py-1.5"
               >
-                <Icon size={22} strokeWidth={active ? 3 : 2.4} />
-                <span className="text-[10px] font-black uppercase tracking-wide">{t.label}</span>
+                {active && (
+                  <motion.span
+                    layoutId="nav-active"
+                    className="absolute inset-0 rounded-2xl bg-sky-100 dark:bg-sky-500/20"
+                    transition={{ type: 'spring', stiffness: 520, damping: 36 }}
+                  />
+                )}
+                <span className={`relative flex flex-col items-center gap-0.5 transition-colors ${active ? 'text-brandSky' : 'text-muted'}`}>
+                  <motion.span animate={active ? { scale: 1.12, y: -2 } : { scale: 1, y: 0 }} transition={{ type: 'spring', stiffness: 500, damping: 20 }}>
+                    <Icon size={22} strokeWidth={active ? 3 : 2.4} />
+                  </motion.span>
+                  <span className="text-[10px] font-black uppercase tracking-wide">{t.label}</span>
+                </span>
               </button>
             );
           })}

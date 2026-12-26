@@ -39,7 +39,7 @@ export function SpotlightStage({ lesson, day, api, onComplete }: SpotlightStageP
       </div>
       <div className="flex gap-1.5">
         {concepts.map((_, i) => (
-          <div key={i} className={`h-1.5 flex-1 rounded-full ${i < idx ? 'bg-duolingo' : i === idx ? 'bg-brandPurple' : 'bg-surface2'}`} />
+          <div key={i} className={`h-1.5 flex-1 rounded-full transition-all duration-300 ${i < idx ? 'bg-duolingo' : i === idx ? 'scale-y-125 bg-brandPurple' : 'bg-surface2'}`} />
         ))}
       </div>
       <VisualConceptCard

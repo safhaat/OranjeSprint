@@ -3,6 +3,7 @@ import { Volume2, X } from 'lucide-react';
 import type { ArcSpec, Token, TokenColor } from '../../types';
 import { speakWord, speakDutch } from '../../ai/speech';
 import { SvgArcOverlay } from './SvgArcOverlay';
+import { englishHint } from '../../utils/text';
 
 const COLOR_CLASS: Record<TokenColor, string> = {
   blue: 'tok-blue',
@@ -18,11 +19,11 @@ const COLOR_CLASS: Record<TokenColor, string> = {
 export const TOKEN_LEGEND: { color: TokenColor; label: string }[] = [
   { color: 'blue', label: 'de' },
   { color: 'orange', label: 'het' },
-  { color: 'emerald', label: 'V2-werkwoord' },
-  { color: 'purple', label: 'scheidbaar / cluster' },
-  { color: 'rose', label: 'bijzin' },
-  { color: 'teal', label: 'partikel / er' },
-  { color: 'sky', label: 'signaalwoord' },
+  { color: 'emerald', label: 'V2 verb' },
+  { color: 'purple', label: 'separable / cluster' },
+  { color: 'rose', label: 'subordinate clause' },
+  { color: 'teal', label: 'particle / er' },
+  { color: 'sky', label: 'linking word' },
 ];
 
 export function TokenLegend({ compact = false }: { compact?: boolean }) {
@@ -122,11 +123,7 @@ export function InteractiveSentence({
                 {selectedToken.text}
               </p>
               {selectedToken.en && <p className="text-xs font-bold text-muted">EN: {selectedToken.en}</p>}
-              {selectedToken.ar && (
-                <p dir="rtl" className="text-xs font-bold text-muted">
-                  {selectedToken.ar}
-                </p>
-              )}
+              {englishHint(selectedToken.ar) && <p className="text-xs font-bold text-muted">{englishHint(selectedToken.ar)}</p>}
               {selectedToken.hint && <p className="text-xs font-bold text-muted">{selectedToken.hint}</p>}
             </div>
             <button type="button" aria-label="Sluiten" onClick={() => setSelected(null)} className="rounded-full p-1 text-muted hover:bg-line">
@@ -137,7 +134,7 @@ export function InteractiveSentence({
 
         {(translation || showSpeaker) && (
           <div className="mt-1 flex items-center justify-between gap-2 border-t-2 border-dashed border-line pb-2 pt-2">
-            <p className="min-w-0 flex-1 text-xs font-bold text-muted">{translation ?? 'Tik op een woord voor uitleg en audio.'}</p>
+            <p className="min-w-0 flex-1 text-xs font-bold text-muted">{translation ?? 'Tap a word for the meaning and audio.'}</p>
             {showSpeaker && (
               <button
                 type="button"

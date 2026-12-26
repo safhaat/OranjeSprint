@@ -23,7 +23,7 @@ export interface Lemma {
   id: string;
   nl: string;
   en: string;
-  /** Egyptian Arabic meaning + phonetic memory hook */
+  /** English hint + phonetic memory hook */
   ar: string;
   article?: Article | null;
   pos: Pos;

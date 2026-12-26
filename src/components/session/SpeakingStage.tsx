@@ -21,7 +21,7 @@ interface Bubble {
   role: 'user' | 'assistant';
   nl: string;
   en?: string;
-  tipAr?: string;
+  tipEn?: string;
 }
 
 function missionHit(keywords: string[], raw: string): boolean {
@@ -92,7 +92,7 @@ function BossChat({ lesson, day, api, onComplete }: SpeakingStageProps) {
         fallbackTurns: boss.turns,
       });
       setBubbles((b) => {
-        const next = [...b, { role: 'assistant' as const, nl: reply.reply, en: reply.translation, tipAr: reply.tipAr }];
+        const next = [...b, { role: 'assistant' as const, nl: reply.reply, en: reply.translation, tipEn: reply.tipEn ?? reply.tipAr }];
         setOpenEn((o) => ({ ...o, [next.length - 1]: false }));
         return next;
       });
@@ -194,9 +194,9 @@ function BossChat({ lesson, day, api, onComplete }: SpeakingStageProps) {
                 </div>
                 <p className="mt-1 text-[15px] font-bold leading-snug text-ink">{b.nl}</p>
                 {b.en && openEn[i] && <p className="mt-1 text-xs font-bold text-muted">{b.en}</p>}
-                {b.tipAr && (
-                  <p dir="rtl" className="mt-1.5 rounded-lg bg-amber-50 px-2 py-1 text-right text-xs font-bold text-amber-900 dark:bg-amber-500/15 dark:text-amber-100">
-                    💡 {b.tipAr}
+                {b.tipEn && (
+                  <p className="mt-1.5 rounded-lg bg-amber-50 px-2 py-1 text-xs font-bold text-amber-900 dark:bg-amber-500/15 dark:text-amber-100">
+                    {b.tipEn}
                   </p>
                 )}
               </div>
@@ -369,9 +369,6 @@ export function SpeakingStage({ lesson, day, api, onComplete }: SpeakingStagePro
             <Target size={12} /> Scenario
           </span>
           <p className="mt-3 text-xl font-black leading-snug text-ink">{rc.scenarioEn}</p>
-          <p dir="rtl" className="mt-2 text-right text-sm font-bold text-muted">
-            {rc.scenarioAr}
-          </p>
           <div className="mt-4">
             <ChunkyButton
               full

@@ -341,7 +341,7 @@ export function Insights() {
           <Server size={17} className="text-brandPurple" /> Audio & uitspraak
         </h2>
         <p className="mt-1 text-[11px] font-bold text-muted">
-          Alle Nederlandse tekst wordt uitgesproken met Google Gemini TTS ({DEFAULT_TTS_MODEL}, stemmen {TTS_VOICES.A} en {TTS_VOICES.B}). Elke clip wordt één keer gemaakt en daarna lokaal bewaard.
+          Elke Nederlandse uitspraak gaat eerst via Google Gemini TTS ({DEFAULT_TTS_MODEL}, stemmen {TTS_VOICES.A} en {TTS_VOICES.B}) met je sleutel. Elke clip wordt één keer gemaakt en daarna lokaal bewaard.
         </p>
 
         <div className="mt-3 grid grid-cols-3 gap-2 text-center">
@@ -360,7 +360,7 @@ export function Insights() {
         </div>
 
         <div className="mt-3 flex items-center justify-between gap-2">
-          <p className="text-[10px] font-bold text-muted">Lukt Gemini TTS niet? Dan gebruikt de app de stem van je browser.</p>
+          <p className="text-[10px] font-bold text-muted">De app gebruikt eerst Gemini TTS met je sleutel. Bij een netwerk- of quotafout probeert hij een tweede Gemini TTS-model en daarna opnieuw. De browserstem is alleen de laatste terugvaloptie.</p>
           <button type="button" onClick={() => void wipeAudio()} disabled={audioStats.count === 0} className="inline-flex shrink-0 items-center gap-1 text-[11px] font-bold text-muted underline disabled:opacity-40">
             <Trash2 size={12} /> Wis audio-cache
           </button>
@@ -373,7 +373,7 @@ export function Insights() {
             <br />
             2. Run op je pc: <code className="rounded bg-surface px-1">python pc-helper/sync.py --request oranje-request-dag{startDay}.json</code>.
             <br />
-            3. Importeer <span className="font-black text-ink">oranje-pack.json</span> hieronder. De app gebruikt die clips dan vóór Gemini TTS.
+            3. Importeer <span className="font-black text-ink">oranje-pack.json</span> hieronder. De app gebruikt die clips alleen als Gemini TTS niet werkt.
           </p>
           <div className="mt-2 grid grid-cols-2 gap-2">
             <ChunkyButton size="sm" color="purple" icon={<Download size={14} />} disabled={packBusy} onClick={() => void makeRequest()}>

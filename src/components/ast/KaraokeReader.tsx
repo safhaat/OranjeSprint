@@ -3,6 +3,7 @@ import { Ear, Eye, EyeOff, Pause, Play, RotateCcw, Volume2, X } from 'lucide-rea
 import type { ReadingVocab } from '../../types';
 import { speakDutch, speakWord, cancelSpeech } from '../../ai/speech';
 import { LEMMA_BY_ID } from '../../curriculum/seedLemmas';
+import { englishHint } from '../../utils/text';
 
 export interface KaraokeLine {
   speaker?: string;
@@ -69,12 +70,17 @@ export function KaraokeReader({ lines, vocab = [], blindDefault = false, allowBl
         done = true;
         resolve();
       };
-      // safety timeout in case speech events never fire
-      const safety = setTimeout(finish, Math.max(4000, text.length * 110));
+      // Safety timeout in case speech events never fire. Long while the first Gemini clip is loading.
+      let safety = setTimeout(finish, 30000);
+      const resetSafety = (ms: number) => {
+        clearTimeout(safety);
+        safety = setTimeout(finish, ms);
+      };
       void speakDutch(text, {
         rate: rateRef.current,
         audioKey: key,
         voice,
+        onStart: () => resetSafety(Math.max(6000, text.length * 140)),
         onWord: (i) => {
           if (run === runRef.current) setActiveWord(i);
         },
@@ -218,11 +224,7 @@ export function KaraokeReader({ lines, vocab = [], blindDefault = false, allowBl
               {popover.word}
             </p>
             {popover.en && <p className="text-xs font-bold text-ink/80">EN: {popover.en}</p>}
-            {popover.ar && (
-              <p dir="rtl" className="text-xs font-bold text-ink/80">
-                {popover.ar}
-              </p>
-            )}
+            {englishHint(popover.ar) && <p className="text-xs font-bold text-ink/70">{englishHint(popover.ar)}</p>}
             {!popover.en && !popover.ar && <p className="text-xs font-bold text-muted">Nog geen vertaling in de woordlijst. Tik en luister goed.</p>}
           </div>
           <button type="button" aria-label="Sluiten" onClick={() => setPopover(null)} className="rounded-full p-1 text-muted hover:bg-line">
@@ -283,16 +285,14 @@ export function KaraokeReader({ lines, vocab = [], blindDefault = false, allowBl
                         key={wi}
                         type="button"
                         onClick={() => tapWord(w, li, wi)}
-                        className={`rounded-md px-0.5 transition-colors ${on ? 'bg-yellow-300 text-[#1f2a2e] shadow-sm' : 'hover:bg-line'}`}
+                        className={`rounded-md px-0.5 transition-all duration-150 ${on ? 'scale-110 bg-yellow-300 text-[#1f2a2e] shadow-sm' : 'hover:bg-line'}`}
                       >
                         {w}
                       </button>
                     );
                   })}
                 </p>
-                {(showTranslation || (line.translation && !isActive && false)) && line.translation && (
-                  <p className="mt-1 text-xs font-bold text-muted">{line.translation}</p>
-                )}
+                {showTranslation && line.translation && <p className="mt-1 text-xs font-bold text-muted">{line.translation}</p>}
               </div>
             );
           })}

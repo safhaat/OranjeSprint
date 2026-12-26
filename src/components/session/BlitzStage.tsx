@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { Eye, Headphones, Layers, RotateCcw, Volume2 } from 'lucide-react';
 import { buildBlitzQueue, gradeCard, Rating, ratingFromLabel } from '../../engines/fsrsEngine';
 import { cancelSpeech, speakDutch } from '../../ai/speech';
 import type { FSRSCardRow, LessonAst } from '../../types';
 import type { SessionApi } from './types';
+import { englishHint } from '../../utils/text';
 import { ChunkyButton } from '../ui/ChunkyButton';
 import { WordTile3D } from '../ui/WordTile3D';
 
@@ -130,13 +132,9 @@ export function BlitzStage({ day, rescue = false, lesson, api, onComplete }: Bli
     setBusy(true);
     try {
       if (label === 'again') {
+        // The answer was already revealed. Do not show a wrong-answer drawer again: just schedule it for later.
         await gradeCard(row, Rating.Again);
         const requeue = item.tries < 2 ? { row, tries: item.tries + 1 } : undefined;
-        await api.wrong({
-          title: 'Bijna!',
-          message: requeue ? 'Deze kaart komt straks terug.' : 'Deze kaart komt morgen terug.',
-          correction: `${row.front} = ${row.back}${row.ar ? ' — ' + row.ar : ''}`,
-        });
         setBusy(false);
         next(requeue);
       } else {
@@ -188,7 +186,13 @@ export function BlitzStage({ day, rescue = false, lesson, api, onComplete }: Bli
         </span>
       </div>
 
-      <div className="rounded-3xl border-2 border-line bg-surface p-5 text-center">
+      <motion.div
+        key={row.id}
+        initial={{ opacity: 0, y: 14, scale: 0.98 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ type: 'spring', stiffness: 320, damping: 26 }}
+        className="rounded-3xl border-2 border-line bg-surface p-5 text-center"
+      >
         <div className="flex items-center justify-center gap-2">
           <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wider ${row.kind === 'error' ? 'bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-200' : row.kind === 'phrase' ? 'bg-purple-100 text-purple-700 dark:bg-purple-500/20 dark:text-purple-200' : 'bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-200'}`}>
             {KIND_LABEL[row.kind] ?? 'WOORD'}
@@ -229,7 +233,7 @@ export function BlitzStage({ day, rescue = false, lesson, api, onComplete }: Bli
               type="button"
               disabled={busy || !textVisible}
               onClick={() => void answerArticle('de')}
-              className={`press3d rounded-2xl border-2 border-brandSkyDark px-4 py-4 text-2xl font-black text-white disabled:opacity-60 ${wrongPick === 'de' ? '!bg-rose-400 !border-rose-600' : 'bg-brandSky'}`}
+              className={`press3d rounded-2xl border-2 border-brandSkyDark px-4 py-4 text-2xl font-black text-white disabled:opacity-60 ${wrongPick === 'de' ? 'animate-shake !border-rose-600 !bg-rose-400' : 'bg-brandSky'}`}
             >
               DE
             </button>
@@ -237,7 +241,7 @@ export function BlitzStage({ day, rescue = false, lesson, api, onComplete }: Bli
               type="button"
               disabled={busy || !textVisible}
               onClick={() => void answerArticle('het')}
-              className={`press3d rounded-2xl border-2 border-brandOrangeDark px-4 py-4 text-2xl font-black text-white disabled:opacity-60 ${wrongPick === 'het' ? '!bg-rose-400 !border-rose-600' : 'bg-brandOrange'}`}
+              className={`press3d rounded-2xl border-2 border-brandOrangeDark px-4 py-4 text-2xl font-black text-white disabled:opacity-60 ${wrongPick === 'het' ? 'animate-shake !border-rose-600 !bg-rose-400' : 'bg-brandOrange'}`}
             >
               HET
             </button>
@@ -257,19 +261,24 @@ export function BlitzStage({ day, rescue = false, lesson, api, onComplete }: Bli
           </div>
         )}
 
-        {!articleCard && phase === 'reveal' && (
-          <div className="mt-4">
-            <div className="rounded-2xl border-2 border-emerald-300 bg-emerald-50 px-3 py-3 text-left dark:border-emerald-500/40 dark:bg-emerald-500/10">
-              <p className="text-lg font-black text-ink">{row.kind === 'word' && row.article ? `${row.article} ` : ''}{row.kind === 'word' ? '' : ''}{row.front} → <span className="text-emerald-700 dark:text-emerald-200">{row.kind === 'error' ? row.back : row.back}</span></p>
-              {row.ar && (
-                <p dir="rtl" className="mt-1 text-right text-sm font-bold text-ink/80">
-                  {row.ar}
-                </p>
-              )}
-              {row.example && <p className="mt-1 text-xs font-bold text-muted">{row.example}</p>}
-            </div>
-            <p className="mt-3 text-[11px] font-black uppercase tracking-wide text-muted">Hoe goed wist je het?</p>
-            <div className="mt-1.5 grid grid-cols-4 gap-1.5">
+        <AnimatePresence initial={false}>
+          {!articleCard && phase === 'reveal' && (
+            <motion.div
+              key="reveal"
+              initial={{ opacity: 0, y: 10, rotateX: -12 }}
+              animate={{ opacity: 1, y: 0, rotateX: 0 }}
+              exit={{ opacity: 0, y: 8 }}
+              transition={{ duration: 0.22, ease: 'easeOut' }}
+              style={{ transformPerspective: 800 }}
+              className="mt-4"
+            >
+              <div className="rounded-2xl border-2 border-emerald-300 bg-emerald-50 px-3 py-3 text-left dark:border-emerald-500/40 dark:bg-emerald-500/10">
+                <p className="text-lg font-black text-ink">{row.kind === 'word' && row.article ? `${row.article} ` : ''}{row.front} → <span className="text-emerald-700 dark:text-emerald-200">{row.back}</span></p>
+                {englishHint(row.ar) && <p className="mt-1 text-xs font-bold text-ink/70">{englishHint(row.ar)}</p>}
+                {row.example && <p className="mt-1 text-xs font-bold text-muted">{row.example}</p>}
+              </div>
+              <p className="mt-3 text-[11px] font-black uppercase tracking-wide text-muted">Hoe goed wist je het?</p>
+              <div className="mt-1.5 grid grid-cols-4 gap-1.5">
               <WordTile3D state="wrong" size="sm" disabled={busy} onClick={() => void rateCard('again')} className="!flex-col !py-2 !text-xs">
                 <RotateCcw size={14} />
                 Opnieuw
@@ -283,10 +292,11 @@ export function BlitzStage({ day, rescue = false, lesson, api, onComplete }: Bli
               <WordTile3D state="selected" size="sm" disabled={busy} onClick={() => void rateCard('easy')} className="!flex-col !py-2 !text-xs">
                 Makkelijk
               </WordTile3D>
-            </div>
-          </div>
-        )}
-      </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.div>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 // Anti-Wall-of-Text Zod validator: enforces <= 180 chars prose and a visual widget per concept.
 import { z } from 'zod';
 import type { ConceptScreen, LessonAst, Token, VisualWidget, WritingGrade, RoleplayReply } from '../types';
+import { hasArabic } from '../utils/text';
 
 export const MAX_PROSE = 180;
 
@@ -230,7 +231,7 @@ function sanitizeTokens(tokens: Token[]): Token[] {
     text: t.text,
     hint: t.hint ? clampShort(t.hint, 80) : undefined,
     en: t.en ? clampShort(t.en, 60) : undefined,
-    ar: t.ar ? clampShort(t.ar, 60) : undefined,
+    ar: t.ar && !hasArabic(t.ar) ? clampShort(t.ar, 60) : undefined,
   }));
 }
 
@@ -250,7 +251,11 @@ function sanitizeWidget(w: VisualWidget): VisualWidget {
     case 'formula_pills':
       return { ...w, note: w.note ? clampProse(w.note) : undefined, exampleEn: w.exampleEn ? clampShort(w.exampleEn, 140) : undefined };
     case 'mouth_shape':
-      return { ...w, tipEn: w.tipEn ? clampProse(w.tipEn) : undefined, tipAr: w.tipAr ? clampShort(w.tipAr, 160) : undefined };
+      return {
+        ...w,
+        tipEn: w.tipEn && !hasArabic(w.tipEn) ? clampProse(w.tipEn) : undefined,
+        tipAr: w.tipAr && !hasArabic(w.tipAr) ? clampShort(w.tipAr, 160) : undefined,
+      };
     case 'minimal_pairs':
       return w;
     case 'token_sentence':
@@ -269,7 +274,7 @@ export function sanitizeConcept(c: ConceptScreen): ConceptScreen {
     headline: clampShort(c.headline, 80),
     ruleMicroText: clampProse(c.ruleMicroText),
     ruleEnHint: c.ruleEnHint ? clampShort(c.ruleEnHint, 150) : undefined,
-    ruleArHint: c.ruleArHint ? clampShort(c.ruleArHint, 150) : undefined,
+    ruleArHint: c.ruleArHint && !hasArabic(c.ruleArHint) ? clampShort(c.ruleArHint, 150) : undefined,
     visualWidget: widget,
     check: c.check
       ? {
@@ -299,6 +304,7 @@ export function sanitizeLesson(lesson: LessonAst): LessonAst {
     reading: {
       ...lesson.reading,
       title: clampShort(lesson.reading.title, 80),
+      vocab: lesson.reading.vocab.map((v) => ({ ...v, ar: v.ar && !hasArabic(v.ar) ? clampShort(v.ar, 160) : undefined })),
       checks: lesson.reading.checks.map((ch) => {
         const idx = ch.options.indexOf(ch.answer);
         const options = ch.options.slice(0, 4);
@@ -320,12 +326,16 @@ export function sanitizeLesson(lesson: LessonAst): LessonAst {
         // ensure the broken tokens are a real permutation when possible
         brokenTokens: lesson.writing.surgery.brokenTokens.length >= 2 ? lesson.writing.surgery.brokenTokens : lesson.writing.surgery.correctOrder,
       },
-      translations: lesson.writing.translations.map((t) => ({ ...t, promptAr: clampShort(t.promptAr ?? '', 160) })),
-      freeWrite: { ...lesson.writing.freeWrite, promptAr: clampShort(lesson.writing.freeWrite.promptAr ?? '', 160), minSentences: Math.max(1, Math.min(5, Math.round(lesson.writing.freeWrite.minSentences || 2))) },
+      translations: lesson.writing.translations.map((t) => ({ ...t, promptAr: hasArabic(t.promptAr) ? '' : clampShort(t.promptAr ?? '', 160) })),
+      freeWrite: {
+        ...lesson.writing.freeWrite,
+        promptAr: hasArabic(lesson.writing.freeWrite.promptAr) ? '' : clampShort(lesson.writing.freeWrite.promptAr ?? '', 160),
+        minSentences: Math.max(1, Math.min(5, Math.round(lesson.writing.freeWrite.minSentences || 2))),
+      },
     },
     speaking: {
       ...lesson.speaking,
-      recall: lesson.speaking.recall.map((r) => ({ ...r, scenarioAr: clampShort(r.scenarioAr ?? '', 160) })),
+      recall: lesson.speaking.recall.map((r) => ({ ...r, scenarioAr: hasArabic(r.scenarioAr) ? '' : clampShort(r.scenarioAr ?? '', 160) })),
       boss: {
         ...lesson.speaking.boss,
         mission: lesson.speaking.boss.mission.slice(0, 3),
@@ -365,7 +375,7 @@ export function validateRoleplay(raw: unknown): RoleplayReply {
   return {
     reply: p.reply,
     translation: p.translation ?? '',
-    tipAr: p.tipAr ? clampShort(p.tipAr, 160) : undefined,
+    tipAr: p.tipAr && !hasArabic(p.tipAr) ? clampShort(p.tipAr, 160) : undefined,
     tipEn: p.tipEn ? clampShort(p.tipEn, 160) : undefined,
   };
 }

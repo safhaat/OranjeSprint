@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { Flame, Heart, ShieldCheck, Sparkles, Trophy, Volume2, X } from 'lucide-react';
 import { getDay } from '../curriculum/curriculum90';
 import { generateLesson, type LessonSource } from '../ai/providers';
@@ -61,7 +61,7 @@ function MiniDialogue({ lesson, day, api, onComplete }: { lesson: LessonAst; day
     for (let i = 0; i < lines.length; i++) {
       await new Promise<void>((resolve) => {
         void speakDutch(lines[i].text, { audioKey: audioKey.listen(day, i), rate: 0.88, voice: lines[i].speaker === 'B' ? 'B' : 'A', onEnd: resolve });
-        window.setTimeout(resolve, Math.max(10000, lines[i].text.length * 150));
+        window.setTimeout(resolve, Math.max(25000, lines[i].text.length * 200 + 8000));
       });
     }
     setPlaying(false);
@@ -320,7 +320,7 @@ export function DailySession({ day, mode, onExit }: DailySessionProps) {
               </>
             )}
 
-            <div className="mt-5 grid grid-cols-3 gap-2">
+            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.18, duration: 0.3 }} className="mt-5 grid grid-cols-3 gap-2">
               <div className="rounded-2xl border-2 border-line bg-surface2 px-2 py-3">
                 <p className="text-xl font-black text-brandOrange">+{victory.XP}</p>
                 <p className="text-[10px] font-black uppercase tracking-wide text-muted">XP</p>
@@ -333,7 +333,7 @@ export function DailySession({ day, mode, onExit }: DailySessionProps) {
                 <p className="text-xl font-black text-brandSky">{formatNumber(victory.known)}</p>
                 <p className="text-[10px] font-black uppercase tracking-wide text-muted">Woorden</p>
               </div>
-            </div>
+            </motion.div>
 
             {mode === 'full' && victory.firstTime && (
               <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-extrabold text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-100">
@@ -406,7 +406,10 @@ export function DailySession({ day, mode, onExit }: DailySessionProps) {
 
           {loading && (
             <div className="flex flex-col items-center gap-3 rounded-3xl border-2 border-line bg-surface px-4 py-12 text-center">
-              <div className="h-10 w-10 animate-spin rounded-full border-4 border-line border-t-brandOrange" />
+              <div className="relative flex h-12 w-12 items-center justify-center">
+                <div className="absolute inset-0 animate-spin rounded-full border-4 border-line border-t-brandOrange" />
+                <Sparkles size={18} className="animate-pulse text-brandOrange" />
+              </div>
               <p className="text-sm font-extrabold text-ink">Les klaarzetten…</p>
               <p className="text-xs font-bold text-muted">FSRS-kaarten, audio en concepten worden geladen.</p>
             </div>
@@ -427,14 +430,24 @@ export function DailySession({ day, mode, onExit }: DailySessionProps) {
 
           {!loading && lesson && !loadError && (
             <>
-              {currentStage === 'blitz' && (
-                <BlitzStage key={`blitz-${mode}-${day}`} day={day} rescue={mode === 'rescue'} lesson={lesson} api={api} onComplete={handleStageComplete} />
-              )}
-              {currentStage === 'spotlight' && <SpotlightStage key="spotlight" lesson={lesson} day={day} api={api} onComplete={handleStageComplete} />}
-              {currentStage === 'input' && <InputStage key="input" lesson={lesson} day={day} api={api} onComplete={handleStageComplete} />}
-              {currentStage === 'writing' && <WritingStage key="writing" lesson={lesson} day={day} api={api} onComplete={handleStageComplete} />}
-              {currentStage === 'speaking' && <SpeakingStage key="speaking" lesson={lesson} day={day} api={api} onComplete={handleStageComplete} />}
-              {currentStage === 'mini' && <MiniDialogue lesson={lesson} day={day} api={api} onComplete={handleStageComplete} />}
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={currentStage}
+                  initial={{ opacity: 0, x: 26 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -22 }}
+                  transition={{ duration: 0.22, ease: 'easeOut' }}
+                >
+                  {currentStage === 'blitz' && (
+                    <BlitzStage key={`blitz-${mode}-${day}`} day={day} rescue={mode === 'rescue'} lesson={lesson} api={api} onComplete={handleStageComplete} />
+                  )}
+                  {currentStage === 'spotlight' && <SpotlightStage key="spotlight" lesson={lesson} day={day} api={api} onComplete={handleStageComplete} />}
+                  {currentStage === 'input' && <InputStage key="input" lesson={lesson} day={day} api={api} onComplete={handleStageComplete} />}
+                  {currentStage === 'writing' && <WritingStage key="writing" lesson={lesson} day={day} api={api} onComplete={handleStageComplete} />}
+                  {currentStage === 'speaking' && <SpeakingStage key="speaking" lesson={lesson} day={day} api={api} onComplete={handleStageComplete} />}
+                  {currentStage === 'mini' && <MiniDialogue lesson={lesson} day={day} api={api} onComplete={handleStageComplete} />}
+                </motion.div>
+              </AnimatePresence>
               {source !== 'preloaded' && <p className="mt-4 text-center text-[11px] font-bold text-muted">Lesbron: {SOURCE_LABEL[source]}</p>}
             </>
           )}
