@@ -1,14 +1,12 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { registerSW } from 'virtual:pwa-register';
 import App from './App';
 import { AppProvider } from './state/AppContext';
 import { warmUpSpeech } from './ai/speech';
 import { feedback } from './engines/feedback';
 import './index.css';
 
-// PWA: register the Workbox service worker (auto-update)
-registerSW({ immediate: true });
+// PWA: the service worker is registered by /registerSW.js, which vite-plugin-pwa injects into index.html.
 
 // Block pinch-zoom gestures (iOS Safari ignores user-scalable=no). Double-tap zoom is handled by touch-action in CSS.
 function blockZoom(): void {

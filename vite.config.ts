@@ -7,21 +7,21 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      injectRegister: false,
-      includeAssets: [
-        'icons/icon.svg',
-        'icons/icon-192.png',
-        'icons/icon-512.png',
-        'icons/maskable-512.png',
-      ],
+      // Emit registerSW.js and link it from index.html so crawlers and PWABuilder can see the service worker registration.
+      injectRegister: 'script',
+      includeAssets: ['favicon.svg', 'icons/maskable.svg'],
       manifest: {
+        id: '/',
         name: 'OranjeSprint — Dutch in 90 days',
         short_name: 'OranjeSprint',
         description:
           'Personal Dutch learning app (A0 → B1+) with FSRS, visual grammar, AI roleplay and audio.',
         lang: 'en',
+        dir: 'ltr',
         start_url: '/',
         scope: '/',
+        launch_handler: { client_mode: 'navigate-existing' },
+        prefer_related_applications: false,
         // Fullscreen hides the Android status bar when the PWA is installed; standalone is the fallback.
         display: 'fullscreen',
         display_override: ['fullscreen', 'standalone'],
@@ -35,9 +35,57 @@ export default defineConfig({
           { src: 'icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
           { src: 'icons/icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
         ],
+        screenshots: [
+          {
+            src: 'screenshots/home-narrow.png',
+            sizes: '540x1080',
+            type: 'image/png',
+            form_factor: 'narrow',
+            label: 'Today\'s Dutch lesson on the path',
+          },
+          {
+            src: 'screenshots/home-wide.png',
+            sizes: '1280x800',
+            type: 'image/png',
+            form_factor: 'wide',
+            label: 'OranjeSprint on a wide screen',
+          },
+        ],
+        shortcuts: [
+          {
+            name: 'Today\'s lesson',
+            short_name: 'Lesson',
+            description: 'Open your daily Dutch lesson',
+            url: '/?tab=home',
+            icons: [{ src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' }],
+          },
+          {
+            name: 'Arcade',
+            short_name: 'Arcade',
+            description: 'Play quick Dutch word games',
+            url: '/?tab=arcade',
+            icons: [{ src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' }],
+          },
+          {
+            name: 'Speak',
+            short_name: 'Speak',
+            description: 'Practise Dutch speaking with AI',
+            url: '/?tab=speak',
+            icons: [{ src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' }],
+          },
+          {
+            name: 'Insights',
+            short_name: 'Insights',
+            description: 'See your streak, XP and word progress',
+            url: '/?tab=insights',
+            icons: [{ src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' }],
+          },
+        ],
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2,webmanifest}'],
+        navigateFallback: 'index.html',
+        maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         cleanupOutdatedCaches: true,
         clientsClaim: true,
         skipWaiting: true,

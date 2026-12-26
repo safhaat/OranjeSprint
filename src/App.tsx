@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { BarChart3, Flame, Gamepad2, Map, Mic, Volume2, VolumeX, Zap } from 'lucide-react';
 import { useApp, effectiveStreak } from './state/AppContext';
@@ -42,12 +42,22 @@ function BrandMark() {
   );
 }
 
+function tabFromUrl(): Tab {
+  const t = new URLSearchParams(window.location.search).get('tab');
+  return t === 'arcade' || t === 'speak' || t === 'insights' ? t : 'home';
+}
+
 export default function App() {
   const { stats, profile, refresh, settings, updateSettings } = useApp();
-  const [tab, setTab] = useState<Tab>('home');
+  const [tab, setTab] = useState<Tab>(tabFromUrl);
   const [session, setSession] = useState<{ day: number; mode: 'full' | 'rescue' } | null>(null);
   const streak = effectiveStreak(stats);
   const pathPct = Math.min(100, Math.round((profile.completedDays / 90) * 100));
+
+  // Shortcut links open a tab with ?tab=...; remove the query so the address stays clean.
+  useEffect(() => {
+    if (window.location.search) window.history.replaceState(null, '', window.location.pathname);
+  }, []);
 
   const startSession = (day: number, mode: 'full' | 'rescue') => {
     feedback.unlock();
