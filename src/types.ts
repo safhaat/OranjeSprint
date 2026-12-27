@@ -325,4 +325,6 @@ export interface RoleplayReply {
   translation: string;
   tipAr?: string;
   tipEn?: string;
+  /** AI evaluation of the learner's latest reply: one boolean per mission. */
+  missionDone?: boolean[];
 }

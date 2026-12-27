@@ -1,6 +1,7 @@
 import type {
   ConceptCheck,
   ConceptScreen,
+  LessonAst,
   ListeningBlock,
   SpeakingBlock,
   Token,
@@ -8,6 +9,9 @@ import type {
 } from '../types';
 
 export type ListeningKit = Omit<ListeningBlock, 'minimalPairs'>;
+
+/** Authored lessons omit the boss; withBoss() attaches the phase-1 boss at the bottom. */
+export type LessonDraft = Omit<LessonAst, 'speaking'> & { speaking: Omit<SpeakingBlock, 'boss'> };
 
 export interface Kit {
   concepts: ConceptScreen[];
@@ -45,15 +49,20 @@ export const tok = (id: string | number, text: string, extra: Partial<Token> = {
   ...extra,
 });
 
+/**
+ * Dutch sound-contrast pairs. Each pair checks one vowel contrast; some are exact minimal pairs
+ * (duur/deur, bui/beu, huis/heus, boek/buik, uur/oor, buur/boer), others contrast the same ending (muur/muis).
+ * Every word and meaning has been checked against standard nl-NL.
+ */
 export const MINIMAL_PAIRS = [
-  { a: 'muur', b: 'moer', enA: 'wall', enB: 'mud' },
-  { a: 'uur', b: 'oor', enA: 'hour', enB: 'ear' },
+  { a: 'duur', b: 'deur', enA: 'expensive', enB: 'door' },
+  { a: 'schuur', b: 'scheur', enA: 'barn / shed', enB: 'tear / crack' },
+  { a: 'bui', b: 'beu', enA: 'shower / mood', enB: 'fed up' },
+  { a: 'huis', b: 'heus', enA: 'house', enB: 'really / indeed' },
+  { a: 'boek', b: 'buik', enA: 'book', enB: 'belly' },
+  { a: 'uur', b: 'oor', enA: "hour / o'clock", enB: 'ear' },
   { a: 'buur', b: 'boer', enA: 'neighbour', enB: 'farmer' },
-  { a: 'vuur', b: 'voor', enA: 'fire', enB: 'for / before' },
-  { a: 'deur', b: 'duur', enA: 'door', enB: 'expensive' },
-  { a: 'reus', b: 'ruis', enA: 'giant', enB: 'hiss' },
   { a: 'muur', b: 'muis', enA: 'wall', enB: 'mouse' },
-  { a: 'huis', b: 'muis', enA: 'house', enB: 'mouse' },
 ];
 
 export const SYNTAX_SURGERY_POOL: { translation: string; brokenTokens: string[]; correctOrder: string[]; hint: string }[] = [

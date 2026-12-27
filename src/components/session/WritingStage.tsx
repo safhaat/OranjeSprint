@@ -2,8 +2,9 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, CheckCircle2, Lightbulb, PenLine, Sparkles, Wand2 } from 'lucide-react';
 import type { LessonAst, WritingGrade } from '../../types';
 import { getDay } from '../../curriculum/curriculum90';
-import { gradeWriting } from '../../ai/providers';
+import { gradeWriting, hasAnyKey } from '../../ai/providers';
 import { answersMatch } from '../../ai/speech';
+import { sameWordBag } from '../../ai/offline';
 import { feedback } from '../../engines/feedback';
 import type { SessionApi } from './types';
 import { ChunkyButton } from '../ui/ChunkyButton';
@@ -22,6 +23,23 @@ type TrItem = { promptEn: string; promptAr: string; answer: string; alt?: string
 const QUICK_CHARS = ['ë', 'ï', 'é', 'è', 'ö', 'ü', "'t", "'s", 'ij', 'ei', 'oo', 'ee', 'uu', 'oe', 'ui', 'eu', 'ch'];
 
 const nrm = (s: string) => s.toLowerCase().replace(/\s+/g, ' ').trim();
+
+// Error categories shown after free writing (word order, conjugation, article, spelling, vocabulary, naturalness).
+const TAG_META: Record<string, { label: string; category: string }> = {
+  v2_order: { label: 'V2 word order', category: 'word order' },
+  bijzin: { label: 'subordinate clause', category: 'word order' },
+  dt_spelling: { label: '-t / dt spelling', category: 'conjugation' },
+  zijn_hebben: { label: 'zijn / hebben', category: 'conjugation' },
+  perfectum: { label: 'perfect tense', category: 'conjugation' },
+  modaal: { label: 'modal verb', category: 'conjugation' },
+  scheidbaar: { label: 'separable verb', category: 'conjugation' },
+  de_het: { label: 'de / het', category: 'article' },
+  spelling: { label: 'spelling', category: 'spelling' },
+  woordkeuze: { label: 'word choice', category: 'vocabulary' },
+  adjectief: { label: 'adjective', category: 'grammar' },
+  niet_geen: { label: 'niet / geen', category: 'grammar' },
+  overig: { label: 'other', category: 'naturalness' },
+};
 
 export function WritingStage({ lesson, day, api, onComplete }: WritingStageProps) {
   const plan = useMemo(() => getDay(day), [day]);
@@ -99,10 +117,26 @@ export function WritingStage({ lesson, day, api, onComplete }: WritingStageProps
     if (!currentTr || busy || !trInput.trim()) return;
     const current = trItems[trIdx];
     const candidates = [current.item.answer, ...(current.item.alt ?? [])];
-    const ok = candidates.some((c) => answersMatch(trInput, c));
     setBusy(true);
+    // Offline: accept any listed answer, minor typos, and the same words in another valid order.
+    let ok = candidates.some((c) => answersMatch(trInput, c) || sameWordBag(trInput, c));
+    let acceptedText = current.item.answer;
+    // With an AI key: the grader may accept another valid Dutch formulation.
+    // gradeWriting already rejects empty or contradictory AI grades.
+    if (!ok && hasAnyKey()) {
+      try {
+        const g = await gradeWriting(plan, `Translate this sentence into Dutch: "${current.item.promptEn}"`, trInput, candidates.join(' / '));
+        const corrected = g.corrected.trim();
+        if (corrected && g.errorTags.length === 0) {
+          ok = true;
+          acceptedText = corrected;
+        }
+      } catch {
+        /* fall back to the sample check below */
+      }
+    }
     if (ok) {
-      await api.correct(`Good: ${current.item.answer}`, 10);
+      await api.correct(`Good: ${acceptedText}`, 10);
       setBusy(false);
       advanceTr();
     } else {
@@ -116,7 +150,9 @@ export function WritingStage({ lesson, day, api, onComplete }: WritingStageProps
       const requeue = current.tries < 2 ? { item: current.item, tries: current.tries + 1 } : undefined;
       await api.wrong({
         title: 'Almost!',
-        message: requeue ? 'This sentence comes back later.' : 'Compare your sentence with the answer.',
+        message: requeue
+          ? 'Check the verb form (stem + t), the word order (verb in position 2) and de/het. This sentence comes back later.'
+          : 'Compare your sentence with the sample. Check the verb form, the word order and de/het.',
         correction: current.item.answer,
       });
       setBusy(false);
@@ -283,7 +319,7 @@ export function WritingStage({ lesson, day, api, onComplete }: WritingStageProps
               {showSample ? 'Hide sample' : 'Sample'}
             </ChunkyButton>
             <ChunkyButton color="green" size="md" className="flex-1" icon={<Wand2 size={16} />} disabled={!canCheckFree} onClick={() => void checkFreeWrite()}>
-              {grading ? 'Checking…' : 'Check with AI'}
+              {grading ? 'Checking…' : hasAnyKey() ? 'Check with AI' : 'Check writing'}
             </ChunkyButton>
           </div>
           {showSample && (
@@ -318,26 +354,31 @@ export function WritingStage({ lesson, day, api, onComplete }: WritingStageProps
           )}
           {grade.errorTags.length > 0 ? (
             <div className="mt-3">
-              <p className="text-[11px] font-black uppercase tracking-wide text-muted">Focus tags → come back tomorrow in your FSRS</p>
+              <p className="text-[11px] font-black uppercase tracking-wide text-muted">Correction types → practised again tomorrow in your FSRS</p>
               <div className="mt-1 flex flex-wrap gap-1.5">
-                {grade.errorTags.map((t) => (
-                  <span key={t} className="rounded-full border-2 border-rose-300 bg-rose-50 px-2.5 py-0.5 text-xs font-extrabold text-rose-700 dark:border-rose-500/40 dark:bg-rose-500/20 dark:text-rose-100">
-                    {t}
-                  </span>
-                ))}
+                {grade.errorTags.map((t) => {
+                  const meta = TAG_META[t] ?? { label: t, category: 'grammar' };
+                  return (
+                    <span key={t} className="rounded-full border-2 border-rose-300 bg-rose-50 px-2.5 py-0.5 text-xs font-extrabold text-rose-700 dark:border-rose-500/40 dark:bg-rose-500/20 dark:text-rose-100">
+                      {meta.label} · {meta.category}
+                    </span>
+                  );
+                })}
               </div>
+              <p className="mt-1 text-[10px] font-bold text-muted">Use the red/green correction above to see exactly what changed. A different but correct wording is not an error.</p>
             </div>
           ) : (
             <p className="mt-2 text-xs font-bold text-muted">
               {grade.offline
-                ? 'No automatic mistake found. Read your sentence again for word order and verbs.'
-                : 'No error tags — well written!'}
+                ? 'The local checker found no clear mistake. It only corrects a fixed list of rules, so a different but correct wording counts as good.'
+                : 'No error tags — your text is correct. Different valid wordings are accepted.'}
             </p>
           )}
           <p className="mt-3 flex items-start gap-1.5 text-sm font-bold text-ink/90">
             <Sparkles size={15} className="mt-0.5 shrink-0 text-brandPurple" />
             {grade.feedback}
           </p>
+          {grade.offline && <p className="mt-1 text-[10px] font-bold text-muted">Checked offline (no AI key in Settings). Word order, verb forms, articles and spelling are checked with local rules.</p>}
           <div className="mt-4">
             <ChunkyButton full size="lg" color="green" icon={<ArrowRight size={18} />} onClick={onComplete}>
               Continue to the speaking boss

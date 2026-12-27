@@ -11,8 +11,8 @@ export const KIT_DAILY_LIFE: Kit = {
         type: 'contrast_card',
         rows: [
           { wrong: 'Ik heb pijn op mijn hoofd.', right: 'Ik heb hoofdpijn.' },
-          { wrong: 'Ik voel mij niet lekker.', right: 'Ik voel me niet lekker.' },
-          { wrong: 'Ik ben ziek sinds drie dagen.', right: 'Ik ben al drie dagen ziek.' },
+          { wrong: 'Ik voel niet lekker.', right: 'Ik voel me niet lekker.' },
+          { wrong: 'Ik heb koorts sinds drie dagen.', right: 'Ik heb al drie dagen koorts.' },
         ],
       },
       { check: chk('Wat zeg je tegen de dokter?', ['Ik heb al drie dagen koorts.', 'Ik ben drie dagen koorts.'], 0) },
@@ -110,7 +110,7 @@ export const KIT_PARTICLES: Kit = {
           { wrong: 'Dat is waar wel.', right: 'Dat is wel waar, maar het is duur.' },
         ],
       },
-      { check: chk('Wat past? "Ik heb geen tijd, ___?" (je zoekt bevestiging)', ['toch', 'wel'], 0) },
+      { check: chk('Wat past? "Je komt morgen, ___?" (je zoekt bevestiging)', ['toch', 'wel'], 0) },
     ),
   ],
   reading: {
@@ -122,8 +122,8 @@ export const KIT_PARTICLES: Kit = {
       { nl: 'gewoon', en: 'just / simply', ar: 'Sounds like khuh-WOHN (g = throaty "kh")' },
       { nl: 'niks', en: 'nothing', ar: 'Sounds like NIKS' },
     ],
-    gistQuestion: { question: 'Wat wil Mo van Sam weten?', answer: 'Ik wilde je even vragen of je zin hebt om zaterdag te komen.' },
-    checks: [{ before: 'We gaan gewoon bij mij thuis eten,', after: 'speciaals.', options: ['niks', 'niets', 'niet'], answer: 'niks' }],
+    gistQuestion: { question: 'Wat wil Mo als eerste van Sam weten?', answer: 'Ik wilde je even vragen of je zin hebt om zaterdag te komen.' },
+    checks: [{ before: 'We gaan gewoon bij mij thuis eten,', after: 'speciaals.', options: ['niks', 'niet', 'geen'], answer: 'niks' }],
   },
   listening: {
     title: 'In de trein',
@@ -167,7 +167,7 @@ export const KIT_CLUSTERS: Kit = {
     c(
       'VERB CLUSTERS',
       'Had moeten zeggen',
-      'In a cluster, the past participle comes first and the infinitives at the end: Ik had het moeten zeggen.',
+      'With had or heeft in position 2, the other verbs go to the end as one cluster: the modal infinitive (moeten, kunnen, willen) comes before the main infinitive (zeggen, komen). Ik had het moeten zeggen.',
       {
         type: 'formula_pills',
         pills: [
@@ -201,7 +201,7 @@ export const KIT_CLUSTERS: Kit = {
     vocab: [
       { nl: 'opletten', en: 'to pay attention', ar: 'Sounds like OP-let-un' },
       { nl: 'slotenmaker', en: 'locksmith', ar: 'Sounds like SLOH-tun-mah-kur', article: 'de' },
-      { nl: 'reservesleutel', en: 'spare key', ar: 'Sounds like ray-ZER-vuh-SLUH-tul (eu = French "u")', article: 'de' },
+      { nl: 'reservesleutel', en: 'spare key', ar: 'Sounds like ray-ZER-vuh-SLUH-tul (eu = /øː/, like French "peu", not "tu")', article: 'de' },
       { nl: 'achterlaten', en: 'to leave behind', ar: 'Sounds like AKH-tur-lah-tun (ch = throaty "kh")' },
     ],
     gistQuestion: { question: 'Waarom kon de schrijver niet binnenkomen?', answer: 'Ik heb mijn sleutels thuis laten liggen en daardoor heb ik niet binnen kunnen komen.' },
@@ -239,7 +239,7 @@ export const KIT_CLUSTERS: Kit = {
     ],
     recall: [
       { scenarioEn: 'Say you should have called.', scenarioAr: 'Say you should have called.', cueNl: 'Ik had je ...', sampleAnswer: 'Ik had je moeten bellen.', keywords: ['had', 'moeten'] },
-      { scenarioEn: 'Say you could not come yesterday.', scenarioAr: 'Say you shouldn\'t have come yesterday.', cueNl: 'Ik heb gisteren niet ...', sampleAnswer: 'Ik heb gisteren niet kunnen komen.', keywords: ['kunnen', 'komen'] },
+      { scenarioEn: 'Say you could not come yesterday.', scenarioAr: 'Say that you could not come yesterday.', cueNl: 'Ik heb gisteren niet ...', sampleAnswer: 'Ik heb gisteren niet kunnen komen.', keywords: ['kunnen', 'komen'] },
     ],
   },
 };
@@ -254,7 +254,7 @@ export const KIT_CONTRACTIONS: Kit = {
         type: 'contrast_card',
         rows: [
           { wrong: 'Ik heb het gedaan. (heel netjes)', right: "Ik heb 't gedaan." },
-          { wrong: 'Wat denk je erover? (netjes)', right: "Wat dacht je d'rvan?" },
+          { wrong: 'Wat denk je ervan? (netjes)', right: "Wat dacht je d'rvan?" },
           { wrong: 'Het is even klaar. (netjes)', right: 'Het is effe klaar.' },
         ],
       },
@@ -295,7 +295,7 @@ export const KIT_CONTRACTIONS: Kit = {
     script: [
       { speaker: 'A', text: "Hé, heb jij 't al gehoord?", translation: 'Hey, have you heard it already?' },
       { speaker: 'B', text: 'Nee, wat dan?', translation: 'No, what then?' },
-      { speaker: 'A', text: "'t Feest begint om acht uur, maar 't is effe veranderd.", translation: 'The party starts at eight, but it has changed.' },
+      { speaker: 'A', text: "'t Feest begint om acht uur, maar 't is ergens anders.", translation: 'The party starts at eight, but it is somewhere else.' },
       { speaker: 'B', text: "Oh, waar is 't nu?", translation: 'Oh, where is it now?' },
       { speaker: 'A', text: 'Bij mij thuis, zeg maar. Kom je ook?', translation: 'At my place, sort of. Are you coming too?' },
     ],
@@ -305,7 +305,7 @@ export const KIT_CONTRACTIONS: Kit = {
   writing: {
     surgery: { translation: 'I just did it.', brokenTokens: ["'t", 'Ik', 'heb', 'effe', 'gedaan.'], correctOrder: ['Ik', 'heb', "'t", 'effe', 'gedaan.'], hint: "Ik heb + 't + effe + gedaan." },
     translations: [
-      { promptEn: 'I have done it, sort of.', promptAr: 'You know, like that.', answer: "Ik heb 't gedaan, zeg maar." },
+      { promptEn: 'I have done it, sort of.', promptAr: 'I have done it, sort of.', answer: "Ik heb 't gedaan, zeg maar." },
       { promptEn: 'What do you think of it?', promptAr: 'What do you think of it?', answer: "Wat dacht je d'rvan?" },
     ],
     freeWrite: {
@@ -322,7 +322,7 @@ export const KIT_CONTRACTIONS: Kit = {
       { text: "'t Komt goed, zeg maar.", translation: 'It will be fine, you know.' },
     ],
     recall: [
-      { scenarioEn: 'Invite a classmate casually: it is cosy for a bit.', scenarioAr: 'Invite your colleague casually: The weather is a bit nice.', cueNl: "'t Is effe ...", sampleAnswer: "'t Is effe gezellig bij mij thuis.", keywords: ['effe'] },
+      { scenarioEn: 'Say it is cosy at your place for a bit.', scenarioAr: 'Say that it is cosy at your place for a bit.', cueNl: "'t Is effe ...", sampleAnswer: "'t Is effe gezellig bij mij thuis.", keywords: ['effe'] },
       { scenarioEn: 'Ask what someone thinks of it.', scenarioAr: 'Ask for his opinion about it.', cueNl: 'Wat dacht je ...?', sampleAnswer: "Wat dacht je d'rvan?", keywords: ["d'rvan"] },
     ],
   },

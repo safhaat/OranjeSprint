@@ -31,14 +31,14 @@ export const KIT_ER: Kit = {
   ],
   reading: {
     title: 'Er is plek genoeg',
-    text: 'In onze straat is er sinds kort een nieuw café. Er zijn veel tafels en er is ook een klein terras. Ik ga er graag heen, omdat er altijd leuke mensen zijn. Mijn vrienden zitten er vaak op zondag. Ik heb er nog nooit iets slechts gegeten. Kom je er ook eens langs?',
+    text: 'Er is sinds kort een nieuw café in onze straat. Er zijn veel tafels en er is ook een klein terras. Ik ga er graag heen, omdat er altijd leuke mensen zijn. Mijn vrienden zitten er vaak op zondag. Ik heb er nog nooit slecht gegeten. Kom je er ook eens langs?',
     vocab: [
       { nl: 'sinds kort', en: 'recently', ar: 'Sounds like SINTS KORT' },
       { nl: 'terras', en: 'terrace', ar: 'Sounds like tuh-RAHS', article: 'het' },
       { nl: 'heen', en: 'there (direction)', ar: 'Sounds like HAYN' },
-      { nl: 'iets slechts', en: 'something bad', ar: 'Sounds like EETS SLEKHTS (ch = throaty "kh")' },
+      { nl: 'nooit', en: 'never', ar: 'Sounds like NOHYT (oi = "oy" in "boy")' },
     ],
-    gistQuestion: { question: 'Wat is er nieuw in de straat?', answer: 'In onze straat is er sinds kort een nieuw café.' },
+    gistQuestion: { question: 'Wat is er nieuw in de straat?', answer: 'Er is sinds kort een nieuw café in onze straat.' },
     checks: [{ before: 'Ik ga er graag heen,', after: 'er altijd leuke mensen zijn.', options: ['want', 'omdat', 'dus'], answer: 'omdat' }],
   },
   listening: {
@@ -62,7 +62,7 @@ export const KIT_ER: Kit = {
       promptEn: 'Describe your street in 2 sentences with "er is / er zijn".',
       promptAr: 'Describe your street in two sentences with er is / er zijn.',
       minSentences: 2,
-      sample: 'In mijn straat is er een kleine supermarkt. Er zijn ook twee cafés en er is een park.',
+      sample: 'Er is een kleine supermarkt in mijn straat. Er zijn ook twee cafés en er is een park.',
     },
   },
   speaking: {
@@ -193,7 +193,7 @@ export const KIT_PASSIVE: Kit = {
       { nl: 'geopend', en: 'opened', ar: 'Sounds like khuh-OH-pent (g = throaty "kh")' },
       { nl: 'geplant', en: 'planted', ar: 'Sounds like khuh-PLANT (g = throaty "kh")' },
     ],
-    gistQuestion: { question: 'Wie doet het werk in het park?', answer: 'Het werk wordt door vrijwilligers gedaan, dus het kost weinig geld.' },
+    gistQuestion: { question: 'Wie doet het werk?', answer: 'Het werk wordt door vrijwilligers gedaan, dus het kost weinig geld.' },
     checks: [{ before: 'De straten worden breder gemaakt', after: 'er worden meer bomen geplant.', options: ['en', 'maar', 'want'], answer: 'en' }],
   },
   listening: {
@@ -267,8 +267,8 @@ export const KIT_INFINITIVE: Kit = {
     title: 'Een gewone woensdag',
     text: 'Als ik thuiskom, ben ik moe en ga ik even zitten om uit te rusten. Mijn vriend staat in de keuken te koken. Het ruikt heerlijk! Ik lig soms op de bank te lezen, maar vandaag help ik hem. Na het eten proberen we altijd een uurtje te wandelen. Daarna proberen we niet aan het werk te denken.',
     vocab: [
-      { nl: 'uitrusten', en: 'to rest', ar: 'Sounds like OWT-rus-tun (ui = "ow" in "how", lips round)' },
-      { nl: 'ruiken', en: 'to smell', ar: 'Sounds like ROY-kun (ui = "ow" in "how", lips round)' },
+      { nl: 'uitrusten', en: 'to rest', ar: 'Sounds like OYT-rus-tun (ui = /œy/, no English equivalent)' },
+      { nl: 'ruiken', en: 'to smell', ar: 'Sounds like ROY-kun (ui = /œy/, no English equivalent)' },
       { nl: 'wandelen', en: 'to stroll', ar: 'Sounds like WAN-duh-lun' },
       { nl: 'proberen', en: 'to try', ar: 'Sounds like pruh-BAY-run' },
     ],
@@ -287,14 +287,14 @@ export const KIT_INFINITIVE: Kit = {
     dictation: { audioText: 'Ik zit een boek te lezen.', hint: 'zitten + te + infinitive.', translation: 'I am reading a book.' },
   },
   writing: {
-    surgery: { translation: 'I go to the shop to buy bread.', brokenTokens: ['om', 'Ik', 'brood', 'naar', 'ga', 'kopen', 'de', 'winkel', 'te'], correctOrder: ['Ik', 'ga', 'naar', 'de', 'winkel', 'om', 'brood', 'te', 'kopen.'], hint: 'om ... te + infinitive at the end.' },
+    surgery: { translation: 'I go to the shop to buy bread.', brokenTokens: ['om', 'Ik', 'brood', 'naar', 'ga', 'kopen.', 'de', 'winkel', 'te'], correctOrder: ['Ik', 'ga', 'naar', 'de', 'winkel', 'om', 'brood', 'te', 'kopen.'], hint: 'om ... te + infinitive at the end.' },
     translations: [
       { promptEn: 'I am reading a book (zitten te).', promptAr: 'I am sitting and reading a book.', answer: 'Ik zit een boek te lezen.' },
       { promptEn: 'I call you to ask something.', promptAr: 'I am calling you to ask something.', answer: 'Ik bel je om iets te vragen.' },
     ],
     freeWrite: {
       promptEn: 'Write 2 sentences: what are you doing right now, and why do you go somewhere?',
-      promptAr: 'Write two sentences: what you are doing now, and who you go somewhere to see.',
+      promptAr: 'Write two sentences: what you are doing now, and why you go somewhere.',
       minSentences: 2,
       sample: 'Ik zit in de keuken te koken. Daarna ga ik naar de winkel om brood te kopen.',
     },

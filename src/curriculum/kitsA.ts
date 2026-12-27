@@ -49,7 +49,7 @@ export const KIT_QUESTIONS: Kit = {
       { speaker: 'A', text: 'Hallo mevrouw, mag ik u iets vragen?', translation: 'Hello madam, may I ask you something?' },
       { speaker: 'B', text: 'Ja hoor, wat wilt u weten?', translation: 'Yes of course, what do you want to know?' },
       { speaker: 'A', text: 'Waar is het station, alstublieft?', translation: 'Where is the station, please?' },
-      { speaker: 'B', text: 'Gaat u hier links en dan recht vooruit.', translation: 'Go left here and then straight ahead.' },
+      { speaker: 'B', text: 'Gaat u hier linksaf en dan rechtdoor.', translation: 'Go left here and then straight on.' },
     ],
     gistQuestion: { question: 'Wat vraagt de man?', options: ['Waar het station is', 'Hoe laat het is', 'Waar de winkel is'], answerIndex: 0 },
     dictation: { audioText: 'Waar is het station?', hint: 'Ask for the station.', translation: 'Where is the station?' },
@@ -152,7 +152,7 @@ export const KIT_DE_HET: Kit = {
       { text: 'De sleutel ligt op de tafel.', translation: 'The key is on the table.' },
     ],
     recall: [
-      { scenarioEn: 'Order a coffee in a café.', scenarioAr: 'order a coffee at a cafe.', cueNl: 'Mag ik ...?', sampleAnswer: 'Mag ik een koffie, alstublieft?', keywords: ['mag', 'koffie'] },
+      { scenarioEn: 'Order a coffee in a café.', scenarioAr: 'order a coffee at a cafe.', cueNl: 'Mag ik ...?', sampleAnswer: 'Mag ik een kopje koffie, alstublieft?', keywords: ['mag', 'koffie'] },
       { scenarioEn: 'Say that the book is on the table.', scenarioAr: 'say that the book is on the table.', cueNl: 'Het boek ...', sampleAnswer: 'Het boek ligt op de tafel.', keywords: ['boek', 'tafel'] },
     ],
   },
@@ -196,7 +196,7 @@ export const KIT_NUMBERS_TIME: Kit = {
     vocab: [
       { nl: 'reiziger', en: 'traveller', ar: 'Sounds like RYY-zi-khur (ei = "ay" in "say", g = throaty "kh")', article: 'de' },
       { nl: 'spoor', en: 'platform / track', ar: 'Sounds like SPOOR', article: 'het' },
-      { nl: 'kaartje', en: 'ticket', ar: 'Sounds like KAIRT-yuh', article: 'het' },
+      { nl: 'kaartje', en: 'ticket', ar: 'Sounds like KAHRT-yuh', article: 'het' },
       { nl: 'contant', en: 'in cash', ar: 'Sounds like kohn-TAHNT' },
     ],
     gistQuestion: { question: 'Hoeveel later vertrekt de trein?', answer: 'de trein van 8:15 naar Utrecht vertrekt vandaag vijf minuten later.' },
@@ -303,11 +303,11 @@ export const KIT_V2: Kit = {
     surgery: { translation: 'Tonight I drink tea.', brokenTokens: ['ik', 'Vanavond', 'thee.', 'drink'], correctOrder: ['Vanavond', 'drink', 'ik', 'thee.'], hint: 'Time first, then verb, then subject.' },
     translations: [
       { promptEn: 'Tomorrow I go to Utrecht by train.', promptAr: 'Tomorrow I\'m going to Utrecht by train.', answer: 'Morgen ga ik met de trein naar Utrecht.' },
-      { promptEn: 'Often I drink coffee in the morning.', promptAr: 'I drink a lot of coffee in the morning.', answer: 'Vaak drink ik koffie in de ochtend.', alt: ['Vaak drink ik \'s ochtends koffie.'] },
+      { promptEn: 'Often I drink coffee in the morning.', promptAr: 'Often I drink coffee in the morning.', answer: 'Vaak drink ik koffie in de ochtend.', alt: ['Vaak drink ik \'s ochtends koffie.'] },
     ],
     freeWrite: {
       promptEn: 'Describe your day in 2-3 sentences. Start one sentence with a time word.',
-      promptAr: 'Describe your day in 2-3 sentences. Start a sentence with the word time.',
+      promptAr: 'Describe your day in 2-3 sentences. Start one sentence with a time word.',
       minSentences: 2,
       sample: 'Eerst drink ik koffie. Daarna ga ik met de fiets naar mijn werk. Vanavond kook ik met mijn vriend.',
     },
@@ -348,7 +348,7 @@ export const KIT_NIET_GEEN: Kit = {
       {
         type: 'token_sentence',
         tokens: [tok(1, 'Ik'), tok(2, 'ga', { color: 'emerald' }), tok(3, 'vandaag', { color: 'sky' }), tok(4, 'niet', { color: 'rose' }), tok(5, 'naar'), tok(6, 'mijn'), tok(7, 'werk.')],
-        translation: 'I am not going to my work today.',
+        translation: 'I am not going to work today.',
       },
       { check: chk('Wat is goed?', ['Ik begrijp het niet.', 'Ik begrijp niet het.'], 0) },
     ),
@@ -438,7 +438,7 @@ export const KIT_MODALS: Kit = {
   ],
   reading: {
     title: 'Mag ik iets vragen?',
-    text: 'Op maandag moet ik om zeven uur opstaan, want ik moet om negen uur beginnen. Ik kan niet met de fiets gaan, omdat het hard regent. Daarom wil ik de bus nemen. Maar ik mag van mijn baas pas om tien uur beginnen. Dat is fijn! Ik hoef vandaag niet zo vroeg op te staan.',
+    text: 'Op maandag moet ik meestal om zeven uur opstaan, want ik moet om negen uur beginnen. Ik kan niet met de fiets gaan, omdat het hard regent. Daarom wil ik de bus nemen. Maar vandaag mag ik van mijn baas pas om tien uur beginnen. Dat is fijn! Ik hoef vandaag niet zo vroeg op te staan.',
     vocab: [
       { nl: 'opstaan', en: 'to get up', ar: 'Sounds like OP-stahn' },
       { nl: 'beginnen', en: 'to begin', ar: 'Sounds like buh-GIN-un' },

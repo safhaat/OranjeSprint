@@ -11,6 +11,7 @@ import { countKnownWords, type ErrorInput } from '../engines/fsrsEngine';
 import type { LessonAst } from '../types';
 import { useApp } from '../state/AppContext';
 import { formatNumber } from '../utils/date';
+import { clearSessionStage, loadSessionStage, saveSessionStage } from '../utils/sessionProgress';
 import { AnimatedNumber } from '../utils/AnimatedNumber';
 import type { FeedbackState } from '../components/ui';
 import { FeedbackDrawer, LiquidProgressBar, ChunkyButton, WordTile3D } from '../components/ui';
@@ -141,7 +142,8 @@ export function DailySession({ day, mode, onExit }: DailySessionProps) {
   const [warning, setWarning] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [stageIdx, setStageIdx] = useState(0);
+  // Resume at the stage the learner left off at, if they closed the session early before.
+  const [stageIdx, setStageIdx] = useState(() => loadSessionStage(mode, day, stages.length));
   const [fraction, setFraction] = useState(0);
   const [combo, setCombo] = useState(0);
   const comboRef = useRef(0);
@@ -310,6 +312,8 @@ export function DailySession({ day, mode, onExit }: DailySessionProps) {
         else await db.days.put({ day, completed: false, stage: 0, xp: 0, rescueDone: true });
         await refresh();
       }
+      // This session is done: its saved stage progress is no longer needed.
+      clearSessionStage(mode, day);
       if (maxComboRef.current > 0) noteCombo(maxComboRef.current);
       let known = profile.knownWords;
       try {
@@ -331,15 +335,18 @@ export function DailySession({ day, mode, onExit }: DailySessionProps) {
   }, [mode, day, completeDay, touchStudy, addXp, refresh, noteCombo, profile.knownWords, plan.isMilestone, later]);
 
   const handleStageComplete = useCallback(() => {
-    if (stageIdx + 1 >= stages.length) {
+    const nextIdx = stageIdx + 1;
+    if (nextIdx >= stages.length) {
       void finish();
     } else {
       feedback.levelUp();
-      setStageIdx((i) => i + 1);
+      // Save progress so leaving with X and coming back continues at this stage.
+      saveSessionStage(mode, day, nextIdx);
+      setStageIdx(nextIdx);
       setFraction(0);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [stageIdx, stages.length, finish]);
+  }, [stageIdx, stages.length, finish, mode, day]);
 
   const currentStage = stages[Math.min(stageIdx, stages.length - 1)];
   const overall = (stageIdx + fraction) / stages.length;

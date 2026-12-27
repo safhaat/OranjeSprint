@@ -5,7 +5,8 @@ import { feedback } from '../../engines/feedback';
 import type { ChatTurn, LessonAst } from '../../types';
 import { getDay } from '../../curriculum/curriculum90';
 import { roleplayReply } from '../../ai/providers';
-import { cancelSpeech, listenOnceBrowser, normalizeText, speakDutch } from '../../ai/speech';
+import { cancelSpeech, listenOnceBrowser, prefetchSpeech, speakDutch } from '../../ai/speech';
+import { evaluateTurnText } from '../../engines/speakingEvaluator';
 import type { SessionApi } from './types';
 import { SpeakPractice } from './SpeakPractice';
 import { useVoiceInput } from './useVoiceInput';
@@ -26,17 +27,6 @@ interface Bubble {
   tipEn?: string;
 }
 
-function missionHit(keywords: string[], raw: string): boolean {
-  const normRaw = normalizeText(raw);
-  const lowerRaw = raw.toLowerCase();
-  return keywords.some((k) => {
-    if (k === '?') return raw.includes('?');
-    const nk = normalizeText(k);
-    if (!nk) return false;
-    return normRaw.includes(nk) || lowerRaw.includes(k.toLowerCase());
-  });
-}
-
 function BossChat({ lesson, day, api, onComplete }: SpeakingStageProps) {
   const boss = lesson.speaking.boss;
   const plan = useMemo(() => getDay(day), [day]);
@@ -47,7 +37,6 @@ function BossChat({ lesson, day, api, onComplete }: SpeakingStageProps) {
   const [openEn, setOpenEn] = useState<Record<number, boolean>>({ 0: false });
   const [error, setError] = useState<string | null>(null);
   const voice = useVoiceInput();
-  const userTextsRef = useRef<string[]>([]);
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const doneRef = useRef(false);
   const [victory, setVictory] = useState(false);
@@ -71,12 +60,11 @@ function BossChat({ lesson, day, api, onComplete }: SpeakingStageProps) {
     setInput('');
     const userBubble: Bubble = { role: 'user', nl: text };
     setBubbles((b) => [...b, userBubble]);
-    userTextsRef.current = [...userTextsRef.current, text];
-    const rawAll = userTextsRef.current.join(' ');
-    const nextDone = boss.mission.map((m, i) => missionDone[i] || missionHit(m.keywords, rawAll));
-    if (nextDone.some((d, i) => d && !missionDone[i])) feedback.snap();
-    setMissionDone(nextDone);
     setSending(true);
+
+    // Evaluate THIS reply only (task, grammar, vocabulary, relevance). Old turns never complete a mission.
+    const local = evaluateTurnText({ mission: boss.mission, missionDone, text });
+    let nextDone = boss.mission.map((m, i) => missionDone[i] || local.missionDone[i]);
 
     const history: ChatTurn[] = [
       ...bubbles.map((b) => ({ role: b.role, content: b.nl })),
@@ -90,23 +78,31 @@ function BossChat({ lesson, day, api, onComplete }: SpeakingStageProps) {
         personaEn: boss.personaEn,
         setting: boss.setting,
         mission: boss.mission,
-        missionDone: nextDone,
+        missionDone,
         history,
         fallbackTurns: boss.turns,
       });
+      // Use the AI mission check only when it is well-formed and the reply is a real sentence without clear grammar errors.
+      const aiArr = reply.missionDone && reply.missionDone.length === boss.mission.length ? reply.missionDone : null;
+      nextDone = boss.mission.map((m, i) => missionDone[i] || (local.canComplete && (local.missionDone[i] || Boolean(aiArr?.[i]))));
+      const tip = reply.tipEn ?? reply.tipAr ?? local.tipEn;
       const assistantIdx = bubbles.length + 1;
       setOpenEn((o) => ({ ...o, [assistantIdx]: false }));
-      setBubbles((b) => [...b, { role: 'assistant' as const, nl: reply.reply, en: reply.translation, tipEn: reply.tipEn ?? reply.tipAr }]);
+      setBubbles((b) => [...b, { role: 'assistant' as const, nl: reply.reply, en: reply.translation, tipEn: tip }]);
       void speakDutch(reply.reply, { rate: 0.92 });
     } catch (e) {
       setError(e instanceof Error ? e.message : 'The conversation partner did not reply. Try again.');
+      const tip = local.tipEn;
       setBubbles((b) => [
         ...b,
-        { role: 'assistant', nl: 'Sorry, ik verstond je niet goed. Kun je het nog eens zeggen?', en: 'Sorry, I did not hear you well. Could you say it again?' },
+        { role: 'assistant', nl: 'Sorry, ik verstond je niet goed. Kun je het nog eens zeggen?', en: 'Sorry, I did not hear you well. Could you say it again?', tipEn: tip },
       ]);
     } finally {
       setSending(false);
     }
+
+    if (nextDone.some((d, i) => d && !missionDone[i])) feedback.snap();
+    setMissionDone(nextDone);
 
     if (nextDone.every(Boolean) && !doneRef.current) {
       doneRef.current = true;
@@ -115,7 +111,7 @@ function BossChat({ lesson, day, api, onComplete }: SpeakingStageProps) {
       window.setTimeout(() => {
         void (async () => {
           cancelSpeech();
-          await api.correct('Boss defeated! All 3 missions are checked off.', 25);
+          await api.correct('Boss defeated! All missions are checked off.', 25);
           onComplete();
         })();
       }, 600);
@@ -152,7 +148,7 @@ function BossChat({ lesson, day, api, onComplete }: SpeakingStageProps) {
             <p className="text-xs font-bold text-muted">{boss.setting}</p>
           </div>
           <span className="shrink-0 rounded-full bg-brandOrange/15 px-2.5 py-1 text-xs font-black text-brandOrange">
-            {doneCount}/3 missions
+            {doneCount}/{boss.mission.length} missions
           </span>
         </div>
         <div className="mt-3 space-y-1.5">
@@ -285,6 +281,16 @@ export function SpeakingStage({ lesson, day, api, onComplete }: SpeakingStagePro
     else api.setFraction(0.6);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase, shadowIdx, recallIdx]);
+
+  // Warm the current and next shadowing sentence while the learner listens and repeats.
+  useEffect(() => {
+    if (phase !== 'shadow') return;
+    const cur = shadowList[shadowIdx];
+    const next = shadowList[shadowIdx + 1];
+    if (cur) prefetchSpeech(cur.text);
+    if (next) prefetchSpeech(next.text);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase, shadowIdx, shadowList.length]);
 
   useEffect(() => {
     if (phase !== 'recall' || recallStage !== 'count') return;

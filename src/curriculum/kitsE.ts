@@ -22,7 +22,7 @@ export const KIT_ARGUMENTATION: Kit = {
     c(
       'FORMAL & SUBORDINATE',
       'Hoewel, tenzij & u',
-      'Hoewel, tenzij and ondanks that send the verb to the end. Use "u" for older people, strangers and your boss.',
+      'Hoewel and tenzij send the verb to the end: Hoewel het regende, gingen we wandelen. Ondanks is a preposition and takes a noun: ondanks de regen. Use "u" for older people, strangers and your boss.',
       {
         type: 'contrast_card',
         rows: [
@@ -44,7 +44,7 @@ export const KIT_ARGUMENTATION: Kit = {
       { nl: 'mix', en: 'mix', ar: 'Sounds like MIKS', article: 'de' },
     ],
     gistQuestion: { question: 'Wat vindt de schrijver de beste oplossing?', answer: 'Ik ben daarom voorstander van een goede mix.' },
-    checks: [{ before: 'Sommige mensen voelen zich alleen en missen hun collega\'s.', after: 'zijn er ook nadelen.', options: ['Desondanks', 'Daarom', 'Bovendien'], answer: 'Desondanks' }],
+    checks: [{ before: 'Bovendien kunnen ze hun werk beter plannen.', after: 'zijn er ook nadelen: sommige mensen voelen zich alleen en missen hun collega\'s.', options: ['Desondanks', 'Daarom', 'Bovendien'], answer: 'Desondanks' }],
   },
   listening: {
     title: 'Vergadering',
@@ -93,8 +93,8 @@ export const KIT_EXAM: Kit = {
         type: 'formula_pills',
         pills: [
           { label: 'Read the question', color: 'blue' },
-          { label: 'Zoek kernwoorden', color: 'teal' },
-          { label: 'Markeer bewijs', color: 'emerald' },
+          { label: 'Find keywords', color: 'teal' },
+          { label: 'Mark the evidence', color: 'emerald' },
         ],
         example: 'Lees de vraag eerst, dan zoek je gericht naar het antwoord.',
         exampleEn: 'Read the question first, then look for the answer.',
@@ -123,7 +123,7 @@ export const KIT_EXAM: Kit = {
     text: 'Steeds meer mensen doen vrijwilligerswerk in hun vrije tijd. Zij werken bijvoorbeeld in een buurthuis, in het ziekenhuis of op een school. Uit onderzoek blijkt dat vrijwilligers zich gelukkiger voelen dan mensen die geen vrijwilligerswerk doen. Bovendien leren zij nieuwe mensen kennen en verbeteren zij hun taal. Toch is er ook een nadeel: sommige mensen hebben te weinig tijd en voelen zich onder druk gezet. Deskundigen adviseren daarom om niet meer dan vier uur per week te werken.',
     vocab: [
       { nl: 'vrijwilligerswerk', en: 'volunteer work', ar: 'Sounds like VRAY-vil-lih-khurs-werk (ij = "ay" in "say", g = throaty "kh", v = sounds like "f")', article: 'het' },
-      { nl: 'buurthuis', en: 'community centre', ar: 'Sounds like BEWRT-hoice (uu = French "u", ui = "ow" in "how", lips round)', article: 'het' },
+      { nl: 'buurthuis', en: 'community centre', ar: 'Sounds like BEWRT-hoice (uu = /yː/, like French "tu"; ui = /œy/, no English equivalent)', article: 'het' },
       { nl: 'deskundigen', en: 'experts', ar: 'Sounds like des-KUUN-duh-guh' },
       { nl: 'onder druk', en: 'under pressure', ar: 'Sounds like ON-der DRUK' },
     ],
@@ -142,7 +142,7 @@ export const KIT_EXAM: Kit = {
     dictation: { audioText: 'De maandkaart wordt vijf procent duurder.', hint: 'Pay attention to the percentage.', translation: 'The monthly ticket becomes five percent more expensive.' },
   },
   writing: {
-    surgery: { translation: 'It is important to practise every day.', brokenTokens: ['is', 'Het', 'belangrijk', 'om', 'te', 'oefenen', 'elke', 'dag.'], correctOrder: ['Het', 'is', 'belangrijk', 'om', 'elke', 'dag', 'te', 'oefenen.'], hint: 'om ... te + infinitive at the end.' },
+    surgery: { translation: 'It is important to practise every day.', brokenTokens: ['is', 'Het', 'belangrijk', 'om', 'te', 'oefenen.', 'elke', 'dag'], correctOrder: ['Het', 'is', 'belangrijk', 'om', 'elke', 'dag', 'te', 'oefenen.'], hint: 'om ... te + infinitive at the end.' },
     translations: [
       { promptEn: 'Although it is difficult, I want to pass the exam.', promptAr: 'Even though it\'s hard, I want to pass the exam.', answer: 'Hoewel het moeilijk is, wil ik het examen halen.', alt: ['Hoewel het moeilijk is, wil ik slagen voor het examen.'] },
       { promptEn: 'I agree with this statement, because...', promptAr: 'I agree with that because...', answer: 'Ik ben het eens met deze stelling, omdat...' },
@@ -163,6 +163,92 @@ export const KIT_EXAM: Kit = {
     recall: [
       { scenarioEn: 'Give your opinion about working from home.', scenarioAr: 'Give your opinion on working from home.', cueNl: 'Ik vind ...', sampleAnswer: 'Ik vind thuiswerken fijn, omdat ik rustig kan werken.', keywords: ['ik vind', 'omdat'] },
       { scenarioEn: 'Disagree politely.', scenarioAr: 'Object politely.', cueNl: 'Ik ben het niet eens, ...', sampleAnswer: 'Ik ben het niet eens, omdat het niet voor iedereen werkt.', keywords: ['niet eens', 'omdat'] },
+    ],
+  },
+};
+
+export const KIT_REVIEW_A1: Kit = {
+  concepts: [
+    c(
+      'REVIEW',
+      'Present tense and V2',
+      'The verb gets stem + t for jij, hij, zij, u (hij werkt, jij woont), and the infinitive for ik and plurals (ik werk, wij wonen). The verb stays in position 2: Vandaag werk ik thuis. Question with jij right after the verb? No -t: Werk jij vandaag?',
+      {
+        type: 'contrast_card',
+        rows: [
+          { wrong: 'Vandaag ik werk thuis.', right: 'Vandaag werk ik thuis.' },
+          { wrong: 'Werkt jij vandaag?', right: 'Werk jij vandaag?' },
+          { wrong: 'Hij woont hier.', right: 'Hij woont hier. (correct: stem woon + t)' },
+        ],
+      },
+      { check: chk('Welke zin is goed?', ['Morgen ga ik naar school.', 'Morgen ik ga naar school.'], 0, 'Time first? Then verb in position 2 and subject in position 3.') },
+    ),
+    c(
+      'REVIEW',
+      'Questions, niet/geen and modals',
+      'Yes/no question: verb first (Heb je tijd?). Question word first: Waar woon je? Use geen before a noun (geen geld) and niet for the rest (niet moe). After a modal, the infinitive goes to the end: Ik wil naar huis gaan.',
+      {
+        type: 'formula_pills',
+        pills: [
+          { label: 'Waar', color: 'rose' },
+          { label: 'woon', color: 'emerald' },
+          { label: 'je?', color: 'blue' },
+        ],
+        example: 'Ik wil graag naar huis gaan.',
+        exampleEn: 'I would like to go home.',
+      },
+      { check: chk('Wat is goed?', ['Ik heb geen tijd.', 'Ik heb niet tijd.'], 0, 'Geen goes before a noun without an article.') },
+    ),
+  ],
+  reading: {
+    title: 'Klaar voor de eerste mijlpaal',
+    text: 'Hoi! Ik ben Nour en ik leer nu drie weken Nederlands. Elke ochtend leer ik tien woorden en elke avond praat ik met mijn buurvrouw. Zij heet Anne en zij woont naast mij. Ik vraag haar vaak: hoe zeg je dat? Zij legt het rustig uit. Soms maak ik een fout, maar dat is niet erg. Ik heb geen tijd om te wachten: ik wil graag Nederlands spreken!',
+    vocab: [
+      { nl: 'mijpaal', en: 'milestone', ar: 'Sounds like MAYL-pahl', article: 'de' },
+      { nl: 'buurvrouw', en: 'female neighbour', ar: 'Sounds like BUWR-vrouw (uu = /yː/, ou = "ow" in "how")', article: 'de' },
+      { nl: 'uitleggen', en: 'to explain', ar: 'Sounds like OYT-lekh-un (ui = /œy/)' },
+      { nl: 'fout', en: 'mistake', ar: 'Sounds like FOWT (ou = "ow" in "how")', article: 'de' },
+    ],
+    gistQuestion: { question: 'Met wie praat Nour elke avond?', answer: 'Elke avond praat ik met mijn buurvrouw.' },
+    checks: [
+      { before: 'Ik heb geen tijd', after: 'te wachten.', options: ['om', 'te', 'voor'], answer: 'om' },
+      { before: 'Zij heet Anne en zij', after: 'naast mij.', options: ['woont', 'woon', 'wonen'], answer: 'woont' },
+    ],
+  },
+  listening: {
+    title: 'Op het strand',
+    script: [
+      { speaker: 'A', text: 'Hallo! Jij bent zeker nieuw in de buurt?', translation: 'Hello! You must be new in the neighbourhood?' },
+      { speaker: 'B', text: 'Ja, ik heet Nour. Ik woon hier sinds vorige week.', translation: 'Yes, I am Nour. I have lived here since last week.' },
+      { speaker: 'A', text: 'Welkom! Heb je al buren ontmoet?', translation: 'Welcome! Have you met neighbours yet?' },
+      { speaker: 'B', text: 'Ja, Anne naast mij. Zij praat elke avond met mij.', translation: 'Yes, Anne next to me. She talks with me every evening.' },
+    ],
+    gistQuestion: { question: 'Hoe lang woont Nour hier?', options: ['Sinds vorige week', 'Sinds vorig jaar', 'Drie dagen'], answerIndex: 0 },
+    dictation: { audioText: 'Ik heet Nour en ik woon hier.', hint: 'Introduce yourself and say where you live.', translation: 'I am Nour and I live here.' },
+  },
+  writing: {
+    surgery: { translation: 'Tomorrow I go to school.', brokenTokens: ['ik', 'Morgen', 'naar', 'ga', 'school.'], correctOrder: ['Morgen', 'ga', 'ik', 'naar', 'school.'], hint: 'Time first, then verb, then subject.' },
+    translations: [
+      { promptEn: 'I have no time today.', promptAr: 'I have no time today.', answer: 'Ik heb vandaag geen tijd.', alt: ['Vandaag heb ik geen tijd.'] },
+      { promptEn: 'Do you live here?', promptAr: 'Do you live here?', answer: 'Woon je hier?', alt: ['Woon jij hier?'] },
+    ],
+    freeWrite: {
+      promptEn: 'Write 3 sentences about yourself: who you are, where you live and what you do every day.',
+      promptAr: 'Write 3 sentences about yourself: who you are, where you live and what you do every day.',
+      minSentences: 3,
+      sample: 'Ik ben Nour. Ik woon in Utrecht. Elke dag leer ik Nederlands en ik praat met mijn buren.',
+    },
+  },
+  speaking: {
+    shadowing: [
+      { text: 'Hallo! Ik heet Nour.', translation: 'Hello! I am Nour.' },
+      { text: 'Ik woon hier sinds vorige week.', translation: 'I have lived here since last week.' },
+      { text: 'Ik heb vandaag geen tijd.', translation: 'I have no time today.' },
+      { text: 'Woon je hier?', translation: 'Do you live here?' },
+    ],
+    recall: [
+      { scenarioEn: 'Say where you live.', scenarioAr: 'Say where you live.', cueNl: 'Ik woon ...', sampleAnswer: 'Ik woon in Utrecht.', keywords: ['ik woon'] },
+      { scenarioEn: 'Say you have no time today.', scenarioAr: 'Say you have no time today.', cueNl: 'Ik heb vandaag ...', sampleAnswer: 'Ik heb vandaag geen tijd.', keywords: ['geen', 'tijd'] },
     ],
   },
 };

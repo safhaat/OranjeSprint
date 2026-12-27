@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { BookOpen, CheckCircle2, Ear, Headphones, PenLine, Volume2, X } from 'lucide-react';
 import type { LessonAst, ReadingVocab } from '../../types';
-import { answersMatch, cancelSpeech, speakDutch, speakWord } from '../../ai/speech';
+import { answersMatch, cancelSpeech, prefetchSpeech, speakDutch, speakWord } from '../../ai/speech';
 import { LEMMA_BY_ID } from '../../curriculum/seedLemmas';
 import { audioKey } from '../../ai/audioPack';
 import { englishHint } from '../../utils/text';
@@ -84,13 +84,34 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
   const [dict, setDict] = useState('');
   const [dictWrongCount, setDictWrongCount] = useState(0);
   const [evidenceWrong, setEvidenceWrong] = useState<string | null>(null);
+  const [evidenceFound, setEvidenceFound] = useState<boolean[]>([]);
+  const [heardOnce, setHeardOnce] = useState(false);
   const [clozeWrong, setClozeWrong] = useState<string | null>(null);
   const [pairPicked, setPairPicked] = useState<'a' | 'b' | null>(null);
   const [busy, setBusy] = useState(false);
   const dictInputRef = useRef<HTMLInputElement | null>(null);
 
   const sentences = useMemo(() => splitSentences(lesson.reading.text), [lesson.reading.text]);
+  const answerSentences = useMemo(() => splitSentences(lesson.reading.gistQuestion.answer), [lesson.reading.gistQuestion.answer]);
   const vocab = lesson.reading.vocab;
+
+  // Prefetch the audio that this step is likely to play next (no-op without a Gemini key or on a cache hit).
+  useEffect(() => {
+    if (step.kind === 'listen') {
+      lesson.listening.script.slice(0, 2).forEach((l) => prefetchSpeech(l.text, l.speaker === 'B' ? 'B' : 'A'));
+    } else if (step.kind === 'gist') {
+      prefetchSpeech(lesson.listening.script.map((l) => l.text).join(' '));
+    } else if (step.kind === 'dictation') {
+      prefetchSpeech(lesson.listening.dictation.audioText);
+    } else if (step.kind === 'pairs') {
+      const pair = lesson.listening.minimalPairs[step.pairIndex];
+      if (pair) prefetchSpeech([pair.a, pair.b]);
+    } else if (step.kind === 'read') {
+      const first = splitSentences(lesson.reading.text)[0];
+      if (first) prefetchSpeech(first);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stepIdx]);
 
   useEffect(() => {
     api.setFraction(steps.length ? stepIdx / steps.length : 1);
@@ -100,10 +121,11 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
     setDict('');
     setDictWrongCount(0);
     setEvidenceWrong(null);
+    setEvidenceFound(answerSentences.map(() => false));
     setClozeWrong(null);
     setPairPicked(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [stepIdx]);
+  }, [stepIdx, answerSentences.length]);
 
   useEffect(() => () => cancelSpeech(), []);
 
@@ -142,7 +164,10 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
       setBusy(false);
       await api.wrong({
         title: 'Almost!',
-        message: tries >= 2 ? 'Tip: listen at 0.75x and watch the word order.' : 'Listen to the sentence again and try again.',
+        message:
+          tries >= 2
+            ? `Compare your spelling with the audio word by word at 0.75x. The sentence has ${lesson.listening.dictation.audioText.split(/\s+/).length} words.`
+            : 'Some words are not right yet. Listen again (try 0.75x) and check the word order and the spelling of the verbs.',
         correction: lesson.listening.dictation.audioText,
       });
       setDict('');
@@ -160,7 +185,11 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
       gotoNext();
     } else {
       setGistWrong(i);
-      await api.wrong({ title: 'Almost!', message: 'Listen again without the text. What is the conversation about?', correction: `The right answer is: ${q.options[q.answerIndex]}` });
+      await api.wrong({
+        title: 'Almost!',
+        message: `That option does not match what the speakers say. Question: ${q.question} Listen to the lines again without the text.`,
+        correction: `The right answer is: ${q.options[q.answerIndex]}`,
+      });
       setGistWrong(null);
       setBusy(false);
     }
@@ -178,30 +207,51 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
       setBusy(false);
       gotoNext();
     } else {
-      await api.wrong({ title: 'Almost!', message: 'Listen carefully to the vowel again.', correction: `You heard "${target}" (${step.target === 'a' ? pair.enA : pair.enB})` });
+      await api.wrong({
+        title: 'Almost!',
+        message: `You picked "${side === 'a' ? pair.a : pair.b}", but the audio said "${target}". Play it again and listen to the vowel in the middle.`,
+        correction: `You heard "${target}" (${step.target === 'a' ? pair.enA : pair.enB})`,
+      });
       setBusy(false);
       setPairPicked(null);
     }
   };
 
-  const tapEvidence = async (sentence: string) => {
-    if (busy) return;
-    const answer = lesson.reading.gistQuestion.answer;
+  /** True when `sentence` matches one of the complete answer sentences (a full answer key may need several). */
+  const sentenceAnswers = (sentence: string, key: string): boolean => {
     const a = norm(sentence);
-    const b = norm(answer);
-    // Accept the sentence when it contains the answer, or shares most of its content words.
+    const b = norm(key);
+    if (a.length <= 8) return false;
     const keyWords = b.split(' ').filter((w) => w.length > 2);
     const aWords = new Set(a.split(' '));
     const overlap = keyWords.length ? keyWords.filter((w) => aWords.has(w)).length / keyWords.length : 0;
-    const ok = a.length > 8 && (a.includes(b) || b.includes(a) || overlap >= 0.6);
+    return a.includes(b) || b.includes(a) || overlap >= 0.6;
+  };
+
+  const tapEvidence = async (sentence: string) => {
+    if (busy) return;
+    const keys = answerSentences.length ? answerSentences : [lesson.reading.gistQuestion.answer];
+    const keyIdx = keys.findIndex((k) => sentenceAnswers(sentence, k));
     setBusy(true);
-    if (ok) {
-      await api.correct('Exactly! That is the evidence.', 10);
-      setBusy(false);
-      gotoNext();
+    if (keyIdx >= 0) {
+      const nextFound = evidenceFound.map((f, i) => f || i === keyIdx);
+      setEvidenceFound(nextFound);
+      if (nextFound.every(Boolean)) {
+        await api.correct(keys.length > 1 ? 'Exactly! That is the complete evidence.' : 'Exactly! That is the evidence.', 10);
+        setBusy(false);
+        gotoNext();
+      } else {
+        // Partial answer: keep the tile green and ask for the remaining sentence(s).
+        setBusy(false);
+        setEvidenceWrong(null);
+      }
     } else {
       setEvidenceWrong(sentence);
-      await api.wrong({ title: 'Almost!', message: 'That sentence does not prove the answer.', correction: 'Find the sentence with the key words from the question.' });
+      await api.wrong({
+        title: 'Almost!',
+        message: 'That sentence does not answer the question. Look for the words in the question that come back in the text.',
+        correction: `Find the sentence that proves: ${lesson.reading.gistQuestion.question}`,
+      });
       setBusy(false);
       setEvidenceWrong(null);
     }
@@ -217,7 +267,11 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
       gotoNext();
     } else {
       setClozeWrong(option);
-      await api.wrong({ title: 'Almost!', message: 'Look at the meaning and the word order.', correction: `The right word is: ${check.answer}` });
+      await api.wrong({
+        title: 'Almost!',
+        message: `Read the whole sentence: "${check.before} ___ ${check.after}". Which word fits the meaning and the grammar?`,
+        correction: `The right word is "${check.answer}": ${check.before} ${check.answer} ${check.after}`,
+      });
       setClozeWrong(null);
       setBusy(false);
     }
@@ -251,7 +305,10 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
             lines={lesson.listening.script.map((l, i) => ({ speaker: l.speaker, text: l.text, translation: l.translation, audioKey: audioKey.listen(day, i) }))}
             vocab={vocab}
             blindDefault
+            lockTextUntilPlayed
+            onPlayed={() => setHeardOnce(true)}
           />
+          {!heardOnce && <p className="mt-2 text-center text-[11px] font-bold text-muted">Listen once first. The transcript opens after the first play.</p>}
           <div className="mt-3">
             <ChunkyButton full size="lg" color="green" onClick={gotoNext}>
               Continue to the question
@@ -402,28 +459,43 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
       )}
 
       {/* STEP: evidence highlight */}
-      {step.kind === 'evidence' && (
-        <div className="rounded-3xl border-2 border-line bg-surface p-4">
-          <p className="text-[11px] font-black uppercase tracking-wide text-brandOrange">Find the evidence</p>
-          <p className="mt-1 text-lg font-black text-ink">{lesson.reading.gistQuestion.question}</p>
-          <p className="mt-1 text-xs font-bold text-muted">Tap the sentence from the text that proves the answer.</p>
-          <div className="mt-3 space-y-2">
-            {sentences.map((s, i) => (
-              <button
-                key={i}
-                type="button"
-                disabled={busy}
-                onClick={() => void tapEvidence(s)}
-                className={`block w-full rounded-2xl border-2 px-3 py-2.5 text-left text-[15px] font-bold transition-all active:scale-[0.99] ${
-                  evidenceWrong === s ? 'animate-shake border-brandRed bg-rose-50 text-rose-800 dark:bg-rose-500/15 dark:text-rose-100' : 'border-line bg-surface2 text-ink hover:border-brandOrange'
-                }`}
-              >
-                {s}
-              </button>
-            ))}
+      {step.kind === 'evidence' && (() => {
+        const keys = answerSentences.length ? answerSentences : [lesson.reading.gistQuestion.answer];
+        const foundCount = evidenceFound.filter(Boolean).length;
+        return (
+          <div className="rounded-3xl border-2 border-line bg-surface p-4">
+            <p className="text-[11px] font-black uppercase tracking-wide text-brandOrange">Find the evidence</p>
+            <p className="mt-1 text-lg font-black text-ink">{lesson.reading.gistQuestion.question}</p>
+            <p className="mt-1 text-xs font-bold text-muted">
+              {keys.length > 1
+                ? `This answer needs ${keys.length} sentences. Tap every sentence from the text that proves it (${foundCount}/${keys.length} found).`
+                : 'Tap the sentence from the text that proves the answer.'}
+            </p>
+            <div className="mt-3 space-y-2">
+              {sentences.map((s, i) => {
+                const found = keys.some((k, ki) => evidenceFound[ki] && sentenceAnswers(s, k));
+                return (
+                  <button
+                    key={i}
+                    type="button"
+                    disabled={busy || found}
+                    onClick={() => void tapEvidence(s)}
+                    className={`block w-full rounded-2xl border-2 px-3 py-2.5 text-left text-[15px] font-bold transition-all active:scale-[0.99] ${
+                      evidenceWrong === s
+                        ? 'animate-shake border-brandRed bg-rose-50 text-rose-800 dark:bg-rose-500/15 dark:text-rose-100'
+                        : found
+                          ? 'border-emerald-400 bg-emerald-50 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-100'
+                          : 'border-line bg-surface2 text-ink hover:border-brandOrange'
+                    }`}
+                  >
+                    {s}
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
 
       {/* STEP: connector / word cloze */}
       {step.kind === 'cloze' && (() => {

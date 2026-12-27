@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Ear, Eye, EyeOff, Pause, Play, RotateCcw, Volume2, X } from 'lucide-react';
 import type { ReadingVocab } from '../../types';
-import { speakDutch, speakWord, cancelSpeech } from '../../ai/speech';
+import { speakDutch, speakWord, cancelSpeech, prefetchSpeech } from '../../ai/speech';
 import { LEMMA_BY_ID } from '../../curriculum/seedLemmas';
 import { englishHint } from '../../utils/text';
 
@@ -19,6 +19,10 @@ interface KaraokeReaderProps {
   blindDefault?: boolean;
   /** Show the "Blind / Toon tekst" toggle. */
   allowBlindToggle?: boolean;
+  /** Hide the transcript and its toggle until the learner has played the audio once. */
+  lockTextUntilPlayed?: boolean;
+  /** Called when playback starts for the first time. */
+  onPlayed?: () => void;
   onWordTap?: (word: string, lineIndex: number) => void;
   className?: string;
 }
@@ -33,8 +37,9 @@ interface WordInfo {
 
 const cleanWord = (w: string) => w.toLowerCase().replace(/^[^a-zà-öø-ÿ0-9']+|[^a-zà-öø-ÿ0-9']+$/gi, '');
 
-export function KaraokeReader({ lines, vocab = [], blindDefault = false, allowBlindToggle = true, onWordTap, className = '' }: KaraokeReaderProps) {
+export function KaraokeReader({ lines, vocab = [], blindDefault = false, allowBlindToggle = true, lockTextUntilPlayed = false, onPlayed, onWordTap, className = '' }: KaraokeReaderProps) {
   const [blind, setBlind] = useState(blindDefault);
+  const [playedOnce, setPlayedOnce] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [rate, setRate] = useState<1 | 0.75>(1);
   const [activeLine, setActiveLine] = useState<number | null>(null);
@@ -97,15 +102,28 @@ export function KaraokeReader({ lines, vocab = [], blindDefault = false, allowBl
       });
     });
 
+  const playedRef = useRef(false);
+  const markPlayed = () => {
+    // Side effect stays outside the state updater (React can call updaters twice in dev).
+    if (playedRef.current) return;
+    playedRef.current = true;
+    setPlayedOnce(true);
+    onPlayed?.();
+  };
+
   const playFrom = async (start: number) => {
     runRef.current++;
     const run = runRef.current;
     cancelSpeech();
+    markPlayed();
     setPlaying(true);
     for (let i = start; i < lines.length; i++) {
       if (run !== runRef.current) return;
       setActiveLine(i);
       setActiveWord(-1);
+      // Warm the next line while this one plays (no-op without a Gemini key or on a cache hit).
+      const nextLine = lines[i + 1];
+      if (nextLine) prefetchSpeech(nextLine.text, nextLine.speaker === 'B' ? 'B' : 'A');
       await speakLine(lines[i].text, lines[i].audioKey, run, lines[i].speaker === 'B' ? 'B' : 'A');
     }
     if (run === runRef.current) {
@@ -127,6 +145,7 @@ export function KaraokeReader({ lines, vocab = [], blindDefault = false, allowBl
     runRef.current++;
     const run = runRef.current;
     cancelSpeech();
+    markPlayed();
     setPlaying(false);
     setActiveLine(i);
     setActiveWord(-1);
@@ -193,7 +212,7 @@ export function KaraokeReader({ lines, vocab = [], blindDefault = false, allowBl
             </button>
           ))}
         </div>
-        {allowBlindToggle && (
+        {allowBlindToggle && (!lockTextUntilPlayed || playedOnce) && (
           <button
             type="button"
             onClick={() => setBlind((b) => !b)}
@@ -242,15 +261,19 @@ export function KaraokeReader({ lines, vocab = [], blindDefault = false, allowBl
           <Ear size={34} className="text-brandPurple" />
           <p className="text-sm font-extrabold text-ink">Blind listening</p>
           <p className="max-w-xs text-xs font-bold text-muted">
-            Press LISTEN and listen first without text. How many words do you recognise? Then turn on the text.
+            {lockTextUntilPlayed && !playedOnce
+              ? 'Press LISTEN and listen once without text. The transcript opens after your first listen.'
+              : 'Press LISTEN and listen first without text. How many words do you recognise? Then turn on the text.'}
           </p>
-          <button
-            type="button"
-            onClick={() => setBlind(false)}
-            className="press3d inline-flex items-center gap-1.5 rounded-xl border-2 border-line bg-surface px-3 py-1.5 text-xs font-black text-ink"
-          >
-            <Eye size={14} /> SHOW TEXT
-          </button>
+          {(!lockTextUntilPlayed || playedOnce) && (
+            <button
+              type="button"
+              onClick={() => setBlind(false)}
+              className="press3d inline-flex items-center gap-1.5 rounded-xl border-2 border-line bg-surface px-3 py-1.5 text-xs font-black text-ink"
+            >
+              <Eye size={14} /> SHOW TEXT
+            </button>
+          )}
         </div>
       ) : (
         <div className="space-y-2.5">

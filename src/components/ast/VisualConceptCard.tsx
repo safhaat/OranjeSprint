@@ -220,13 +220,15 @@ export function VisualConceptCard({ screen, day, index, api, onDone, doneLabel =
     if (!check) return;
     if (i === check.answerIndex) {
       setWrongIdx(null);
-      await api.correct(check.explanation ?? 'Well spotted!', 10);
+      await api.correct('Well spotted!', 10);
       onDone();
     } else {
       setWrongIdx(i);
+      // Targeted explanation: say why the picked option is wrong and why the right one works.
+      const why = check.explanation ? `${`You picked: ${check.options[i]}. `}${check.explanation}` : 'Look at the rule and examples again, then try once more.';
       await api.wrong({
         title: 'Almost!',
-        message: 'Look at the picture again and try again.',
+        message: why,
         correction: `The right answer is: ${check.options[check.answerIndex]}`,
       });
       setWrongIdx(null);

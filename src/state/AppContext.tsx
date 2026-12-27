@@ -52,6 +52,8 @@ export interface Profile {
   errorCount: number;
   phraseCount: number;
   totalLemmas: number;
+  /** Cards introduced today (words + phrases), used for the daily-cap display. */
+  introducedToday: number;
 }
 
 interface AppContextValue {
@@ -83,16 +85,20 @@ export function AppProvider({ children }: { children: ReactNode }) {
     errorCount: 0,
     phraseCount: 0,
     totalLemmas: LEMMAS.length,
+    introducedToday: 0,
   });
 
   const refresh = useCallback(async () => {
     try {
-      const [knownWords, dueCount, dayRows, errorCount, phraseCount] = await Promise.all([
+      const todayStart = new Date();
+      todayStart.setHours(0, 0, 0, 0);
+      const [knownWords, dueCount, dayRows, errorCount, phraseCount, introducedToday] = await Promise.all([
         countKnownWords(),
         countDue(),
         db.days.toArray(),
         db.errorJournal.filter((e) => !e.resolved).count(),
         db.phraseLog.count(),
+        db.fsrsCards.filter((c) => c.createdAt >= todayStart.getTime() && c.kind !== 'error').count(),
       ]);
       setProfile((prev) => ({
         ...prev,
@@ -104,6 +110,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         errorCount,
         phraseCount,
         totalLemmas: LEMMAS.length,
+        introducedToday,
       }));
     } catch (e) {
       console.error('Failed to load profile', e);

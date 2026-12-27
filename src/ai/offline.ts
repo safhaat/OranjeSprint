@@ -2,6 +2,15 @@
 import type { ChatTurn, RoleplayReply, WritingGrade } from '../types';
 import { localDiff } from './validator';
 
+/** Lowercase words without punctuation, used for word-bag and overlap checks. */
+function normalizeWords(text: string): string[] {
+  return text
+    .toLowerCase()
+    .replace(/[^a-zà-öø-ÿ0-9'\s]/gi, ' ')
+    .split(/\s+/)
+    .filter(Boolean);
+}
+
 type RuleTo = string | ((match: string, ...groups: string[]) => string);
 
 interface Rule {
@@ -34,6 +43,19 @@ const HET_KAAL: Record<string, string> = {
   koude: 'koud',
   lange: 'lang',
   korte: 'kort',
+};
+
+// Short, category-specific reasons shown in offline writing feedback.
+const OFFLINE_TAG_TIPS: Record<string, string> = {
+  zijn_hebben: 'use the right form of zijn/hebben with the subject (ik ben, hij heeft).',
+  v2_order: 'keep the verb in position 2; after a time word the subject comes after the verb.',
+  bijzin: 'in an omdat-clause the verb goes to the end.',
+  de_het: 'check de or het with the noun.',
+  adjectief: 'use -e after de-words and after een + het-word no -e; compare with dan.',
+  modaal: 'use the right modal form and put the second verb at the end.',
+  perfectum: 'movement verbs take zijn; check the participle.',
+  niet_geen: 'use geen before a noun and niet for the rest.',
+  overig: 'check the reflexive pronoun.',
 };
 
 // Common A0-A2 mistakes. Each rule is a safe, deterministic rewrite.
@@ -72,10 +94,9 @@ const RULES: Rule[] = [
   },
   // omdat-clause: finite verb (zijn/hebben) goes to the end ("omdat ik ben moe" -> "omdat ik moe ben")
   { re: /\bomdat (ik|jij|hij|zij|het|wij|jullie|u) (ben|bent|is|zijn|heb|hebt|heeft|hebben) ([^.,!?;]+)/gi, to: 'omdat $1 $3 $2', tag: 'bijzin' },
-  // perfectum: movement/change of state takes zijn
-  { re: /\bik ben naar (\w+) gefietst\b/gi, to: 'ik heb naar $1 gefietst', tag: 'perfectum' },
+  // perfectum: movement with a destination takes zijn. "Heb ... gefietst" is also correct (focus on the activity),
+  // so only clear cases are rewritten.
   { re: /\bik heb naar (\w+) gegaan\b/gi, to: 'ik ben naar $1 gegaan', tag: 'perfectum' },
-  { re: /\bik heb naar (\w+) gefietst\b/gi, to: 'ik ben naar $1 gefietst', tag: 'perfectum' },
   { re: /\bik heb thuis gebleven\b/gi, to: 'ik ben thuis gebleven', tag: 'perfectum' },
   // de / het
   { re: /\bde (huis|boek|raam|bed|kind|meisje|station|kantoor)\b/gi, to: 'het $1', tag: 'de_het' },
@@ -92,6 +113,14 @@ const RULES: Rule[] = [
   { re: /\bmeer slim\b/gi, to: 'slimmer', tag: 'adjectief' },
   { re: /\bik vergis\b(?! me)/gi, to: 'ik vergis me', tag: 'overig' },
 ];
+
+/** True when two sentences use the same words in another valid order, ignoring case and punctuation. */
+export function sameWordBag(a: string, b: string): boolean {
+  const wa = normalizeWords(a);
+  const wb = normalizeWords(b);
+  if (!wa.length || wa.length !== wb.length) return false;
+  return [...wa].sort().join(' ') === [...wb].sort().join(' ');
+}
 
 /** Rule-based grading when no AI key is available. Honest but limited. */
 export function offlineWritingGrade(prompt: string, text: string, sample?: string): WritingGrade {
@@ -110,13 +139,12 @@ export function offlineWritingGrade(prompt: string, text: string, sample?: strin
 
   const diff = localDiff(text, corrected);
   const tagList = [...tags];
+  const tips = [...new Set(tagList.map((t) => OFFLINE_TAG_TIPS[t] ?? 'compare the red and green words'))];
   let feedback: string;
-  if (tagList.length) {
-    feedback = `Look closely at: ${tagList.join(', ')}. Compare your sentence with the correction.`;
-  } else if (sample) {
-    feedback = 'No clear mistake found. Compare your sentence with the example.';
+  if (tips.length) {
+    feedback = `Why: ${tips.join(' ')}`;
   } else {
-    feedback = 'No clear mistake found. Keep practising short, clear sentences.';
+    feedback = 'No clear rule-based mistake found. A different but correct wording is not an error.';
   }
   if (feedback.length > 180) feedback = feedback.slice(0, 177) + '…';
   return {

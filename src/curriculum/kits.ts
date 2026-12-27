@@ -5,7 +5,7 @@ import { KIT_DE_HET, KIT_MODALS, KIT_NIET_GEEN, KIT_NUMBERS_TIME, KIT_QUESTIONS,
 import { KIT_ADJECTIVES, KIT_BIJZIN, KIT_IMPERFECTUM, KIT_PERFECTUM, KIT_SEPARABLE } from './kitsB';
 import { KIT_ER, KIT_INFINITIVE, KIT_PASSIVE, KIT_RELATIVE, KIT_ZOU_REFLEXIVE } from './kitsC';
 import { KIT_CLUSTERS, KIT_CONTRACTIONS, KIT_DAILY_LIFE, KIT_PARTICLES } from './kitsD';
-import { KIT_ARGUMENTATION, KIT_EXAM, KIT_REVIEW } from './kitsE';
+import { KIT_ARGUMENTATION, KIT_EXAM, KIT_REVIEW, KIT_REVIEW_A1 } from './kitsE';
 
 export const KITS: Record<string, Kit> = {
   questions: KIT_QUESTIONS,
@@ -31,6 +31,7 @@ export const KITS: Record<string, Kit> = {
   argumentation: KIT_ARGUMENTATION,
   exam: KIT_EXAM,
   review: KIT_REVIEW,
+  review_a1: KIT_REVIEW_A1,
 };
 
 export type Boss = NonNullable<SpeakingBlock['boss']>;

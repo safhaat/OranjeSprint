@@ -7,7 +7,7 @@ import {
   type RecorderHandle,
 } from '../../ai/speech';
 import { hasGroqKey } from '../../ai/providers';
-import { loadSettings } from '../../state/settings';
+import { getGroqKey } from '../../state/keys';
 import type { SttMode } from '../../types';
 
 export interface VoiceInputApi {
@@ -32,7 +32,14 @@ function errText(e: unknown): string {
 
 /** Mic input abstraction: Groq Whisper (MediaRecorder) -> browser SpeechRecognition -> manual typing. */
 export function useVoiceInput(): VoiceInputApi {
-  const [mode] = useState<SttMode>(() => getSttMode(hasGroqKey()));
+  const [mode, setMode] = useState<SttMode>(() => getSttMode(hasGroqKey()));
+
+  // A key can be added or removed in Settings while the app is open; re-check when the hook mounts or regains focus.
+  useEffect(() => {
+    const sync = () => setMode(getSttMode(hasGroqKey()));
+    window.addEventListener('focus', sync);
+    return () => window.removeEventListener('focus', sync);
+  }, []);
   const [recording, setRecording] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -90,9 +97,9 @@ export function useVoiceInput(): VoiceInputApi {
           setError('No audio recorded.');
           return null;
         }
-        const key = loadSettings().groqKey.trim();
+        const key = getGroqKey();
         if (!key) {
-          setError('No Groq key set.');
+          setError('No Groq key set. Add one in Settings, or type your answer.');
           return null;
         }
         const text = await transcribeGroq(blob, key);

@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Eye, Headphones, Layers, RotateCcw, Volume2 } from 'lucide-react';
 import { buildBlitzQueue, gradeCard, Rating, ratingFromLabel } from '../../engines/fsrsEngine';
 import { feedback } from '../../engines/feedback';
-import { cancelSpeech, speakDutch } from '../../ai/speech';
+import { cancelSpeech, prefetchSpeech, speakDutch } from '../../ai/speech';
 import type { FSRSCardRow, LessonAst } from '../../types';
 import type { SessionApi } from './types';
 import { englishHint } from '../../utils/text';
@@ -68,6 +68,9 @@ export function BlitzStage({ day, rescue = false, lesson, api, onComplete }: Bli
     setWrongPick(null);
     const row = current.row;
     void speakDutch(row.front, { audioKey: row.audioKey, rate: 0.88 });
+    // Warm the next card while this one is answered (no-op without a Gemini key or on a cache hit).
+    const nextCard = items && idx + 1 < items.length ? items[idx + 1] : null;
+    if (nextCard) prefetchSpeech(nextCard.row.front);
     const t = window.setTimeout(() => setTextVisible(true), 600);
     api.setFraction(items && items.length ? Math.min(1, idx / Math.max(items.length, totalPlanned, 1)) : 0);
     return () => window.clearTimeout(t);

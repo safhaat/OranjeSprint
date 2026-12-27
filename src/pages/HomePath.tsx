@@ -248,7 +248,7 @@ export function HomePath({ onStart }: HomePathProps) {
             <div className="mt-3 flex items-center gap-2.5 border-t-2 border-line pt-3">
               <ToneRing value={Math.min(1, profile.knownWords / 2500)} size={34} stroke={5} />
               <p className="text-xs font-black text-ink">
-                {profile.knownWords.toLocaleString('en-US')} / 2,500 words active
+                {profile.knownWords.toLocaleString('en-US')} / 2,500 words reviewed
               </p>
               {streak > 0 && (
                 <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-orange-100 px-2 py-0.5 text-[11px] font-black text-brandOrange dark:bg-orange-500/20">

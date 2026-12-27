@@ -6,10 +6,10 @@ import {
   ChevronDown,
   Circle,
   Download,
-  KeyRound,
   Moon,
   RefreshCw,
   Server,
+  Settings as SettingsIcon,
   Sun,
   Trash2,
   Upload,
@@ -17,8 +17,8 @@ import {
 } from 'lucide-react';
 import { db } from '../db/dexie';
 import { errorBreakdown } from '../engines/fsrsEngine';
-import { clearLessonCache, testProvider } from '../ai/providers';
-import { BAKED_GEMINI_KEY, BAKED_GROQ_KEY, DEFAULT_TTS_MODEL, TTS_VOICES } from '../ai/defaults';
+import { clearLessonCache } from '../ai/providers';
+import { DEFAULT_TTS_MODEL, TTS_VOICES } from '../ai/defaults';
 import { audioPackStats, buildAudioRequest, clearAudioPack, importAudioPackJson, type AudioRequest } from '../ai/audioPack';
 import { useApp, effectiveStreak } from '../state/AppContext';
 import type { ErrorRow } from '../types';
@@ -51,10 +51,6 @@ const TAG_LABEL: Record<string, string> = {
   overig: 'other',
 };
 
-const inputCls =
-  'mt-1 w-full rounded-xl border-2 border-line bg-surface2 px-3 py-2 text-sm font-bold text-ink outline-none placeholder:text-muted focus:border-brandSky';
-const labelCls = 'block text-[11px] font-black uppercase tracking-wide text-muted';
-
 function downloadJson(name: string, data: unknown) {
   const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
@@ -73,18 +69,15 @@ function formatBytes(n: number): string {
   return `${(n / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-function keyStatus(stored: string, baked: string, custom: boolean): string {
-  if (!stored.trim()) return 'empty';
-  return custom ? 'own key' : 'built-in default';
+interface InsightsProps {
+  onOpenSettings?: () => void;
 }
 
-export function Insights() {
+export function Insights({ onOpenSettings }: InsightsProps) {
   const { settings, updateSettings, toggleTheme, stats, profile, refresh } = useApp();
 
   const [tags, setTags] = useState<{ tag: string; count: number; open: number }[]>([]);
   const [recent, setRecent] = useState<ErrorRow[]>([]);
-  const [testResult, setTestResult] = useState<{ provider: string; ok: boolean; message: string } | null>(null);
-  const [testing, setTesting] = useState<string | null>(null);
   const [audioStats, setAudioStats] = useState<{ count: number; bytes: number; newest: number | null }>({ count: 0, bytes: 0, newest: null });
   const [packBusy, setPackBusy] = useState(false);
   const [packMsg, setPackMsg] = useState<{ ok: boolean; text: string } | null>(null);
@@ -121,9 +114,6 @@ export function Insights() {
   const currentLevel = profile.completedDays >= 90 ? 'B1+' : profile.completedDays >= 65 ? 'B1' : profile.completedDays >= 35 ? 'A2' : profile.completedDays >= 15 ? 'A1' : 'A0';
   const startDay = Math.min(90, Math.max(1, profile.completedDays + 1));
 
-  const geminiCustom = settings.geminiKey.trim() !== BAKED_GEMINI_KEY;
-  const groqCustom = settings.groqKey.trim() !== BAKED_GROQ_KEY;
-
   const resolveError = async (id?: number) => {
     if (id === undefined) return;
     await db.errorJournal.update(id, { resolved: true });
@@ -137,17 +127,6 @@ export function Insights() {
     if (ids.length) await db.errorJournal.bulkDelete(ids);
     await loadErrors();
     await refresh();
-  };
-
-  const runTest = async (provider: 'gemini' | 'groq') => {
-    setTesting(provider);
-    setTestResult(null);
-    try {
-      const res = await testProvider(provider);
-      setTestResult({ provider, ...res });
-    } finally {
-      setTesting(null);
-    }
   };
 
   const makeRequest = async () => {
@@ -214,7 +193,7 @@ export function Insights() {
           <div className="min-w-0 flex-1">
             <p className="text-[11px] font-black uppercase tracking-wide text-muted">Active vocabulary</p>
             <p className="text-2xl font-black leading-tight text-ink">
-              {formatNumber(profile.knownWords)} <span className="text-base font-extrabold text-muted">/ 2,500</span>
+              {formatNumber(profile.knownWords)} <span className="text-base font-extrabold text-muted">/ 2,500 active</span>
             </p>
             <p className="text-xs font-bold text-muted">
               {profile.knownWords >= 2500 ? 'Goal reached! Keep reviewing.' : `${formatNumber(Math.max(0, 2500 - profile.knownWords))} words to go to the B1+ goal.`}
@@ -342,7 +321,8 @@ export function Insights() {
           <Server size={17} className="text-brandPurple" /> Audio & pronunciation
         </h2>
         <p className="mt-1 text-[11px] font-bold text-muted">
-          Every Dutch pronunciation goes first through Google Gemini TTS ({DEFAULT_TTS_MODEL}, voices {TTS_VOICES.A} and {TTS_VOICES.B}) with your key. Each clip is made once and then stored locally.
+          Dutch audio plays at once from a cached clip or your device voice. When you add your own Gemini key in Settings, a Gemini TTS clip
+          ({DEFAULT_TTS_MODEL}, voices {TTS_VOICES.A} and {TTS_VOICES.B}) is made in the background and stored locally for the next play.
         </p>
 
         <div className="mt-3 grid grid-cols-3 gap-2 text-center">
@@ -361,7 +341,7 @@ export function Insights() {
         </div>
 
         <div className="mt-3 flex items-center justify-between gap-2">
-          <p className="text-[10px] font-bold text-muted">The app first uses Gemini TTS with your key. On a network or quota error it tries a second Gemini TTS model and then retries. The browser voice is only the last fallback.</p>
+          <p className="text-[10px] font-bold text-muted">If Gemini returns a quota or key error, Gemini TTS pauses and the device voice keeps working. Cached clips are reused without a network request.</p>
           <button type="button" onClick={() => void wipeAudio()} disabled={audioStats.count === 0} className="inline-flex shrink-0 items-center gap-1 text-[11px] font-bold text-muted underline disabled:opacity-40">
             <Trash2 size={12} /> Clear audio cache
           </button>
@@ -399,94 +379,24 @@ export function Insights() {
         <button type="button" onClick={() => setShowAdvanced((v) => !v)} aria-expanded={showAdvanced} className="flex w-full items-center justify-between gap-2 text-left">
           <div>
             <h2 className="flex items-center gap-1.5 text-base font-black text-ink">
-              <KeyRound size={17} className="text-brandOrange" /> Advanced & settings
+              <SettingsIcon size={17} className="text-brandOrange" /> Theme, cache & audio pack
             </h2>
-            <p className="mt-0.5 text-[11px] font-bold text-muted">AI works out of the box. Here you can manage your own keys, theme and cache.</p>
+            <p className="mt-0.5 text-[11px] font-bold text-muted">Keys and voice options live in Settings. Here you manage theme, cache and the offline audio pack.</p>
           </div>
           <ChevronDown size={20} className={`shrink-0 text-muted transition-transform ${showAdvanced ? 'rotate-180' : ''}`} />
         </button>
 
         {showAdvanced && (
           <div className="mt-3">
-            <div className="rounded-2xl border-2 border-line bg-surface2 p-3">
-              <div className="flex items-center justify-between gap-2">
-                <label className={labelCls} htmlFor="gemini-key">
-                  Google AI Studio (Gemini)
-                </label>
-                <span className={`rounded-full px-2 py-0.5 text-[10px] font-black ${hasKey(settings.geminiKey) ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-100' : 'bg-surface text-muted'}`}>
-                  {keyStatus(settings.geminiKey, BAKED_GEMINI_KEY, geminiCustom)}
-                </span>
+            {onOpenSettings && (
+              <div className="mb-3">
+                <ChunkyButton full size="md" color="sky" icon={<SettingsIcon size={15} />} onClick={onOpenSettings}>
+                  Open Settings (keys, voice)
+                </ChunkyButton>
               </div>
-              <input
-                id="gemini-key"
-                type="password"
-                value={settings.geminiKey}
-                onChange={(e) => updateSettings({ geminiKey: e.target.value })}
-                placeholder="AIza…"
-                autoComplete="off"
-                spellCheck={false}
-                className={inputCls}
-              />
-              <div className="mt-1.5 grid grid-cols-2 gap-2">
-                <div>
-                  <label className={labelCls} htmlFor="gemini-model">
-                    Chat model
-                  </label>
-                  <input id="gemini-model" value={settings.geminiModel} onChange={(e) => updateSettings({ geminiModel: e.target.value })} className={inputCls} spellCheck={false} />
-                </div>
-                <div className="flex items-end">
-                  <ChunkyButton size="sm" color="sky" disabled={testing !== null} onClick={() => void runTest('gemini')} className="w-full">
-                    {testing === 'gemini' ? 'Test…' : 'Test Gemini'}
-                  </ChunkyButton>
-                </div>
-              </div>
-              <p className="mt-1 text-[10px] font-bold text-muted">
-                Used for lessons, writing feedback and TTS ({DEFAULT_TTS_MODEL}).
-              </p>
-            </div>
-
-            <div className="mt-3 rounded-2xl border-2 border-line bg-surface2 p-3">
-              <div className="flex items-center justify-between gap-2">
-                <label className={labelCls} htmlFor="groq-key">
-                  Groq
-                </label>
-                <span className={`rounded-full px-2 py-0.5 text-[10px] font-black ${hasKey(settings.groqKey) ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-100' : 'bg-surface text-muted'}`}>
-                  {keyStatus(settings.groqKey, BAKED_GROQ_KEY, groqCustom)}
-                </span>
-              </div>
-              <input
-                id="groq-key"
-                type="password"
-                value={settings.groqKey}
-                onChange={(e) => updateSettings({ groqKey: e.target.value })}
-                placeholder="gsk_…"
-                autoComplete="off"
-                spellCheck={false}
-                className={inputCls}
-              />
-              <div className="mt-1.5 grid grid-cols-2 gap-2">
-                <div>
-                  <label className={labelCls} htmlFor="groq-model">
-                    Chat model
-                  </label>
-                  <input id="groq-model" value={settings.groqModel} onChange={(e) => updateSettings({ groqModel: e.target.value })} className={inputCls} spellCheck={false} />
-                </div>
-                <div className="flex items-end">
-                  <ChunkyButton size="sm" color="orange" disabled={testing !== null} onClick={() => void runTest('groq')} className="w-full">
-                    {testing === 'groq' ? 'Test…' : 'Test Groq'}
-                  </ChunkyButton>
-                </div>
-              </div>
-              <p className="mt-1 text-[10px] font-bold text-muted">Used for Whisper speech recognition and as an AI fallback.</p>
-            </div>
-
-            {testResult && (
-              <p className={`mt-2 rounded-xl px-3 py-2 text-xs font-bold ${testResult.ok ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-100' : 'bg-rose-100 text-rose-800 dark:bg-rose-500/20 dark:text-rose-100'}`}>
-                {testResult.provider === 'gemini' ? 'Gemini' : 'Groq'}: {testResult.message}
-              </p>
             )}
 
-            <div className="mt-3 grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
                 onClick={() => {
@@ -534,7 +444,7 @@ export function Insights() {
             {cacheMsg && <p className="mt-1 text-[11px] font-bold text-muted">{cacheMsg}</p>}
 
             <p className="mt-3 text-[10px] font-bold text-muted">
-              {profile.totalLemmas} starter words in the database • {formatNumber(profile.knownWords)} actively known • mistakes are queued automatically as FSRS cards for tomorrow.
+              {profile.totalLemmas} starter words in the database • {formatNumber(profile.introducedToday)} cards introduced today (daily caps: 25 non-cognate + 50 cognate, phrase cards included) • {formatNumber(profile.knownWords)} words reviewed at least once (active) • seeded words only count as known after you review them • mistakes are queued automatically as FSRS cards for tomorrow.
             </p>
           </div>
         )}
@@ -543,6 +453,3 @@ export function Insights() {
   );
 }
 
-function hasKey(value: string): boolean {
-  return value.trim().length > 0;
-}

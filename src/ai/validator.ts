@@ -203,6 +203,7 @@ export const roleplayReplySchema = z.object({
   translation: z.string().default(''),
   tipAr: z.string().optional(),
   tipEn: z.string().optional(),
+  missionDone: z.array(z.boolean()).optional(),
 });
 
 export type WritingGradeDraft = z.infer<typeof writingGradeSchema>;
@@ -377,6 +378,7 @@ export function validateRoleplay(raw: unknown): RoleplayReply {
     translation: p.translation ?? '',
     tipAr: p.tipAr && !hasArabic(p.tipAr) ? clampShort(p.tipAr, 160) : undefined,
     tipEn: p.tipEn ? clampShort(p.tipEn, 160) : undefined,
+    missionDone: p.missionDone ? p.missionDone.slice(0, 3).map(Boolean) : undefined,
   };
 }
 

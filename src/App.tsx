@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { BarChart3, Flame, Gamepad2, Map, Mic, Volume2, VolumeX, Zap } from 'lucide-react';
+import { BarChart3, Flame, Gamepad2, Map, Mic, Settings as SettingsIcon, Volume2, VolumeX, Zap } from 'lucide-react';
 import { useApp, effectiveStreak } from './state/AppContext';
 import { feedback } from './engines/feedback';
 import { AnimatedNumber } from './utils/AnimatedNumber';
@@ -9,6 +9,7 @@ import { DailySession } from './pages/DailySession';
 import { Arcade } from './pages/Arcade';
 import { SpeakSandbox } from './pages/SpeakSandbox';
 import { Insights } from './pages/Insights';
+import { SettingsPage } from './pages/Settings';
 
 type Tab = 'home' | 'arcade' | 'speak' | 'insights';
 
@@ -51,6 +52,7 @@ export default function App() {
   const { stats, profile, refresh, settings, updateSettings } = useApp();
   const [tab, setTab] = useState<Tab>(tabFromUrl);
   const [session, setSession] = useState<{ day: number; mode: 'full' | 'rescue' } | null>(null);
+  const [showSettings, setShowSettings] = useState(false);
   const streak = effectiveStreak(stats);
   const pathPct = Math.min(100, Math.round((profile.completedDays / 90) * 100));
 
@@ -90,8 +92,8 @@ export default function App() {
   return (
     <div className="min-h-full bg-page text-ink">
       {/* App header */}
-      <header className="safe-top sticky top-0 z-40">
-        <div className="glass relative overflow-hidden border-b-2 border-line">
+      <header className="sticky top-0 z-40">
+        <div className="glass safe-top relative overflow-hidden border-b-2 border-line">
           <div className="pointer-events-none absolute inset-x-0 -top-20 h-28 bg-gradient-to-b from-brandOrange/25 to-transparent" />
           <div className="relative mx-auto flex h-16 w-full max-w-md items-center justify-between gap-2 px-4">
             <button type="button" onClick={() => switchTab('home')} className="flex items-center gap-2.5 transition-transform active:scale-[0.97]">
@@ -117,6 +119,18 @@ export default function App() {
                 <Flame size={13} className={`fill-brandOrange text-brandOrange ${streak > 0 ? 'animate-pulse' : ''}`} />
                 {streak}
               </motion.span>
+              <button
+                type="button"
+                onClick={() => {
+                  feedback.tap();
+                  setShowSettings(true);
+                }}
+                aria-label="Settings"
+                title="Settings"
+                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-line bg-surface text-muted transition-colors active:scale-90"
+              >
+                <SettingsIcon size={14} />
+              </button>
               <button
                 type="button"
                 onClick={toggleSound}
@@ -172,7 +186,7 @@ export default function App() {
             {tab === 'home' && <HomePath onStart={startSession} />}
             {tab === 'arcade' && <Arcade />}
             {tab === 'speak' && <SpeakSandbox />}
-            {tab === 'insights' && <Insights />}
+            {tab === 'insights' && <Insights onOpenSettings={() => setShowSettings(true)} />}
           </motion.div>
         </AnimatePresence>
       </main>
@@ -216,6 +230,9 @@ export default function App() {
           })}
         </div>
       </nav>
+
+      {/* Settings page overlay */}
+      {showSettings && <SettingsPage onClose={() => setShowSettings(false)} />}
 
       {/* Stage runner overlay */}
       {session && (

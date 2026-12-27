@@ -8,9 +8,17 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "icons": "node scripts/gen-icons.mjs"
+    "test": "vitest run",
+    "icons": "node scripts/gen-icons.mjs",
+    "android:icons": "node scripts/gen-android-assets.mjs",
+    "android:sync": "npm run build && cap sync android",
+    "android:apk": "cd android && gradlew assembleRelease"
   },
   "dependencies": {
+    "@capacitor-community/text-to-speech": "^6.1.0",
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/cli": "^7.6.11",
+    "@capacitor/core": "^7.6.11",
     "canvas-confetti": "^1.9.3",
     "dexie": "^4.0.11",
     "lucide-react": "^0.525.0",
@@ -30,6 +38,7 @@
     "tailwindcss": "^3.4.17",
     "typescript": "~5.8.3",
     "vite": "^7.0.0",
-    "vite-plugin-pwa": "^1.0.0"
+    "vite-plugin-pwa": "^1.0.0",
+    "vitest": "^5.1.2"
   }
 }

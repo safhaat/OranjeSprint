@@ -154,9 +154,10 @@ export async function buildBlitzQueue(day: number, limit: number, lesson?: Lesso
   }
 
   const existingLemmaIds = new Set(all.map((c) => c.lemmaId).filter(Boolean));
-  const createdToday = all.filter((c) => c.createdAt >= dayStart);
+  // New-card caps count everything introduced today, including phrase cards (they are cognate-like filler).
+  const createdToday = all.filter((c) => c.createdAt >= dayStart && c.kind !== 'error');
   let nonCogToday = createdToday.filter((c) => c.kind === 'word' && !c.cognate).length;
-  let cogToday = createdToday.filter((c) => c.kind === 'word' && c.cognate).length;
+  let cogToday = createdToday.filter((c) => (c.kind === 'word' && c.cognate) || c.kind === 'phrase').length;
 
   const candidates = lemmasUpTo(day)
     .filter((l) => !existingLemmaIds.has(l.id))
@@ -182,17 +183,20 @@ export async function buildBlitzQueue(day: number, limit: number, lesson?: Lesso
     }
   }
 
-  // Phrase cards fill remaining slots so the blitz always has content.
+  // Phrase cards fill remaining slots up to the cognate daily cap, so every day has content
+  // without going over the documented new-card limit.
   if (queue.length < limit && lesson) {
-    const existingIds = new Set(all.map((c) => c.id));
-    const phrases = phraseCandidates(lesson, day).filter((p) => !existingIds.has(p.id));
-    const need = limit - queue.length;
-    const picked = phrases.slice(0, need);
-    if (picked.length) {
-      await db.fsrsCards.bulkPut(picked);
-      for (const p of picked) {
-        queue.push(p);
-        seen.add(p.id);
+    const phraseRoom = Math.max(0, NEW_COGNATE_CAP - cogToday);
+    if (phraseRoom > 0) {
+      const existingIds = new Set(all.map((c) => c.id));
+      const phrases = phraseCandidates(lesson, day).filter((p) => !existingIds.has(p.id));
+      const picked = phrases.slice(0, Math.min(limit - queue.length, phraseRoom));
+      if (picked.length) {
+        await db.fsrsCards.bulkPut(picked);
+        for (const p of picked) {
+          queue.push(p);
+          seen.add(p.id);
+        }
       }
     }
   }

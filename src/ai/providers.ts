@@ -5,6 +5,7 @@ import { buildOfflineLesson } from '../curriculum/fallbackLessons';
 import { lemmasForDay } from '../engines/fsrsEngine';
 import type { ChatTurn, DayPlan, LessonAst, RoleplayReply, WritingGrade } from '../types';
 import { loadSettings } from '../state/settings';
+import { getGeminiKey, getGroqKey } from '../state/keys';
 import { DEFAULT_GEMINI_MODEL, DEFAULT_GROQ_MODEL } from './defaults';
 import { offlineRoleplayReply, offlineWritingGrade } from './offline';
 import {
@@ -28,11 +29,21 @@ export interface LessonResult {
 function keys() {
   const s = loadSettings();
   return {
-    geminiKey: s.geminiKey.trim(),
-    groqKey: s.groqKey.trim(),
+    geminiKey: getGeminiKey(),
+    groqKey: getGroqKey(),
     geminiModel: s.geminiModel.trim() || DEFAULT_GEMINI_MODEL,
     groqModel: s.groqModel.trim() || DEFAULT_GROQ_MODEL,
   };
+}
+
+/** Turn a provider HTTP status into an action the learner can take. The key value is never included. */
+export function describeProviderError(provider: 'gemini' | 'groq', status: number): string {
+  const name = provider === 'gemini' ? 'Gemini' : 'Groq';
+  if (status === 400 || status === 401 || status === 403) return `${name} rejected this key (HTTP ${status}). Check that the key is complete and active in Settings.`;
+  if (status === 404) return `${name} does not offer this model for your key (HTTP 404). Check the model name in Settings.`;
+  if (status === 429) return `${name} quota or rate limit reached (HTTP 429). Try again later, check your plan in the provider console, or keep using the offline activities.`;
+  if (status >= 500) return `${name} is having a service problem (HTTP ${status}). Try again in a moment.`;
+  return `${name} request failed (HTTP ${status}).`;
 }
 
 export function hasGeminiKey(): boolean {
@@ -75,8 +86,8 @@ async function callGemini(system: string, user: string, json: boolean, signal: A
     }),
   });
   if (!res.ok) {
-    const body = await res.text().catch(() => '');
-    throw new Error(`Gemini ${res.status}: ${body.slice(0, 160)}`);
+    await res.text().catch(() => '');
+    throw new Error(describeProviderError('gemini', res.status));
   }
   const data = (await res.json()) as {
     candidates?: { content?: { parts?: { text?: string }[] } }[];
@@ -108,8 +119,8 @@ async function callGroq(system: string, user: string, json: boolean, signal: Abo
     }),
   });
   if (!res.ok) {
-    const body = await res.text().catch(() => '');
-    throw new Error(`Groq ${res.status}: ${body.slice(0, 160)}`);
+    await res.text().catch(() => '');
+    throw new Error(describeProviderError('groq', res.status));
   }
   const data = (await res.json()) as { choices?: { message?: { content?: string } }[] };
   const text = data.choices?.[0]?.message?.content ?? '';
@@ -137,11 +148,11 @@ export async function callLlm(system: string, user: string, json = true): Promis
       errors.push(e instanceof Error ? e.message : String(e));
     }
   }
-  throw new Error(errors.length ? errors.join(' | ') : 'No API key set.');
+  throw new Error(errors.length ? errors.join(' | ') : 'No AI key set. Add one in Settings, or continue with the offline activities.');
 }
 
-// v4: lessons cached before the English UI rewrite are rebuilt (English badges, headlines and labels).
-const cacheId = (day: number) => `v4:day:${day}`;
+// v5: lessons cached before the Days 1-5 curriculum refresh are rebuilt. FSRS progress is not touched.
+const cacheId = (day: number) => `v5:day:${day}`;
 
 /** Load a lesson: cache -> AI (if keys) -> authored/offline fallback. Always resolves. */
 export async function generateLesson(day: number, opts: { force?: boolean } = {}): Promise<LessonResult> {
@@ -157,7 +168,8 @@ export async function generateLesson(day: number, opts: { force?: boolean } = {}
     }
   }
 
-  if (plan.day <= 5 && !opts.force) {
+  // Days 1-5 are always the pre-written lessons, also when the learner taps "regenerate".
+  if (plan.day <= 5) {
     const offline = buildOfflineLesson(plan);
     await db.lessonsCache.put({ id, day, lesson: offline, source: 'preloaded', createdAt: Date.now() }).catch(() => undefined);
     return { lesson: offline, source: 'preloaded' };
@@ -205,9 +217,11 @@ export async function gradeWriting(plan: DayPlan, prompt: string, text: string, 
       const { text: raw } = await callLlm(SYSTEM_WRITING, buildWritingPrompt(prompt, text, plan));
       const parsed = parseJsonLoose(raw);
       const grade = validateWritingGrade(parsed);
-      if (!grade.diff.length && grade.corrected.trim() !== text.trim()) {
-        grade.diff = localDiff(text, grade.corrected);
-      }
+      // Reject an unusable or contradictory AI grade and use the offline checker instead.
+      if (!grade.corrected.trim()) throw new Error('Empty correction');
+      const changed = grade.corrected.trim().toLowerCase() !== text.trim().toLowerCase();
+      if (changed && !grade.errorTags.length) throw new Error('Correction without an error tag');
+      if (!grade.diff.length && changed) grade.diff = localDiff(text, grade.corrected);
       return grade;
     } catch {
       // fall through to offline
@@ -268,6 +282,7 @@ export async function testProvider(provider: 'gemini' | 'groq'): Promise<{ ok: b
     const text = await withTimeout((signal) => callGroq('Reply with only the word OK.', 'Say OK.', false, signal), 20000);
     return { ok: true, message: `Groq works: ${text.trim().slice(0, 40)}` };
   } catch (e) {
-    return { ok: false, message: e instanceof Error ? e.message : 'Unknown error.' };
+    const msg = e instanceof Error ? (e.name === 'AbortError' ? 'The provider did not answer in time. Check your connection and try again.' : e.message) : 'Unknown error.';
+    return { ok: false, message: msg };
   }
 }

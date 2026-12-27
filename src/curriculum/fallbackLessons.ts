@@ -3,6 +3,7 @@ import type { DayPlan, LessonAst, SpeakingBlock } from '../types';
 import { AUTHORED_LESSONS } from './authoredLessons';
 import { bossForDay, KITS } from './kits';
 import { MINIMAL_PAIRS } from './kitTypes';
+import { DAY_EXTRAS } from './dayExtras';
 import { LEMMAS } from './seedLemmas';
 
 export const FALLBACK_LESSONS = AUTHORED_LESSONS;
@@ -65,15 +66,20 @@ export function buildOfflineLesson(plan: DayPlan): LessonAst {
 
   const minPairsStart = plan.day % 5;
   const minimalPairs = plan.day <= 45 ? MINIMAL_PAIRS.slice(minPairsStart, minPairsStart + 3) : [];
+  // Day-specific concepts for days that teach more than the shared kit covers.
+  const extras = (DAY_EXTRAS[plan.day] ?? []).map((x) => clone(x));
 
   return {
     day: plan.day,
     title: plan.title,
     grammarTags: plan.grammarTags,
-    concepts: base.concepts.map((c) => ({
-      ...c,
-      badge: c.badge || plan.grammarTags[0]?.toUpperCase() || 'GRAMMATICA',
-    })),
+    concepts: [
+      ...base.concepts.map((c) => ({
+        ...c,
+        badge: c.badge || plan.grammarTags[0]?.toUpperCase() || 'GRAMMATICA',
+      })),
+      ...extras,
+    ],
     reading: {
       ...base.reading,
       vocab,

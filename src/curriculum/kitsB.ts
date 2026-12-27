@@ -35,8 +35,8 @@ export const KIT_SEPARABLE: Kit = {
     text: 'Vrijdagochtend bel ik eerst mijn baas op. Daarna maak ik mijn kamer af en ruim ik alles op. Om vijf uur moet ik mijn zus ophalen van het station. We eten samen en daarna breng ik haar naar huis. Pas om elf uur kom ik thuis. Morgen wil ik uitslapen!',
     vocab: [
       { nl: 'ophalen', en: 'to pick up', ar: 'Sounds like OP-hah-luhn' },
-      { nl: 'opruimen', en: 'to tidy up', ar: 'Sounds like OP-roy-muhn (ui = "ow" in "how", lips round)' },
-      { nl: 'uitslapen', en: 'to sleep in', ar: 'Sounds like OYT-slah-puh (ui = "ow" in "how", lips round)' },
+      { nl: 'opruimen', en: 'to tidy up', ar: 'Sounds like OP-roy-muhn (ui = /œy/, no English equivalent)' },
+      { nl: 'uitslapen', en: 'to sleep in', ar: 'Sounds like OYT-slah-puh (ui = /œy/, no English equivalent)' },
       { nl: 'pas', en: 'only (not until)', ar: 'Sounds like PAHS' },
     ],
     gistQuestion: { question: 'Wat moet de schrijver om vijf uur doen?', answer: 'Om vijf uur moet ik mijn zus ophalen van het station.' },
@@ -51,7 +51,7 @@ export const KIT_SEPARABLE: Kit = {
       { speaker: 'B', text: 'Nee, dank je. We spreken af om acht uur!', translation: 'No, thanks. We agree on eight o\'clock!' },
     ],
     gistQuestion: { question: 'Hoe laat spreken ze af?', options: ['Om acht uur', 'Om zeven uur', 'Om negen uur'], answerIndex: 0 },
-    dictation: { audioText: 'Ik bel je even terug.', hint: 'Terugbellen.', translation: 'I will call you back.' },
+    dictation: { audioText: 'Ik bel je even terug.', hint: 'Use terugbellen (to call back).', translation: 'I will call you back.' },
   },
   writing: {
     surgery: { translation: 'I call my mother tomorrow.', brokenTokens: ['op.', 'Ik', 'mijn', 'bel', 'moeder', 'morgen'], correctOrder: ['Ik', 'bel', 'mijn', 'moeder', 'morgen', 'op.'], hint: 'The preposition "op" goes at the end.' },
@@ -102,11 +102,11 @@ export const KIT_PERFECTUM: Kit = {
     c(
       'HEBBEN OR ZIJN?',
       'Movement and staying → zijn',
-      'Most verbs take hebben. Movement from A to B and zijn, blijven, gebeuren take zijn.',
+      'Most verbs take hebben. Verbs of movement from A to B (gaan, komen, fietsen) and the verbs zijn, blijven and gebeuren take zijn.',
       {
         type: 'contrast_card',
         rows: [
-          { wrong: 'Ik ben naar school gefietst.', right: 'Ik heb naar school gefietst.' },
+          { wrong: 'Ik ben gisteren een boek gekocht.', right: 'Ik heb gisteren een boek gekocht.' },
           { wrong: 'Ik heb naar Utrecht gegaan.', right: 'Ik ben naar Utrecht gegaan.' },
           { wrong: 'Hij heeft thuis gebleven.', right: 'Hij is thuis gebleven.' },
         ],
@@ -145,7 +145,7 @@ export const KIT_PERFECTUM: Kit = {
     ],
     freeWrite: {
       promptEn: 'Write 2-3 sentences about what you did last weekend (perfectum).',
-      promptAr: 'Write 2-3 sentences about what you did last week (perfectum).',
+      promptAr: 'Write 2-3 sentences about what you did last weekend (perfectum).',
       minSentences: 2,
       sample: 'Ik ben zaterdag naar de markt gegaan. Daar heb ik fruit gekocht. Zondag heb ik thuis een film gekeken.',
     },
@@ -168,7 +168,7 @@ export const KIT_IMPERFECTUM: Kit = {
     c(
       'IMPERFECT',
       'Vroeger woonde ik...',
-      'The imperfect tense describes past habits and background. Rule: stem + te/de; plural + ten/den.',
+      'The imperfect tense describes past habits and background. Rule: stem + te/de (ik woonde, hij werkte); plural + ten/den (wij woonden, zij werkten).',
       {
         type: 'formula_pills',
         pills: [
@@ -194,7 +194,7 @@ export const KIT_IMPERFECTUM: Kit = {
           { wrong: 'Wij was moe.', right: 'Wij waren moe.' },
         ],
       },
-      { check: chk('Welke vorm is goed?', ['Zij was moe.', 'Zij waren moe.', 'Zij is moe.'], 0) },
+      { check: chk('Welke zin is goed over één persoon?', ['Zij was moe.', 'Zij waren moe.', 'Zij bent moe.'], 0, 'Zij (she) takes the singular past was; waren is for plural.') },
     ),
   ],
   reading: {
@@ -202,7 +202,7 @@ export const KIT_IMPERFECTUM: Kit = {
     text: 'Toen ik klein was, woonden we in een dorp bij de zee. Mijn vader werkte op een boot en mijn moeder was lerares. Elke zomer zwommen we in de zee en aten we ijs op het strand. Ik had een hond die Max heette. We hadden niet veel geld, maar we waren gelukkig.',
     vocab: [
       { nl: 'dorp', en: 'village', ar: 'Sounds like DORP', article: 'het' },
-      { nl: 'lerares', en: 'female teacher', ar: 'Sounds like luh-rah-RAYTS', article: 'de' },
+      { nl: 'lerares', en: 'female teacher', ar: 'Sounds like luh-rah-RES', article: 'de' },
       { nl: 'heette', en: 'was called', ar: 'Sounds like HAY-tuh' },
       { nl: 'gelukkig', en: 'happy / fortunately', ar: 'Sounds like guh-LUH-kukh (g = throaty "kh")' },
     ],
@@ -214,7 +214,7 @@ export const KIT_IMPERFECTUM: Kit = {
     script: [
       { speaker: 'A', text: 'Wat deed je vroeger in de zomer?', translation: 'What did you use to do in the summer?' },
       { speaker: 'B', text: 'Vroeger ging ik altijd naar mijn oma in Friesland.', translation: 'I always used to go to my grandmother in Friesland.' },
-      { speaker: 'A', text: 'Wat was daar leuk?', translation: 'What was fun there?' },
+      { speaker: 'A', text: 'Wat vond je daar leuk?', translation: 'What did you like there?' },
       { speaker: 'B', text: 'We zwommen elke dag en we aten altijd verse vis.', translation: 'We swam every day and we always ate fresh fish.' },
     ],
     gistQuestion: { question: 'Waar ging de spreker in de zomer naartoe?', options: ['Naar oma in Friesland', 'Naar het strand in Spanje', 'Naar school'], answerIndex: 0 },
@@ -347,7 +347,7 @@ export const KIT_ADJECTIVES: Kit = {
         ],
         example: 'een groot huis / het grote huis',
         exampleEn: 'a big house / the big house',
-        note: 'Uitzondering: een + het-woord zonder -e.',
+        note: 'This is the only case without -e: een + het-word (een groot huis).',
       },
       { check: chk('Wat is goed?', ['een grote huis', 'een groot huis'], 1) },
     ),
@@ -372,7 +372,7 @@ export const KIT_ADJECTIVES: Kit = {
     vocab: [
       { nl: 'tuin', en: 'garden', ar: 'Sounds like TWAYN', article: 'de' },
       { nl: 'moderner', en: 'more modern', ar: 'Sounds like moh-DER-nur' },
-      { nl: 'keuze', en: 'choice', ar: 'Sounds like KUH-zuh (eu = French "u")', article: 'de' },
+      { nl: 'keuze', en: 'choice', ar: 'Sounds like KUH-zuh (eu = /øː/, like French "peu", not "tu")', article: 'de' },
       { nl: 'eerste', en: 'first', ar: 'Sounds like AYR-stuh' },
     ],
     gistQuestion: { question: 'Welk huis vindt de schrijver beter?', answer: 'Mijn vriend vindt het eerste huis gezelliger, maar ik vind het tweede huis beter.' },
