@@ -178,7 +178,7 @@ export const KIT_REVIEW_A1: Kit = {
         rows: [
           { wrong: 'Vandaag ik werk thuis.', right: 'Vandaag werk ik thuis.' },
           { wrong: 'Werkt jij vandaag?', right: 'Werk jij vandaag?' },
-          { wrong: 'Hij woont hier.', right: 'Hij woont hier. (correct: stem woon + t)' },
+          { wrong: 'Hij woon hier.', right: 'Hij woont hier. (stem woon + t)' },
         ],
       },
       { check: chk('Welke zin is goed?', ['Morgen ga ik naar school.', 'Morgen ik ga naar school.'], 0, 'Time first? Then verb in position 2 and subject in position 3.') },
@@ -204,7 +204,7 @@ export const KIT_REVIEW_A1: Kit = {
     title: 'Klaar voor de eerste mijlpaal',
     text: 'Hoi! Ik ben Nour en ik leer nu drie weken Nederlands. Elke ochtend leer ik tien woorden en elke avond praat ik met mijn buurvrouw. Zij heet Anne en zij woont naast mij. Ik vraag haar vaak: hoe zeg je dat? Zij legt het rustig uit. Soms maak ik een fout, maar dat is niet erg. Ik heb geen tijd om te wachten: ik wil graag Nederlands spreken!',
     vocab: [
-      { nl: 'mijpaal', en: 'milestone', ar: 'Sounds like MAYL-pahl', article: 'de' },
+      { nl: 'mijlpaal', en: 'milestone', ar: 'Sounds like MAYL-pahl', article: 'de' },
       { nl: 'buurvrouw', en: 'female neighbour', ar: 'Sounds like BUWR-vrouw (uu = /yː/, ou = "ow" in "how")', article: 'de' },
       { nl: 'uitleggen', en: 'to explain', ar: 'Sounds like OYT-lekh-un (ui = /œy/)' },
       { nl: 'fout', en: 'mistake', ar: 'Sounds like FOWT (ou = "ow" in "how")', article: 'de' },

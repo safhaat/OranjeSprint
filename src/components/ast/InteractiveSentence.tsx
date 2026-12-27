@@ -4,6 +4,7 @@ import type { ArcSpec, Token, TokenColor } from '../../types';
 import { speakWord, speakDutch } from '../../ai/speech';
 import { SvgArcOverlay } from './SvgArcOverlay';
 import { englishHint } from '../../utils/text';
+import { lookupWord } from '../../curriculum/wordLookup';
 
 const COLOR_CLASS: Record<TokenColor, string> = {
   blue: 'tok-blue',
@@ -80,6 +81,10 @@ export function InteractiveSentence({
 
   const version = useMemo(() => tokens.map((t) => `${t.id}:${t.text}`).join('|') + '|' + arcs.map((a) => `${a.from}-${a.to}`).join(','), [tokens, arcs]);
   const selectedToken = selected !== null ? tokens[selected] : null;
+  const selectedMeaning = selectedToken && !selectedToken.en && !selectedToken.ar && !selectedToken.hint ? lookupWord(selectedToken.text) : null;
+  const selectedEn = selectedToken?.en ?? selectedMeaning?.en;
+  const selectedAr = selectedToken?.ar ?? selectedMeaning?.ar;
+  const selectedArticle = selectedToken?.article ?? selectedMeaning?.article;
   const fullText = tokens.map((t) => t.text).join(' ');
 
   return (
@@ -119,12 +124,13 @@ export function InteractiveSentence({
           <div className="mt-1 flex items-start gap-2 rounded-xl border-2 border-brandPurple/40 bg-surface2 px-3 py-2 text-sm">
             <div className="min-w-0 flex-1">
               <p className="font-black text-ink">
-                {selectedToken.article ? <span className={selectedToken.article === 'de' ? 'text-brandSky' : 'text-brandOrange'}>{selectedToken.article} </span> : null}
+                {selectedArticle ? <span className={selectedArticle === 'de' ? 'text-brandSky' : 'text-brandOrange'}>{selectedArticle} </span> : null}
                 {selectedToken.text}
               </p>
-              {selectedToken.en && <p className="text-xs font-bold text-muted">EN: {selectedToken.en}</p>}
-              {englishHint(selectedToken.ar) && <p className="text-xs font-bold text-muted">{englishHint(selectedToken.ar)}</p>}
+              {selectedEn && <p className="text-xs font-bold text-muted">EN: {selectedEn}</p>}
+              {englishHint(selectedAr) && <p className="text-xs font-bold text-muted">{englishHint(selectedAr)}</p>}
               {selectedToken.hint && <p className="text-xs font-bold text-muted">{selectedToken.hint}</p>}
+              {!selectedEn && !selectedAr && !selectedToken.hint && <p className="text-xs font-bold text-muted">No translation available. Listen and guess from the context.</p>}
             </div>
             <button type="button" aria-label="Close" onClick={() => setSelected(null)} className="rounded-full p-1 text-muted hover:bg-line">
               <X size={14} />

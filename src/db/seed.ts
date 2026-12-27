@@ -25,6 +25,11 @@ export function seedDatabase(): Promise<void> {
         }));
         if (missing.length) await db.days.bulkPut(missing);
 
+        // Old phrase cards had no English translation on the back: drop them so they regenerate.
+        const genericBacks = new Set(['Read this sentence out loud.', 'Say this sentence out loud.', 'Repeat with the same melody.']);
+        const stalePhrases = (await db.fsrsCards.toArray()).filter((c) => c.kind === 'phrase' && genericBacks.has(c.back));
+        if (stalePhrases.length) await db.fsrsCards.bulkDelete(stalePhrases.map((c) => c.id));
+
         // Refresh word cards to the current pronunciation-only hints (and replace any old Arabic hints).
         const cardFixes = (await db.fsrsCards.toArray())
           .map((c) => {

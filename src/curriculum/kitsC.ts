@@ -176,7 +176,7 @@ export const KIT_PASSIVE: Kit = {
       {
         type: 'contrast_card',
         rows: [
-          { wrong: 'De deur wordt door de monteur gemaakt. (het resultaat is nu klaar)', right: 'De deur is door de monteur gemaakt. (het resultaat is nu klaar)' },
+          { wrong: 'De deur wordt gisteren door de monteur gemaakt. (het resultaat is nu klaar)', right: 'De deur is gisteren door de monteur gemaakt. (het resultaat is nu klaar)' },
           { wrong: 'Het feest werden gevierd.', right: 'Het feest werd gevierd.' },
           { wrong: 'De winkel is morgen geopend door de baas. (toekomst)', right: 'De winkel wordt morgen door de baas geopend.' },
         ],

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Ear, Eye, EyeOff, Pause, Play, RotateCcw, Volume2, X } from 'lucide-react';
 import type { ReadingVocab } from '../../types';
 import { speakDutch, speakWord, cancelSpeech, prefetchSpeech } from '../../ai/speech';
-import { LEMMA_BY_ID } from '../../curriculum/seedLemmas';
+import { cleanWord, lookupWord } from '../../curriculum/wordLookup';
 import { englishHint } from '../../utils/text';
 
 export interface KaraokeLine {
@@ -34,8 +34,6 @@ interface WordInfo {
   article?: 'de' | 'het' | null;
   line: number;
 }
-
-const cleanWord = (w: string) => w.toLowerCase().replace(/^[^a-zà-öø-ÿ0-9']+|[^a-zà-öø-ÿ0-9']+$/gi, '');
 
 export function KaraokeReader({ lines, vocab = [], blindDefault = false, allowBlindToggle = true, lockTextUntilPlayed = false, onPlayed, onWordTap, className = '' }: KaraokeReaderProps) {
   const [blind, setBlind] = useState(blindDefault);
@@ -158,20 +156,8 @@ export function KaraokeReader({ lines, vocab = [], blindDefault = false, allowBl
   };
 
   const lookup = (raw: string, lineIndex: number): WordInfo => {
-    const w = cleanWord(raw);
-    const fromVocab = vocab.find((v) => cleanWord(v.nl) === w);
-    if (fromVocab) return { word: raw.replace(/[.,!?;:"'()]/g, ''), en: fromVocab.en, ar: fromVocab.ar, article: fromVocab.article ?? null, line: lineIndex };
-    const lemma = LEMMA_BY_ID[w];
-    if (lemma) return { word: lemma.nl, en: lemma.en, ar: lemma.ar, article: lemma.article ?? null, line: lineIndex };
-    // simple morphology: strip plural/verb endings and try again
-    for (const suffix of ['en', 't', 'de', 's', 'e']) {
-      if (w.length > suffix.length + 2 && w.endsWith(suffix)) {
-        const stem = w.slice(0, -suffix.length);
-        const hit = LEMMA_BY_ID[stem] ?? LEMMA_BY_ID[stem + 'e'] ?? LEMMA_BY_ID[stem + 'en'];
-        if (hit) return { word: hit.nl, en: hit.en, ar: hit.ar, article: hit.article ?? null, line: lineIndex };
-      }
-    }
-    return { word: raw.replace(/[.,!?;:"'()]/g, ''), line: lineIndex };
+    const info = lookupWord(raw, vocab);
+    return { word: info.nl, en: info.en, ar: info.ar, article: info.article ?? null, line: lineIndex };
   };
 
   const tapWord = (raw: string, lineIndex: number, wordIndex: number) => {

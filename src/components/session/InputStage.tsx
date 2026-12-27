@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { BookOpen, CheckCircle2, Ear, Headphones, PenLine, Volume2, X } from 'lucide-react';
-import type { LessonAst, ReadingVocab } from '../../types';
+import type { LessonAst } from '../../types';
 import { answersMatch, cancelSpeech, prefetchSpeech, speakDutch, speakWord } from '../../ai/speech';
-import { LEMMA_BY_ID } from '../../curriculum/seedLemmas';
+import { cleanWord, lookupWord, type WordInfo } from '../../curriculum/wordLookup';
 import { audioKey } from '../../ai/audioPack';
 import { englishHint } from '../../utils/text';
 import type { SessionApi } from './types';
@@ -26,7 +26,6 @@ interface InputStageProps {
   onComplete: () => void;
 }
 
-const cleanWord = (w: string) => w.toLowerCase().replace(/^[^a-zà-öø-ÿ0-9']+|[^a-zà-öø-ÿ0-9']+$/gi, '');
 const norm = (s: string) => s.toLowerCase().replace(/[^a-zà-öø-ÿ0-9\s]/gi, ' ').replace(/\s+/g, ' ').trim();
 
 function splitSentences(text: string): string[] {
@@ -39,29 +38,6 @@ function splitSentences(text: string): string[] {
   }
   if (!out.length && text.trim()) out.push(text.trim());
   return out;
-}
-
-interface WordInfo {
-  nl: string;
-  en?: string;
-  ar?: string;
-  article?: 'de' | 'het' | null;
-}
-
-function lookupWord(raw: string, vocab: ReadingVocab[]): WordInfo {
-  const w = cleanWord(raw);
-  const v = vocab.find((x) => cleanWord(x.nl) === w);
-  if (v) return { nl: v.nl, en: v.en, ar: v.ar, article: v.article ?? null };
-  const l = LEMMA_BY_ID[w];
-  if (l) return { nl: l.nl, en: l.en, ar: l.ar, article: l.article ?? null };
-  for (const suf of ['en', 't', 'de', 's', 'e']) {
-    if (w.length > suf.length + 2 && w.endsWith(suf)) {
-      const stem = w.slice(0, -suf.length);
-      const hit = LEMMA_BY_ID[stem] ?? LEMMA_BY_ID[stem + 'e'] ?? LEMMA_BY_ID[stem + 'en'];
-      if (hit) return { nl: hit.nl, en: hit.en, ar: hit.ar, article: hit.article ?? null };
-    }
-  }
-  return { nl: raw.replace(/[.,!?;:"'()]/g, '') };
 }
 
 export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
@@ -422,7 +398,7 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
                 </p>
                 {popover.en && <p className="text-xs font-bold text-ink/80">EN: {popover.en}</p>}
                 {englishHint(popover.ar) && <p className="text-xs font-bold text-ink/70">{englishHint(popover.ar)}</p>}
-                {!popover.en && !popover.ar && <p className="text-xs font-bold text-muted">Not in the word list. Listen and guess from the context.</p>}
+                {!popover.en && !popover.ar && <p className="text-xs font-bold text-muted">No translation available. Listen and guess from the context.</p>}
               </div>
               <button type="button" aria-label="Close" onClick={() => setPopover(null)} className="rounded-full p-1 text-muted hover:bg-line">
                 <X size={14} />

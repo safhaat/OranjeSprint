@@ -7,8 +7,9 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      // Emit registerSW.js and link it from index.html so crawlers and PWABuilder can see the service worker registration.
-      injectRegister: 'script',
+      // The service worker is registered from src/main.tsx on the web only. The Android APK ships its own assets,
+      // so a precache service worker there can serve an old bundle after an app update.
+      injectRegister: false,
       includeAssets: ['favicon.svg', 'icons/maskable.svg'],
       manifest: {
         id: '/',

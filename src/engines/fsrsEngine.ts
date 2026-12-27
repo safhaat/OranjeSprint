@@ -3,6 +3,7 @@ import { createEmptyCard, fsrs, generatorParameters, Rating, type Card, type Gra
 import { db } from '../db/dexie';
 import type { ErrorRow, FSRSCardRow, Lemma, LessonAst } from '../types';
 import { LEMMAS } from '../curriculum/seedLemmas';
+import { phraseTranslations } from '../curriculum/phraseSources';
 
 const scheduler = fsrs(
   generatorParameters({
@@ -14,6 +15,8 @@ const scheduler = fsrs(
 
 export const NEW_NONCOGNATE_CAP = 25;
 export const NEW_COGNATE_CAP = 50;
+/** Sentence cards kept in a Blitz queue when the lesson has translated sentences, even on days with many new words. */
+export const PHRASE_RESERVE = 3;
 
 export { Rating };
 export type { Grade };
@@ -108,29 +111,16 @@ export function lemmasUpTo(day: number): Lemma[] {
 
 function phraseCandidates(lesson: LessonAst, day: number): FSRSCardRow[] {
   const now = new Date();
-  const out: FSRSCardRow[] = [];
-  const push = (front: string, back: string, idx: number) => {
-    const text = front.trim();
-    if (!text) return;
-    out.push({
-      id: `phrase:d${day}:${idx}`,
-      kind: 'phrase',
-      front: text,
-      back: back.trim() || 'Say this sentence out loud.',
-      ...emptyFields(now),
-      introducedDay: day,
-      createdAt: now.getTime(),
-      cognate: true,
-    });
-  };
-  lesson.speaking.shadowing.forEach((s, i) => push(s.text, s.translation, i));
-  const base = out.length;
-  lesson.reading.text
-    .split(/(?<=[.!?])\s+/)
-    .filter((s) => s.trim().length > 12)
-    .slice(0, 3)
-    .forEach((s, i) => push(s, 'Read this sentence out loud.', base + i));
-  return out;
+  return phraseTranslations(lesson).map((pair, idx) => ({
+    id: `phrase:d${day}:${idx}`,
+    kind: 'phrase',
+    front: pair.front,
+    back: pair.back,
+    ...emptyFields(now),
+    introducedDay: day,
+    createdAt: now.getTime(),
+    cognate: true,
+  }));
 }
 
 /**
@@ -163,9 +153,18 @@ export async function buildBlitzQueue(day: number, limit: number, lesson?: Lesso
     .filter((l) => !existingLemmaIds.has(l.id))
     .sort((a, b) => a.day - b.day);
 
+  // Keep room for a few sentence cards so translated phrases always appear in Blitz.
+  const existingIds = new Set(all.map((c) => c.id));
+  const phrasePool =
+    lesson && queue.length < limit && cogToday < NEW_COGNATE_CAP
+      ? phraseCandidates(lesson, day).filter((p) => !existingIds.has(p.id))
+      : [];
+  const phraseReserve = Math.min(PHRASE_RESERVE, phrasePool.length, NEW_COGNATE_CAP - cogToday, limit - queue.length);
+  const lemmaLimit = limit - phraseReserve;
+
   const fresh: FSRSCardRow[] = [];
   for (const lemma of candidates) {
-    if (queue.length + fresh.length >= limit) break;
+    if (queue.length + fresh.length >= lemmaLimit) break;
     if (lemma.isCognate) {
       if (cogToday >= NEW_COGNATE_CAP) continue;
       cogToday++;
@@ -183,20 +182,15 @@ export async function buildBlitzQueue(day: number, limit: number, lesson?: Lesso
     }
   }
 
-  // Phrase cards fill remaining slots up to the cognate daily cap, so every day has content
-  // without going over the documented new-card limit.
-  if (queue.length < limit && lesson) {
+  // Phrase cards fill the reserved slots and any remaining room, without going over the cognate cap.
+  if (queue.length < limit && phrasePool.length) {
     const phraseRoom = Math.max(0, NEW_COGNATE_CAP - cogToday);
-    if (phraseRoom > 0) {
-      const existingIds = new Set(all.map((c) => c.id));
-      const phrases = phraseCandidates(lesson, day).filter((p) => !existingIds.has(p.id));
-      const picked = phrases.slice(0, Math.min(limit - queue.length, phraseRoom));
-      if (picked.length) {
-        await db.fsrsCards.bulkPut(picked);
-        for (const p of picked) {
-          queue.push(p);
-          seen.add(p.id);
-        }
+    const picked = phrasePool.slice(0, Math.min(limit - queue.length, phraseRoom));
+    if (picked.length) {
+      await db.fsrsCards.bulkPut(picked);
+      for (const p of picked) {
+        queue.push(p);
+        seen.add(p.id);
       }
     }
   }

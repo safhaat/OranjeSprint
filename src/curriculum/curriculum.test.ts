@@ -3,6 +3,8 @@ import { DAYS, getDay } from './curriculum90';
 import { buildOfflineLesson } from './fallbackLessons';
 import { KITS } from './kits';
 import { DAY_EXTRAS } from './dayExtras';
+import { lookupWord } from './wordLookup';
+import { phraseTranslations } from './phraseSources';
 
 const norm = (s: string) => s.toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' ').trim();
 
@@ -101,6 +103,51 @@ describe('curriculum Days 6-90 (offline kits + day extras)', () => {
     expect(buildOfflineLesson(getDay(49)).concepts.some((c) => c.badge === 'PASSIVE WITH MODALS')).toBe(true);
     expect(buildOfflineLesson(getDay(62)).concepts.some((c) => c.badge === 'HOUSING & RENTING')).toBe(true);
     expect(buildOfflineLesson(getDay(89)).concepts.some((c) => c.badge === 'WRITING EXAM')).toBe(true);
+  });
+
+  it('every tappable word in reading, listening and concept sentences has a translation', () => {
+    for (let day = 1; day <= 90; day++) {
+      const l = buildOfflineLesson(getDay(day));
+      const vocab = l.reading.vocab;
+      const texts: string[] = [
+        l.reading.text,
+        ...l.listening.script.map((x) => x.text),
+        l.listening.gistQuestion.question,
+        ...l.listening.gistQuestion.options,
+        l.listening.dictation.audioText,
+        ...l.reading.checks.flatMap((chk) => [chk.before, chk.after, ...chk.options]),
+        ...l.reading.gistQuestion.question.split(/\s+/),
+        ...l.writing.translations.flatMap((t) => [t.answer, ...(t.alt ?? [])]),
+        ...l.speaking.shadowing.map((s) => s.text),
+        ...l.speaking.recall.map((r) => r.sampleAnswer),
+        ...l.speaking.boss.turns.map((t) => t.nl),
+        l.speaking.boss.opening.nl,
+        ...l.concepts.flatMap((c) => {
+          const w = c.visualWidget as { tokens?: { text: string }[]; baseTokens?: { text: string }[] };
+          return [...(w.tokens ?? []).map((t) => t.text), ...(w.baseTokens ?? []).map((t) => t.text)];
+        }),
+      ];
+      for (const text of texts) {
+        for (const word of text.split(/\s+/)) {
+          const cw = word.toLowerCase().replace(/^[^a-zà-öø-ÿ0-9']+|[^a-zà-öø-ÿ0-9']+$/gi, '');
+          if (!cw || /^\d/.test(cw)) continue;
+          expect(lookupWord(word, vocab).en, `day ${day}: ${word}`).toBeTruthy();
+        }
+      }
+    }
+  });
+
+  it('every Blitz phrase card has a real English translation', () => {
+    for (let day = 1; day <= 90; day++) {
+      const l = buildOfflineLesson(getDay(day));
+      const pairs = phraseTranslations(l);
+      expect(pairs.length, `day ${day} phrase cards`).toBeGreaterThanOrEqual(3);
+      for (const p of pairs) {
+        expect(p.front.toLowerCase(), `day ${day}: ${p.front}`).not.toBe(p.back.toLowerCase());
+        expect(p.back, `day ${day}: ${p.front}`).not.toMatch(/Read this sentence out loud|Say this sentence out loud|Repeat with the same melody/i);
+        expect(p.back, `day ${day}: ${p.front}`).not.toBe('');
+      }
+    }
   });
 
   it('has no known bad hints or typos left', () => {

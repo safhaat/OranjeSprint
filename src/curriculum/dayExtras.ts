@@ -25,7 +25,7 @@ export const DAY_EXTRAS: Record<number, ConceptScreen[]> = {
       {
         type: 'contrast_card',
         rows: [
-          { wrong: 'Ik heb er twee broers.', right: 'Ik heb er twee. (broers is al duidelijk)' },
+          { wrong: 'Ik heb er twee broers.', right: 'Ik heb er twee. (broers is al genoemd)' },
           { wrong: 'Ik heb drie er.', right: 'Ik heb er drie.' },
           { wrong: 'Er is er veel.', right: 'Er zijn er veel.' },
         ],
@@ -42,7 +42,7 @@ export const DAY_EXTRAS: Record<number, ConceptScreen[]> = {
         type: 'contrast_card',
         rows: [
           { wrong: 'Op waar wacht je?', right: 'Waar wacht je op?' },
-          { wrong: 'Waar denk je over het?', right: 'Waar denk je over? / Waar denk je aan?' },
+          { wrong: 'Waar denk je aan het?', right: 'Waar denk je aan?' },
           { wrong: 'Aan wie denk je? (over een ding)', right: 'Waar denk je aan? (ding); Aan wie denk je? (persoon)' },
         ],
       },
@@ -106,7 +106,7 @@ export const DAY_EXTRAS: Record<number, ConceptScreen[]> = {
         type: 'contrast_card',
         rows: [
           { wrong: 'Het park wordt vorig jaar geopend.', right: 'Het park is vorig jaar geopend.' },
-          { wrong: 'De brief is gisteren verstuurd geworden.', right: 'De brief is gisteren verstuurd.' },
+          { wrong: 'De brief wordt gisteren verstuurd.', right: 'De brief is gisteren verstuurd.' },
           { wrong: 'De winkel wordt nu open.', right: 'De winkel is nu open.' },
         ],
       },
@@ -291,7 +291,7 @@ export const DAY_EXTRAS: Record<number, ConceptScreen[]> = {
         example: 'Ik neem gewoon de bus.',
         exampleEn: 'I will just take the bus.',
       },
-      { check: chk('Welke zin is goed?', ['Ik neem gewoon de bus.', 'Ik neem de bus gewoon.'], 0) },
+      { check: chk('Welke zin is goed?', ['Ik neem gewoon de bus.', 'Ik gewoon neem de bus.'], 0) },
     ),
    ],
   70: [
@@ -404,7 +404,7 @@ export const DAY_EXTRAS: Record<number, ConceptScreen[]> = {
         rows: [
           { wrong: 'ff = eens', right: 'ff = even' },
           { wrong: 'Dat is zeg maar mijn vriend. (formeel)', right: 'Dat is zeg maar mijn vriend. (informeel, "sort of")' },
-          { wrong: 'Kom even hier. (informeel)', right: 'Kom ff hier.' },
+          { wrong: 'Kom hier. (vriendelijk)', right: 'Kom ff hier. (vriendelijk en informeel)' },
         ],
       },
       { check: chk("Wat betekent 'ff'?", ['even', 'eens', 'erg'], 0) },

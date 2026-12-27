@@ -105,7 +105,7 @@ export const KIT_PARTICLES: Kit = {
       {
         type: 'contrast_card',
         rows: [
-          { wrong: 'Ik begrijp het niet wel.', right: 'Ik begrijp het toch niet.' },
+          { wrong: 'Je komt morgen, wel?', right: 'Je komt morgen, toch?' },
           { wrong: 'Zeg het toch maar eens even.', right: 'Zeg het maar eens.' },
           { wrong: 'Dat is waar wel.', right: 'Dat is wel waar, maar het is duur.' },
         ],

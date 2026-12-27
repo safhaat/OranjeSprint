@@ -12,20 +12,12 @@ function clone<T>(value: T): T {
   return JSON.parse(JSON.stringify(value)) as T;
 }
 
-function sentencesOf(text: string): string[] {
-  return text
-    .split(/(?<=[.!?])\s+/)
-    .map((s) => s.trim())
-    .filter((s) => s.length > 8);
-}
-
 /** Build a complete, deterministic AST lesson for any of the 90 days (no network needed). */
 export function buildOfflineLesson(plan: DayPlan): LessonAst {
   if (AUTHORED_LESSONS[plan.day]) return clone(AUTHORED_LESSONS[plan.day]);
   const kit = KITS[plan.kit] ?? KITS.review;
   const base = clone(kit);
   const dayLemmas = LEMMAS.filter((l) => l.day === plan.day);
-  const sentences = sentencesOf(base.reading.text);
 
   // Enrich reading vocab with the day's new lemmas so tap-to-peek always works.
   const vocab = [...base.reading.vocab];
@@ -41,10 +33,10 @@ export function buildOfflineLesson(plan: DayPlan): LessonAst {
     if (shadowing.length >= 5) break;
     shadowing.push({ text: t.answer, translation: t.promptEn, focus: plan.grammarTags[0] });
   }
-  for (const s of sentences) {
+  for (const r of base.speaking.recall) {
     if (shadowing.length >= 5) break;
-    if (shadowing.some((x) => x.text === s)) continue;
-    shadowing.push({ text: s, translation: 'Repeat with the same melody.', focus: plan.grammarTags[0] });
+    if (shadowing.some((x) => x.text === r.sampleAnswer)) continue;
+    shadowing.push({ text: r.sampleAnswer, translation: r.scenarioEn, focus: plan.grammarTags[0] });
   }
 
   const recall = [...base.speaking.recall];

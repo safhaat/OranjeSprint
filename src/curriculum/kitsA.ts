@@ -13,7 +13,7 @@ export const KIT_QUESTIONS: Kit = {
         arcs: [{ from: 0, to: 2, label: 'question word ↔ verb' }],
         translation: 'Where do you live?',
       },
-      { ruleArHint: 'Question word first, then the verb immediately, then the subject.', check: chk('Welke vraag is goed?', ['Waar jij woont?', 'Waar woon jij?', 'Waar woont jij?'], 1, 'With jij directly after the verb: no -t.') },
+      { ruleArHint: 'Question word first, then the verb immediately, then the subject.', check: chk('Welke vraag is goed?', ['Waar jij woont?', 'Waar woon jij?', 'Waar wonen jij?'], 1, 'With jij directly after the verb: no -t.') },
     ),
     c(
       'YES/NO QUESTIONS',
@@ -85,7 +85,7 @@ export const KIT_DE_HET: Kit = {
     c(
       'DE OR HET',
       'The de/het trick: -je = het',
-      'Words ending in -je are ALWAYS het-words. The plural is ALWAYS de: het huis → de huizen.',
+      'Diminutives ending in -je are always het-words: het huisje, het broodje. Plurals are always de: het huis → de huizen.',
       {
         type: 'contrast_card',
         rows: [
@@ -194,7 +194,7 @@ export const KIT_NUMBERS_TIME: Kit = {
     title: 'De NS-app: vertraging',
     text: 'Beste reiziger, de trein van 8:15 naar Utrecht vertrekt vandaag vijf minuten later. De trein komt om 8:20 aan op spoor 5. Een kaartje kost tien euro. U kunt betalen met de pinpas of contant. Heeft u vragen? Bel dan het station.',
     vocab: [
-      { nl: 'reiziger', en: 'traveller', ar: 'Sounds like RYY-zi-khur (ei = "ay" in "say", g = throaty "kh")', article: 'de' },
+      { nl: 'reiziger', en: 'traveller', ar: 'Sounds like RAY-zi-khur (ei = "ay" in "say", g = throaty "kh")', article: 'de' },
       { nl: 'spoor', en: 'platform / track', ar: 'Sounds like SPOOR', article: 'het' },
       { nl: 'kaartje', en: 'ticket', ar: 'Sounds like KAHRT-yuh', article: 'het' },
       { nl: 'contant', en: 'in cash', ar: 'Sounds like kohn-TAHNT' },
@@ -442,7 +442,7 @@ export const KIT_MODALS: Kit = {
     vocab: [
       { nl: 'opstaan', en: 'to get up', ar: 'Sounds like OP-stahn' },
       { nl: 'beginnen', en: 'to begin', ar: 'Sounds like buh-GIN-un' },
-      { nl: 'de baas', en: 'the boss', ar: 'Sounds like duh BAHS', article: 'de' },
+      { nl: 'baas', en: 'boss', ar: 'Sounds like BAHS', article: 'de' },
       { nl: 'hoeven', en: 'to need (with niet)', ar: 'Sounds like HOO-vuhn (oe = "oo" in "boot")' },
     ],
     gistQuestion: { question: 'Waarom wil de schrijver de bus nemen?', answer: 'Ik kan niet met de fiets gaan, omdat het hard regent.' },

@@ -11,6 +11,7 @@ This document describes the behaviour added for the curriculum refresh and the n
 - Legacy settings records that still contain `geminiKey` / `groqKey` are cleaned on load and never copied into the key store.
 - Settings page (gear icon, top bar): separate Gemini and Groq cards with masked input, show/hide, save/replace/remove (with confirm), local format check, "Test connection" (small provider request), tail-only status (last 4 characters), model override, "Forget keys on this device". Saving or removing a key refreshes the whole Settings page (storage notice, Forget button, TTS status) and keeps the card's confirmation message.
 - Errors from providers are mapped to actionable messages (`describeProviderError`) and never echo the key. Keys are not included in exports, lesson cache records, logs or URLs.
+- The PWA service worker is registered on the web only. In the Android APK, startup unregisters any service worker left by an older build, clears its caches and reloads once, so an APK update never keeps serving an old JavaScript bundle.
 
 ### Provider routing (as implemented)
 
@@ -58,7 +59,7 @@ Instrumentation: `getTtsMetrics()` (also via `localStorage 'oranje.tts.debug' = 
 
 ## 4. Vocabulary and FSRS
 
-- Blitz queue: due cards first, then new lemmas up to 25 non-cognate and 50 cognate per day. Phrase cards now count against the cognate cap and fill remaining slots only while room is left. Seed lemmas exist in the database but count as known only after a review (`reps > 0`). Insights shows: total seeded words, cards introduced today (with caps), words reviewed at least once (active).
+- Blitz queue: due cards first, then new lemmas up to 25 non-cognate and 50 cognate per day. Up to 3 slots are kept for phrase cards from `phraseSources.ts` (shadowing, translation answers, recall samples), each with a real English translation on the back; they count against the cognate cap and also fill any other free slots. Seed lemmas exist in the database but count as known only after a review (`reps > 0`). Insights shows: total seeded words, cards introduced today (with caps), words reviewed at least once (active).
 - Days 6–90 use shared offline kits plus day-specific concept screens (`src/curriculum/dayExtras.ts`) for days that teach more than the kit covers (for example Day 38 er + quantity, Day 49 passive with modals, Day 62 renting, Day 85/89 exam writing). Day 15 has its own A1 review kit (`review_a1`) instead of the past-tense review kit.
 - FSRS scheduling data is untouched by curriculum edits; lesson cache version is `v5:day:N`.
 - Seed pronunciation hints updated: `uu` = /yː/ (like French "tu"), `eu` = /øː/ (like French "peu", not "tu"), `ui` = /œy/ (no English equivalent), `oe` = /uː/, `ij` = /ɛi/.
