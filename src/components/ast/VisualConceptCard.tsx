@@ -17,6 +17,8 @@ interface VisualConceptCardProps {
   index: number;
   api: SessionApi;
   onDone: () => void;
+  /** When set, a wrong check answer leaves this screen and comes back at the end of the stage. */
+  onWrong?: () => void;
   doneLabel?: string;
 }
 
@@ -214,7 +216,7 @@ function WidgetBody({ screen, day, index }: { screen: ConceptScreen; day: number
   }
 }
 
-export function VisualConceptCard({ screen, day, index, api, onDone, doneLabel = 'Got it' }: VisualConceptCardProps) {
+export function VisualConceptCard({ screen, day, index, api, onDone, onWrong, doneLabel = 'Got it' }: VisualConceptCardProps) {
   const [wrongIdx, setWrongIdx] = useState<number | null>(null);
   const check = screen.check;
 
@@ -230,10 +232,11 @@ export function VisualConceptCard({ screen, day, index, api, onDone, doneLabel =
       const why = check.explanation ? `${`You picked: ${check.options[i]}. `}${check.explanation}` : 'Look at the rule and examples again, then try once more.';
       await api.wrong({
         title: 'Almost!',
-        message: why,
+        message: onWrong ? `${why} This check comes back at the end of the concepts.` : why,
         correction: `The right answer is: ${check.options[check.answerIndex]}`,
       });
-      setWrongIdx(null);
+      if (onWrong) onWrong();
+      else setWrongIdx(null);
     }
   };
 

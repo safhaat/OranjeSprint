@@ -51,6 +51,8 @@ export function WritingStage({ lesson, day, api, onComplete }: WritingStageProps
   const [surgStatus, setSurgStatus] = useState<'idle' | 'wrong' | 'correct'>('idle');
   const [showHint, setShowHint] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [surgeryTries, setSurgeryTries] = useState(0);
+  const [surgeryPending, setSurgeryPending] = useState(false);
 
   const [trItems, setTrItems] = useState<{ item: TrItem; tries: number }[]>(() =>
     (translations.length ? translations : [{ promptEn: 'Write one sentence about yourself.', promptAr: 'Write a sentence about yourself.', answer: 'Ik ben een student.' }]).map((item) => ({ item, tries: 0 })),
@@ -83,13 +85,27 @@ export function WritingStage({ lesson, day, api, onComplete }: WritingStageProps
       setSurgStatus('correct');
       await api.correct(`Perfect: ${surgery.correctOrder.join(' ')}`, 10);
       setBusy(false);
-      setStep('translate');
+      // On a retry after the translations, continue to free writing; otherwise start the translations.
+      setStep(trIdx >= trItems.length ? 'free' : 'translate');
     } else {
       setSurgStatus('wrong');
-      await api.wrong({ title: 'Almost!', message: surgery.hint, correction: surgery.correctOrder.join(' ') });
-      setSurgStatus('idle');
+      const requeue = surgeryTries === 0 && trIdx < trItems.length;
+      if (requeue) {
+        setSurgeryTries(1);
+        setSurgeryPending(true);
+      }
+      await api.wrong({
+        title: 'Almost!',
+        message: requeue
+          ? `${surgery.hint} This sentence comes back at the end of the translations.`
+          : surgery.hint,
+        correction: surgery.correctOrder.join(' '),
+      });
       setAnswer([]);
+      setShowHint(false);
+      setSurgStatus('idle');
       setBusy(false);
+      setStep(trIdx >= trItems.length ? 'free' : 'translate');
     }
   };
 
@@ -108,6 +124,13 @@ export function WritingStage({ lesson, day, api, onComplete }: WritingStageProps
       setTrItems(merged);
       setTrIdx(next);
       setTrInput('');
+    } else if (surgeryPending) {
+      // The missed word-order sentence comes back after all translations.
+      setSurgeryPending(false);
+      setAnswer([]);
+      setShowHint(false);
+      setSurgStatus('idle');
+      setStep('surgery');
     } else {
       setStep('free');
     }
@@ -221,7 +244,15 @@ export function WritingStage({ lesson, day, api, onComplete }: WritingStageProps
           <PenLine size={14} /> Writing Lab
         </span>
         <span>
-          {step === 'surgery' ? 'A • Word order' : step === 'translate' ? `B • Translate ${Math.min(trIdx + 1, trItems.length)}/${trItems.length}` : step === 'free' ? 'C • Free writing task' : 'Done'}
+          {step === 'surgery'
+            ? surgeryTries > 0
+              ? 'A • Word order • retry'
+              : 'A • Word order'
+            : step === 'translate'
+              ? `B • Translate ${Math.min(trIdx + 1, trItems.length)}/${trItems.length}`
+              : step === 'free'
+                ? 'C • Free writing task'
+                : 'Done'}
         </span>
       </div>
 

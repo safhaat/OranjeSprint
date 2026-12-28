@@ -10,14 +10,15 @@ import { ChunkyButton } from '../ui/ChunkyButton';
 import { WordTile3D } from '../ui/WordTile3D';
 import { KaraokeReader } from '../ast/KaraokeReader';
 
-type Step =
+type Step = (
   | { kind: 'listen' }
   | { kind: 'gist' }
   | { kind: 'dictation' }
   | { kind: 'pairs'; pairIndex: number; target: 'a' | 'b' }
   | { kind: 'read' }
   | { kind: 'evidence' }
-  | { kind: 'cloze'; index: number };
+  | { kind: 'cloze'; index: number }
+) & { tries?: number };
 
 interface InputStageProps {
   lesson: LessonAst;
@@ -40,25 +41,26 @@ function splitSentences(text: string): string[] {
   return out;
 }
 
-export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
-  const steps = useMemo<Step[]>(() => {
-    const list: Step[] = [{ kind: 'listen' }, { kind: 'gist' }, { kind: 'dictation' }];
-    lesson.listening.minimalPairs.slice(0, 2).forEach((_, pairIndex) => {
-      list.push({ kind: 'pairs', pairIndex, target: Math.random() < 0.5 ? 'a' : 'b' });
-    });
-    list.push({ kind: 'read' }, { kind: 'evidence' });
-    lesson.reading.checks.forEach((_, index) => list.push({ kind: 'cloze', index }));
-    return list;
-  }, [lesson]);
+function buildSteps(lesson: LessonAst): Step[] {
+  const list: Step[] = [{ kind: 'listen' }, { kind: 'gist' }, { kind: 'dictation' }];
+  lesson.listening.minimalPairs.slice(0, 2).forEach((_, pairIndex) => {
+    list.push({ kind: 'pairs', pairIndex, target: Math.random() < 0.5 ? 'a' : 'b' });
+  });
+  list.push({ kind: 'read' }, { kind: 'evidence' });
+  lesson.reading.checks.forEach((_, index) => list.push({ kind: 'cloze', index }));
+  return list;
+}
 
+export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
+  const [queue, setQueue] = useState<Step[]>(() => buildSteps(lesson));
+  const extraRef = useRef<Step[]>([]);
   const [stepIdx, setStepIdx] = useState(0);
-  const step = steps[Math.min(stepIdx, steps.length - 1)];
+  const step = queue[Math.min(stepIdx, queue.length - 1)];
 
   // step-local state
   const [popover, setPopover] = useState<WordInfo | null>(null);
   const [gistWrong, setGistWrong] = useState<number | null>(null);
   const [dict, setDict] = useState('');
-  const [dictWrongCount, setDictWrongCount] = useState(0);
   const [evidenceWrong, setEvidenceWrong] = useState<string | null>(null);
   const [evidenceFound, setEvidenceFound] = useState<boolean[]>([]);
   const [heardOnce, setHeardOnce] = useState(false);
@@ -90,12 +92,11 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
   }, [stepIdx]);
 
   useEffect(() => {
-    api.setFraction(steps.length ? stepIdx / steps.length : 1);
+    api.setFraction(queue.length ? Math.min(1, stepIdx / queue.length) : 1);
     cancelSpeech();
     setPopover(null);
     setGistWrong(null);
     setDict('');
-    setDictWrongCount(0);
     setEvidenceWrong(null);
     setEvidenceFound(answerSentences.map(() => false));
     setClozeWrong(null);
@@ -105,12 +106,22 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
 
   useEffect(() => () => cancelSpeech(), []);
 
-  const gotoNext = () => {
-    if (stepIdx + 1 >= steps.length) {
+  /** Wrong answers are queued to the end of the lesson instead of repeating at once. */
+  const requeueFor = (s: Step): Step | undefined => ((s.tries ?? 0) < 2 ? { ...s, tries: (s.tries ?? 0) + 1 } : undefined);
+
+  const gotoNext = (requeue?: Step) => {
+    if (requeue) extraRef.current.push(requeue);
+    const next = stepIdx + 1;
+    if (next < queue.length) {
+      setStepIdx(next);
+    } else if (extraRef.current.length) {
+      const merged = [...queue, ...extraRef.current];
+      extraRef.current = [];
+      setQueue(merged);
+      setStepIdx(next);
+    } else {
       api.setFraction(1);
       onComplete();
-    } else {
-      setStepIdx(stepIdx + 1);
     }
   };
 
@@ -126,9 +137,7 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
       setBusy(false);
       gotoNext();
     } else {
-      const tries = dictWrongCount + 1;
-      setDictWrongCount(tries);
-      if (tries === 1) {
+      if ((step.tries ?? 0) === 0) {
         await api.recordError({
           tag: 'luisteren',
           prompt: `Dictation: ${lesson.listening.dictation.hint}`,
@@ -137,17 +146,16 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
           day,
         });
       }
-      setBusy(false);
+      const requeue = requeueFor(step);
       await api.wrong({
         title: 'Almost!',
-        message:
-          tries >= 2
-            ? `Compare your spelling with the audio word by word at 0.75x. The sentence has ${lesson.listening.dictation.audioText.split(/\s+/).length} words.`
-            : 'Some words are not right yet. Listen again (try 0.75x) and check the word order and the spelling of the verbs.',
+        message: requeue
+          ? 'Some words are not right yet. Compare the spelling and word order; this dictation comes back at the end of the lesson.'
+          : `Compare your spelling with the audio word by word at 0.75x. The sentence has ${lesson.listening.dictation.audioText.split(/\s+/).length} words.`,
         correction: lesson.listening.dictation.audioText,
       });
-      setDict('');
-      window.setTimeout(() => dictInputRef.current?.focus(), 100);
+      setBusy(false);
+      gotoNext(requeue);
     }
   };
 
@@ -160,14 +168,18 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
       setBusy(false);
       gotoNext();
     } else {
+      const requeue = requeueFor(step);
       setGistWrong(i);
       await api.wrong({
         title: 'Almost!',
-        message: `That option does not match what the speakers say. Question: ${q.question} Listen to the lines again without the text.`,
+        message: requeue
+          ? `That option does not match what the speakers say. Question: ${q.question} This question comes back at the end of the lesson.`
+          : `That option does not match what the speakers say. Question: ${q.question} Listen to the lines again without the text.`,
         correction: `The right answer is: ${q.options[q.answerIndex]}`,
       });
       setGistWrong(null);
       setBusy(false);
+      gotoNext(requeue);
     }
   };
 
@@ -183,13 +195,17 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
       setBusy(false);
       gotoNext();
     } else {
+      const requeue = requeueFor(step);
       await api.wrong({
         title: 'Almost!',
-        message: `You picked "${side === 'a' ? pair.a : pair.b}", but the audio said "${target}". Play it again and listen to the vowel in the middle.`,
+        message: requeue
+          ? `You picked "${side === 'a' ? pair.a : pair.b}", but the audio said "${target}". This pair comes back at the end of the lesson.`
+          : `You picked "${side === 'a' ? pair.a : pair.b}", but the audio said "${target}". Play it again and listen to the vowel in the middle.`,
         correction: `You heard "${target}" (${step.target === 'a' ? pair.enA : pair.enB})`,
       });
       setBusy(false);
       setPairPicked(null);
+      gotoNext(requeue);
     }
   };
 
@@ -222,14 +238,18 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
         setEvidenceWrong(null);
       }
     } else {
+      const requeue = requeueFor(step);
       setEvidenceWrong(sentence);
       await api.wrong({
         title: 'Almost!',
-        message: 'That sentence does not answer the question. Look for the words in the question that come back in the text.',
+        message: requeue
+          ? 'That sentence does not answer the question. This question comes back at the end of the lesson.'
+          : 'That sentence does not answer the question. Look for the words in the question that come back in the text.',
         correction: `Find the sentence that proves: ${lesson.reading.gistQuestion.question}`,
       });
       setBusy(false);
       setEvidenceWrong(null);
+      gotoNext(requeue);
     }
   };
 
@@ -242,14 +262,18 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
       setBusy(false);
       gotoNext();
     } else {
+      const requeue = requeueFor(step);
       setClozeWrong(option);
       await api.wrong({
         title: 'Almost!',
-        message: `Read the whole sentence: "${check.before} ___ ${check.after}". Which word fits the meaning and the grammar?`,
+        message: requeue
+          ? `Read the whole sentence: "${check.before} ___ ${check.after}". This question comes back at the end of the lesson.`
+          : `Read the whole sentence: "${check.before} ___ ${check.after}". Which word fits the meaning and the grammar?`,
         correction: `The right word is "${check.answer}": ${check.before} ${check.answer} ${check.after}`,
       });
       setClozeWrong(null);
       setBusy(false);
+      gotoNext(requeue);
     }
   };
 
@@ -271,7 +295,7 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
     <div className="space-y-3">
       <div className="flex items-center justify-between text-xs font-black uppercase tracking-wide text-muted">
         <span className="inline-flex items-center gap-1.5 text-brandSky">{stepBadge.icon} {stepBadge.label}</span>
-        <span>{stepIdx + 1} / {steps.length}</span>
+        <span>{stepIdx + 1} / {Math.max(queue.length, stepIdx + 1)}</span>
       </div>
 
       {/* STEP: blind listening + karaoke */}
@@ -286,7 +310,7 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
           />
           {!heardOnce && <p className="mt-2 text-center text-[11px] font-bold text-muted">Listen once first. The transcript opens after the first play.</p>}
           <div className="mt-3">
-            <ChunkyButton full size="lg" color="green" onClick={gotoNext}>
+            <ChunkyButton full size="lg" color="green" onClick={() => gotoNext()}>
               Continue to the question
             </ChunkyButton>
           </div>
@@ -427,7 +451,7 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
           </p>
           <p className="mt-2 text-[11px] font-bold text-muted">Tap difficult words for the translation + audio.</p>
           <div className="mt-3">
-            <ChunkyButton full size="lg" color="green" onClick={gotoNext}>
+            <ChunkyButton full size="lg" color="green" onClick={() => gotoNext()}>
               Continue to the question
             </ChunkyButton>
           </div>
