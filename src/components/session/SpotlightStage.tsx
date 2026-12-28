@@ -3,6 +3,7 @@ import { Lightbulb } from 'lucide-react';
 import type { LessonAst } from '../../types';
 import type { SessionApi } from './types';
 import { VisualConceptCard } from '../ast/VisualConceptCard';
+import { advanceDeferredQueue } from './deferredQueue';
 
 interface SpotlightStageProps {
   lesson: LessonAst;
@@ -37,19 +38,14 @@ export function SpotlightStage({ lesson, day, api, onComplete }: SpotlightStageP
   if (empty || !item || !concept) return null;
 
   const advance = (requeue?: QueueItem) => {
-    if (requeue) extraRef.current.push(requeue);
-    const next = idx + 1;
-    if (next < queue.length) {
-      setIdx(next);
-    } else if (extraRef.current.length) {
-      const merged = [...queue, ...extraRef.current];
-      extraRef.current = [];
-      setQueue(merged);
-      setIdx(next);
-    } else {
+    const res = advanceDeferredQueue(queue, idx, extraRef.current, requeue);
+    if (res.done) {
       api.setFraction(1);
       onComplete();
+      return;
     }
+    if (res.queue !== queue) setQueue(res.queue);
+    setIdx(res.index);
   };
 
   const lastPlanned = idx + 1 >= queue.length && extraRef.current.length === 0;

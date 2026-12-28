@@ -6,6 +6,7 @@ import { feedback } from '../../engines/feedback';
 import { cancelSpeech, prefetchSpeech, speakDutch } from '../../ai/speech';
 import type { FSRSCardRow, LessonAst } from '../../types';
 import type { SessionApi } from './types';
+import { advanceDeferredQueue } from './deferredQueue';
 import { Gloss } from '../ui/Gloss';
 import { ChunkyButton } from '../ui/ChunkyButton';
 import { WordTile3D } from '../ui/WordTile3D';
@@ -83,19 +84,14 @@ export function BlitzStage({ day, rescue = false, lesson, api, onComplete }: Bli
 
   const next = (requeue?: Item) => {
     if (!items) return;
-    if (requeue) extraRef.current.push(requeue);
-    const nextIdx = idx + 1;
-    if (nextIdx < items.length) {
-      setIdx(nextIdx);
-    } else if (extraRef.current.length) {
-      const merged = [...items, ...extraRef.current];
-      extraRef.current = [];
-      setItems(merged);
-      setIdx(nextIdx);
-    } else {
+    const res = advanceDeferredQueue(items, idx, extraRef.current, requeue);
+    if (res.done) {
       api.setFraction(1);
       onComplete();
+      return;
     }
+    if (res.queue !== items) setItems(res.queue);
+    setIdx(res.index);
   };
 
   const answerArticle = async (choice: 'de' | 'het') => {

@@ -6,6 +6,7 @@ import { cleanWord, lookupWord, type WordInfo } from '../../curriculum/wordLooku
 import { audioKey } from '../../ai/audioPack';
 import { Gloss } from '../ui/Gloss';
 import type { SessionApi } from './types';
+import { advanceDeferredQueue } from './deferredQueue';
 import { ChunkyButton } from '../ui/ChunkyButton';
 import { WordTile3D } from '../ui/WordTile3D';
 import { KaraokeReader } from '../ast/KaraokeReader';
@@ -110,19 +111,14 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
   const requeueFor = (s: Step): Step | undefined => ((s.tries ?? 0) < 2 ? { ...s, tries: (s.tries ?? 0) + 1 } : undefined);
 
   const gotoNext = (requeue?: Step) => {
-    if (requeue) extraRef.current.push(requeue);
-    const next = stepIdx + 1;
-    if (next < queue.length) {
-      setStepIdx(next);
-    } else if (extraRef.current.length) {
-      const merged = [...queue, ...extraRef.current];
-      extraRef.current = [];
-      setQueue(merged);
-      setStepIdx(next);
-    } else {
+    const res = advanceDeferredQueue(queue, stepIdx, extraRef.current, requeue);
+    if (res.done) {
       api.setFraction(1);
       onComplete();
+      return;
     }
+    if (res.queue !== queue) setQueue(res.queue);
+    setStepIdx(res.index);
   };
 
   const playDictation = () => {

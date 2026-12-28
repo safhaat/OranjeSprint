@@ -7,6 +7,7 @@ import { answersMatch } from '../../ai/speech';
 import { sameWordBag } from '../../ai/offline';
 import { feedback } from '../../engines/feedback';
 import type { SessionApi } from './types';
+import { advanceDeferredQueue } from './deferredQueue';
 import { ChunkyButton } from '../ui/ChunkyButton';
 import { WordTile3D } from '../ui/WordTile3D';
 import { DiffWriter } from '../games/DiffWriter';
@@ -51,7 +52,6 @@ export function WritingStage({ lesson, day, api, onComplete }: WritingStageProps
   const [surgStatus, setSurgStatus] = useState<'idle' | 'wrong' | 'correct'>('idle');
   const [showHint, setShowHint] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [surgeryTries, setSurgeryTries] = useState(0);
   const [surgeryPending, setSurgeryPending] = useState(false);
 
   const [trItems, setTrItems] = useState<{ item: TrItem; tries: number }[]>(() =>
@@ -89,11 +89,9 @@ export function WritingStage({ lesson, day, api, onComplete }: WritingStageProps
       setStep(trIdx >= trItems.length ? 'free' : 'translate');
     } else {
       setSurgStatus('wrong');
-      const requeue = surgeryTries === 0 && trIdx < trItems.length;
-      if (requeue) {
-        setSurgeryTries(1);
-        setSurgeryPending(true);
-      }
+      // The first miss comes back after the translations. A miss on that retry moves on.
+      const requeue = trIdx < trItems.length;
+      if (requeue) setSurgeryPending(true);
       await api.wrong({
         title: 'Almost!',
         message: requeue
@@ -113,18 +111,14 @@ export function WritingStage({ lesson, day, api, onComplete }: WritingStageProps
   const currentTr = trItems[trIdx]?.item;
 
   const advanceTr = (requeue?: { item: TrItem; tries: number }) => {
-    if (requeue) extraRef.current.push(requeue);
-    const next = trIdx + 1;
-    if (next < trItems.length) {
-      setTrIdx(next);
+    const res = advanceDeferredQueue(trItems, trIdx, extraRef.current, requeue);
+    if (!res.done) {
+      if (res.queue !== trItems) setTrItems(res.queue);
+      setTrIdx(res.index);
       setTrInput('');
-    } else if (extraRef.current.length) {
-      const merged = [...trItems, ...extraRef.current];
-      extraRef.current = [];
-      setTrItems(merged);
-      setTrIdx(next);
-      setTrInput('');
-    } else if (surgeryPending) {
+      return;
+    }
+    if (surgeryPending) {
       // The missed word-order sentence comes back after all translations.
       setSurgeryPending(false);
       setAnswer([]);
@@ -245,7 +239,7 @@ export function WritingStage({ lesson, day, api, onComplete }: WritingStageProps
         </span>
         <span>
           {step === 'surgery'
-            ? surgeryTries > 0
+            ? trIdx >= trItems.length
               ? 'A • Word order • retry'
               : 'A • Word order'
             : step === 'translate'
