@@ -12,6 +12,12 @@ export interface SpeakRequest {
   text: string;
   rate: number;
   voice: 'A' | 'B';
+  /**
+   * auto: imported pack clip, then device voice, then Gemini if no device voice.
+   * device: selected device voice only; Gemini is used only when no device voice exists.
+   * gemini: saved or new Gemini clip in `voice`; device voice is only a fallback.
+   */
+  mode?: 'auto' | 'device' | 'gemini';
   audioKey?: string;
   handlers?: SpeakHandlers;
 }
@@ -197,6 +203,7 @@ export function createSpeaker(deps: SpeakerDeps): Speaker {
   const speak = async (req: SpeakRequest): Promise<void> => {
     const text = normalizeSpeechText(req.text);
     const handlers = req.handlers ?? {};
+    const mode = req.mode ?? 'auto';
     if (!text) {
       handlers.onEnd?.();
       return;
@@ -225,47 +232,68 @@ export function createSpeaker(deps: SpeakerDeps): Speaker {
       },
     };
 
-    // 1) Cached audio: imported offline pack first, then a stored high-quality clip.
-    let clip = await deps.getPackClip(req.audioKey).catch(() => null);
-    if (!isCurrent()) return;
-    if (!clip) clip = await deps.getCachedClip(text, req.voice).catch(() => null);
-    if (!isCurrent()) return;
-
-    if (clip) {
-      metrics.cacheHits++;
-      metrics.lastPath = 'cache';
-      note('cache-hit', clip.mime || 'clip');
-      const played = await deps.playClip(clip, text, req.rate, guarded, isCurrent);
-      if (played) return;
+    const tryClip = async (row: AudioRow | null, path: 'cache' | 'remote'): Promise<boolean> => {
+      if (!row) return false;
+      const played = await deps.playClip(row, text, req.rate, guarded, isCurrent);
+      if (played) {
+        if (path === 'cache') metrics.cacheHits++;
+        metrics.lastPath = path;
+        note(path === 'cache' ? 'cache-hit' : 'remote-played', row.mime || 'clip');
+        return true;
+      }
       countFallback('cache-play-failed');
       note('cache-play-failed');
+      return false;
+    };
+
+    const tryLocal = async (): Promise<boolean> => {
+      if (!isCurrent()) return false;
+      const played = await deps.playLocal(text, req.rate, guarded, isCurrent);
+      if (!isCurrent()) return false;
+      if (played) {
+        metrics.localStarts++;
+        metrics.lastPath = 'local';
+        note('local-played');
+        return true;
+      }
+      return false;
+    };
+
+    const finishWithGemini = async (): Promise<boolean> => {
+      const cached = await deps.getCachedClip(text, req.voice).catch(() => null);
+      if (!isCurrent()) return true;
+      if (cached) {
+        if (await tryClip(cached, 'cache')) return true;
+      } else {
+        metrics.cacheMisses++;
+      }
+      if (!isCurrent()) return true;
+      const row = await fetchAndCache(text, req.voice).catch(() => null);
+      if (!isCurrent()) return true;
+      if (await tryClip(row, 'remote')) return true;
+      return false;
+    };
+
+    if (mode === 'gemini') {
+      // The user picked a Gemini voice: use it, even if a device voice is ready.
+      if (await finishWithGemini()) return;
+      if (await tryLocal()) return;
+    } else if (mode === 'device') {
+      // The user picked a device voice: never swap to a stored Gemini or pack clip.
+      if (await tryLocal()) return;
+      if (await finishWithGemini()) return;
     } else {
-      metrics.cacheMisses++;
+      // 1) Cached audio: imported offline pack first, then device voice.
+      const pack = await deps.getPackClip(req.audioKey).catch(() => null);
+      if (!isCurrent()) return;
+      if (pack) {
+        if (await tryClip(pack, 'cache')) return;
+      }
+      if (await tryLocal()) return;
+      // 2) No device voice: use the stored or remote Gemini clip.
+      if (await finishWithGemini()) return;
     }
-    if (!isCurrent()) return;
 
-    // 2) Start the remote request in the background; it must never delay local speech.
-    const remote = fetchAndCache(text, req.voice).catch(() => null);
-
-    // 3) Immediate device voice (browser nl-NL voice or native text-to-speech).
-    const localPlayed = await deps.playLocal(text, req.rate, guarded, isCurrent);
-    if (!isCurrent()) return;
-    if (localPlayed) {
-      metrics.localStarts++;
-      metrics.lastPath = 'local';
-      note('local-played');
-      return;
-    }
-    countFallback('no-local-voice');
-
-    // 4) No device voice: wait for the cached/remote clip, then simulate timing as the last resort.
-    const row = await remote;
-    if (!isCurrent()) return;
-    if (row) {
-      metrics.lastPath = 'remote';
-      const played = await deps.playClip(row, text, req.rate, guarded, isCurrent);
-      if (played) return;
-    }
     if (!isCurrent()) return;
     countFallback('silent-timing');
     metrics.lastPath = 'simulated';

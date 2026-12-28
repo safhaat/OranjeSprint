@@ -32,9 +32,15 @@ On every play request:
 
 1. **Cached clip** (imported offline pack first, then a stored Gemini clip) plays at once. No network request.
 2. On a cold cache the remote Gemini request starts **in the background** (never awaited before local speech).
-3. **Device voice** starts immediately: native Android TTS (`@capacitor-community/text-to-speech`) or a real `nl-NL` browser voice when present. The generated Gemini clip is stored and used on the next replay (playing speech is not interrupted to upgrade it).
+3. **Device voice** starts immediately: native Android TTS (`@capacitor-community/text-to-speech`) or a real `nl-NL` browser voice when present. In automatic mode this is the end of the path: no Gemini clip is fetched in the background, so a word does not change voice later.
 4. No device voice: wait for the remote clip and play it.
 5. No device voice and remote fails: silent timing as the last resort, so the UI never hangs.
+
+**Voice selection (Settings → Pronunciation & voice):** the user can pick the system Dutch voice, any Dutch device voice listed by the phone/browser, or a Gemini voice (Kore or Puck).
+- Device voice: all speech uses the chosen device voice (`deviceVoice` stores the Android voice name or browser `voiceURI`; Android passes the voice index to `TextToSpeech.speak`). Saved Gemini clips are not played.
+- Gemini voice A/B: all speech uses the selected Gemini voice. The app plays the saved clip for that voice, or fetches it and waits; the device voice is used only when there is no key, quota is exhausted, or the fetch fails. Dialogue speaker B keeps the second voice only when Kore is the narrator; Puck is used for all lines when selected.
+- Automatic: imported offline pack clip first (for karaoke lines), then device voice, then Gemini when no device voice exists.
+- `prefetchSpeech` fills Gemini clips only when a Gemini voice is selected, or in automatic mode on a device with no Dutch voice.
 
 Delay controls:
 

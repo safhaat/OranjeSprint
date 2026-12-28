@@ -5,8 +5,14 @@ export interface AppSettings {
   groqModel: string;
   theme: 'light' | 'dark';
   sound: boolean;
-  /** Preferred Gemini voice for new speech clips: auto = narrator (A). */
-  ttsVoice: 'auto' | 'A' | 'B';
+  /**
+   * auto: pack clip, then device voice, then Gemini when no device voice exists.
+   * device: selected device voice for all speech (deviceVoice is the voice id; empty = system default).
+   * A/B: Gemini voice Kore/Puck for all speech (falls back to device voice without a key).
+   */
+  ttsVoice: 'auto' | 'device' | 'A' | 'B';
+  /** Device voice name or URI chosen by the user. Empty means the system default Dutch voice. */
+  deviceVoice: string;
 }
 
 export const SETTINGS_KEY = 'oranje.settings.v1';
@@ -16,7 +22,8 @@ export const DEFAULT_SETTINGS: AppSettings = {
   groqModel: DEFAULT_GROQ_MODEL,
   theme: 'dark',
   sound: true,
-  ttsVoice: 'auto',
+  ttsVoice: 'device',
+  deviceVoice: '',
 };
 
 function pickModel(value: unknown, legacy: string[], fallback: string): string {
@@ -50,7 +57,11 @@ export function loadSettings(): AppSettings {
       groqModel: pickModel(parsed.groqModel, LEGACY_GROQ_MODELS, DEFAULT_SETTINGS.groqModel),
       theme: parsed.theme === 'light' ? 'light' : parsed.theme === 'dark' ? 'dark' : DEFAULT_SETTINGS.theme,
       sound: parsed.sound !== false,
-      ttsVoice: parsed.ttsVoice === 'A' || parsed.ttsVoice === 'B' ? parsed.ttsVoice : 'auto',
+      ttsVoice:
+        parsed.ttsVoice === 'A' || parsed.ttsVoice === 'B' || parsed.ttsVoice === 'auto' || parsed.ttsVoice === 'device'
+          ? parsed.ttsVoice
+          : DEFAULT_SETTINGS.ttsVoice,
+      deviceVoice: typeof parsed.deviceVoice === 'string' ? parsed.deviceVoice : '',
     };
   } catch {
     return { ...DEFAULT_SETTINGS };

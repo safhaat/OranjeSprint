@@ -49,39 +49,81 @@ function makeDeps(over: Partial<SpeakerDeps> = {}) {
   };
 }
 
-describe('ttsCore: low-latency playback', () => {
-  it('cold cache: device voice starts immediately and remote audio is fetched in the background', async () => {
-    let releaseRemote!: () => void;
-    const gate = new Promise<void>((r) => (releaseRemote = r));
-    const h = makeDeps({
-      fetchRemote: vi.fn(async (text: string) => {
-        h.order.push(`fetch:${text}`);
-        await gate;
-        return new Blob(['audio']);
-      }),
-      playClip: vi.fn(async (_c, text) => {
-        h.order.push(`playClip:${text}`);
-        return true;
-      }),
-    });
-    const localStarts: number[] = [];
-    const started = Date.now();
-    await createSpeaker(h.deps).speak({
-      text: 'Hallo wereld',
-      rate: 1,
-      voice: 'A',
-      handlers: { onStart: () => localStarts.push(Date.now() - started) },
-    });
-    // Local speech resolved while the remote request is still pending on the gate.
-    expect(h.deps.playLocal).toHaveBeenCalledTimes(1);
-    expect(h.cache.size).toBe(0);
-    expect(localStarts).toHaveLength(1);
-    releaseRemote();
-    await new Promise((r) => setTimeout(r, 0));
-    expect(h.cache.size).toBe(1);
-    expect(h.order).toContain('playLocal:Hallo wereld');
+describe('ttsCore: voice selection', () => {
+  it('gemini mode cold cache: fetches the chosen voice and plays the clip, not the device voice', async () => {
+    const h = makeDeps();
+    const speaker = createSpeaker(h.deps);
+    await speaker.speak({ text: 'Hallo wereld', rate: 1, voice: 'B', mode: 'gemini' });
+    expect(h.order).toEqual(['fetch:Hallo wereld', 'playClip:Hallo wereld']);
+    expect(h.deps.playLocal).not.toHaveBeenCalled();
+    expect(speaker.metrics.lastPath).toBe('remote');
   });
 
+  it('gemini mode cache hit: plays the stored clip directly, no device voice and no remote request', async () => {
+    const h = makeDeps();
+    h.cache.set('A|Goedemorgen', clip('Goedemorgen'));
+    const speaker = createSpeaker(h.deps);
+    await speaker.speak({ text: 'Goedemorgen', rate: 1, voice: 'A', mode: 'gemini' });
+    expect(h.order).toEqual(['playClip:Goedemorgen']);
+    expect(speaker.metrics.cacheHits).toBe(1);
+    expect(speaker.metrics.lastPath).toBe('cache');
+    expect(h.deps.fetchRemote).not.toHaveBeenCalled();
+  });
+
+  it('gemini mode second tap after a cold start uses the stored clip', async () => {
+    const h = makeDeps();
+    const speaker = createSpeaker(h.deps);
+    await speaker.speak({ text: 'Dank je', rate: 1, voice: 'A', mode: 'gemini' });
+    await new Promise((r) => setTimeout(r, 0));
+    h.order.length = 0;
+    await speaker.speak({ text: 'Dank je', rate: 1, voice: 'A', mode: 'gemini' });
+    expect(h.order).toEqual(['playClip:Dank je']);
+    expect(h.deps.fetchRemote).toHaveBeenCalledTimes(1);
+  });
+
+  it('device mode: uses the device voice even when a Gemini clip is cached', async () => {
+    const h = makeDeps();
+    h.cache.set('A|huis', clip('huis'));
+    const speaker = createSpeaker(h.deps);
+    await speaker.speak({ text: 'huis', rate: 1, voice: 'A', mode: 'device', audioKey: 'word:huis' });
+    expect(h.order).toEqual(['playLocal:huis']);
+    expect(h.deps.fetchRemote).not.toHaveBeenCalled();
+    expect(speaker.metrics.lastPath).toBe('local');
+  });
+
+  it('device mode without a device voice falls back to the Gemini clip', async () => {
+    const h = makeDeps({ playLocal: vi.fn(async () => false) });
+    const speaker = createSpeaker(h.deps);
+    await speaker.speak({ text: 'Alleen remote', rate: 1, voice: 'A', mode: 'device' });
+    expect(h.order).toEqual(['fetch:Alleen remote', 'playClip:Alleen remote']);
+    expect(speaker.metrics.lastPath).toBe('remote');
+  });
+
+  it('auto mode: plays the pack clip, then the device voice, and does not fetch Gemini in the background', async () => {
+    const pack = { ...clip('Hallo'), key: 'd1:read' };
+    const h = makeDeps({ getPackClip: async (key) => (key === 'd1:read' ? pack : null) });
+    const speaker = createSpeaker(h.deps);
+    await speaker.speak({ text: 'Hallo', rate: 1, voice: 'A', mode: 'auto', audioKey: 'd1:read' });
+    expect(h.order).toEqual(['playClip:Hallo']);
+    expect(h.deps.fetchRemote).not.toHaveBeenCalled();
+    h.order.length = 0;
+    await speaker.speak({ text: 'Hallo', rate: 1, voice: 'A', mode: 'auto' });
+    expect(h.order).toEqual(['playLocal:Hallo']);
+  });
+
+  it('auto mode without a device voice: uses the stored or remote Gemini clip', async () => {
+    const h = makeDeps({ playLocal: vi.fn(async () => false) });
+    h.cache.set('A|Welkom', clip('Welkom'));
+    const speaker = createSpeaker(h.deps);
+    await speaker.speak({ text: 'Welkom', rate: 1, voice: 'A', mode: 'auto' });
+    expect(h.order).toEqual(['playClip:Welkom']);
+    h.order.length = 0;
+    await speaker.speak({ text: 'Dag', rate: 1, voice: 'A', mode: 'auto' });
+    expect(h.order).toEqual(['fetch:Dag', 'playClip:Dag']);
+  });
+});
+
+describe('ttsCore: low-latency playback and fallbacks', () => {
   it('prefetch without a Gemini key does not touch the cache or the network', async () => {
     const getCachedClip = vi.fn(async () => null);
     const h = makeDeps({ getGeminiKey: () => '', getCachedClip });
@@ -92,34 +134,12 @@ describe('ttsCore: low-latency playback', () => {
     expect(h.deps.fetchRemote).not.toHaveBeenCalled();
   });
 
-  it('cache hit: plays the stored clip directly, no device voice and no remote request', async () => {
-    const h = makeDeps();
-    h.cache.set('A|Goedemorgen', clip('Goedemorgen'));
-    const speaker = createSpeaker(h.deps);
-    await speaker.speak({ text: 'Goedemorgen', rate: 1, voice: 'A' });
-    expect(h.order).toEqual(['playClip:Goedemorgen']);
-    expect(speaker.metrics.cacheHits).toBe(1);
-    expect(speaker.metrics.lastPath).toBe('cache');
-    expect(h.deps.fetchRemote).not.toHaveBeenCalled();
-  });
-
-  it('second tap after a cold start uses the stored clip', async () => {
-    const h = makeDeps();
-    const speaker = createSpeaker(h.deps);
-    await speaker.speak({ text: 'Dank je', rate: 1, voice: 'A' });
-    await new Promise((r) => setTimeout(r, 0));
-    h.order.length = 0;
-    await speaker.speak({ text: 'Dank je', rate: 1, voice: 'A' });
-    expect(h.order).toEqual(['playClip:Dank je']);
-    expect(h.deps.fetchRemote).toHaveBeenCalledTimes(1);
-  });
-
   it('dedupes identical prefetch and tap into one remote request', async () => {
     const h = makeDeps({ fetchRemote: vi.fn(async () => new Blob(['a'])) });
     const speaker = createSpeaker(h.deps);
     speaker.prefetch('Welkom thuis', 'A');
     speaker.prefetch('Welkom thuis', 'A');
-    await speaker.speak({ text: 'Welkom  thuis ', rate: 1, voice: 'A' });
+    await speaker.speak({ text: 'Welkom  thuis ', rate: 1, voice: 'A', mode: 'gemini' });
     await new Promise((r) => setTimeout(r, 0));
     expect(h.deps.fetchRemote).toHaveBeenCalledTimes(1);
   });
@@ -128,18 +148,18 @@ describe('ttsCore: low-latency playback', () => {
     const err = Object.assign(new Error('quota'), { status: 429 });
     const h = makeDeps({ fetchRemote: vi.fn(async () => Promise.reject(err)) });
     const speaker = createSpeaker(h.deps);
-    await speaker.speak({ text: 'Een', rate: 1, voice: 'A' });
+    await speaker.speak({ text: 'Een', rate: 1, voice: 'A', mode: 'gemini' });
     await new Promise((r) => setTimeout(r, 0));
     expect(speaker.isGeminiCoolingDown()).toBe(true);
     expect(speaker.metrics.rateLimited).toBe(1);
-    await speaker.speak({ text: 'Twee', rate: 1, voice: 'A' });
+    await speaker.speak({ text: 'Twee', rate: 1, voice: 'A', mode: 'gemini' });
     speaker.prefetch('Drie', 'A');
     await new Promise((r) => setTimeout(r, 0));
     expect(h.deps.fetchRemote).toHaveBeenCalledTimes(1);
     // After the cooldown the remote path is tried again.
     h.advance(QUOTA_COOLDOWN_MS + 1);
     expect(speaker.isGeminiCoolingDown()).toBe(false);
-    await speaker.speak({ text: 'Vier', rate: 1, voice: 'A' });
+    await speaker.speak({ text: 'Vier', rate: 1, voice: 'A', mode: 'gemini' });
     await new Promise((r) => setTimeout(r, 0));
     expect(h.deps.fetchRemote).toHaveBeenCalledTimes(2);
   });
@@ -148,7 +168,7 @@ describe('ttsCore: low-latency playback', () => {
     const err = Object.assign(new Error('bad key'), { status: 401 });
     const h = makeDeps({ fetchRemote: vi.fn(async () => Promise.reject(err)) });
     const speaker = createSpeaker(h.deps);
-    await speaker.speak({ text: 'Een', rate: 1, voice: 'A' });
+    await speaker.speak({ text: 'Een', rate: 1, voice: 'A', mode: 'gemini' });
     await new Promise((r) => setTimeout(r, 0));
     h.advance(QUOTA_COOLDOWN_MS + 1);
     expect(speaker.isGeminiCoolingDown()).toBe(true);
@@ -156,11 +176,11 @@ describe('ttsCore: low-latency playback', () => {
     expect(speaker.isGeminiCoolingDown()).toBe(false);
   });
 
-  it('timeout does not try the fallback model (no extra wait)', async () => {
+  it('timeout does not try the fallback model and falls back to the device voice', async () => {
     const err = Object.assign(new Error('timeout'), { name: 'AbortError' });
     const h = makeDeps({ fetchRemote: vi.fn(async () => Promise.reject(err)) });
     const speaker = createSpeaker(h.deps);
-    await speaker.speak({ text: 'Lang verhaal', rate: 1, voice: 'A' });
+    await speaker.speak({ text: 'Lang verhaal', rate: 1, voice: 'A', mode: 'gemini' });
     await new Promise((r) => setTimeout(r, 0));
     expect(h.deps.fetchRemote).toHaveBeenCalledTimes(1);
     expect(speaker.metrics.timeouts).toBe(1);
@@ -170,7 +190,7 @@ describe('ttsCore: low-latency playback', () => {
   it('without a Gemini key: device voice only, no remote call', async () => {
     const h = makeDeps({ getGeminiKey: () => '' });
     const speaker = createSpeaker(h.deps);
-    await speaker.speak({ text: 'Offline', rate: 1, voice: 'A' });
+    await speaker.speak({ text: 'Offline', rate: 1, voice: 'A', mode: 'gemini' });
     speaker.prefetch('Offline twee', 'A');
     await new Promise((r) => setTimeout(r, 0));
     expect(h.deps.fetchRemote).not.toHaveBeenCalled();
@@ -182,7 +202,7 @@ describe('ttsCore: low-latency playback', () => {
       playLocal: vi.fn(async () => false),
     });
     const speaker = createSpeaker(h.deps);
-    await speaker.speak({ text: 'Alleen remote', rate: 1, voice: 'A' });
+    await speaker.speak({ text: 'Alleen remote', rate: 1, voice: 'A', mode: 'auto' });
     expect(speaker.metrics.lastPath).toBe('remote');
     expect(h.order).toEqual(['fetch:Alleen remote', 'playClip:Alleen remote']);
   });
@@ -194,7 +214,7 @@ describe('ttsCore: low-latency playback', () => {
       fetchRemote: vi.fn(async () => Promise.reject(err)),
     });
     const speaker = createSpeaker(h.deps);
-    await speaker.speak({ text: 'Stil', rate: 1, voice: 'A' });
+    await speaker.speak({ text: 'Stil', rate: 1, voice: 'A', mode: 'auto' });
     expect(speaker.metrics.lastPath).toBe('simulated');
     expect(h.deps.simulate).toHaveBeenCalledTimes(1);
   });
@@ -216,9 +236,9 @@ describe('ttsCore: low-latency playback', () => {
       stopPlayback: vi.fn(() => stops.push('stop')),
     });
     const speaker = createSpeaker(h.deps);
-    const first = speaker.speak({ text: 'Eerste', rate: 1, voice: 'A', handlers: { onStart: firstOuterStart } });
+    const first = speaker.speak({ text: 'Eerste', rate: 1, voice: 'A', mode: 'auto', handlers: { onStart: firstOuterStart } });
     await new Promise((r) => setTimeout(r, 0));
-    const second = speaker.speak({ text: 'Tweede', rate: 1, voice: 'A' });
+    const second = speaker.speak({ text: 'Tweede', rate: 1, voice: 'A', mode: 'auto' });
     await second;
     releaseFirst();
     await first;
@@ -231,10 +251,10 @@ describe('ttsCore: low-latency playback', () => {
   it('normalizes whitespace for the cache key', async () => {
     const h = makeDeps();
     const speaker = createSpeaker(h.deps);
-    await speaker.speak({ text: '  Goed  emorgen ', rate: 1, voice: 'A' });
+    await speaker.speak({ text: '  Goed  emorgen ', rate: 1, voice: 'A', mode: 'gemini' });
     await new Promise((r) => setTimeout(r, 0));
     h.order.length = 0;
-    await speaker.speak({ text: 'Goed emorgen', rate: 1, voice: 'A' });
+    await speaker.speak({ text: 'Goed emorgen', rate: 1, voice: 'A', mode: 'gemini' });
     expect(h.order).toEqual(['playClip:Goed emorgen']);
   });
 });

@@ -50,9 +50,21 @@ function isNativeApp(): boolean {
 }
 
 // ---------- Browser voices (web) ----------
-function pickDutchVoice(): SpeechSynthesisVoice | null {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null;
-  const voices = window.speechSynthesis.getVoices();
+function isDutchLang(lang: string): boolean {
+  return /^nl(-|$)/i.test(lang || '');
+}
+
+function dutchBrowserVoices(): SpeechSynthesisVoice[] {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return [];
+  return window.speechSynthesis.getVoices().filter((v) => isDutchLang(v.lang));
+}
+
+function pickDutchVoice(preferredId?: string): SpeechSynthesisVoice | null {
+  const voices = dutchBrowserVoices();
+  if (preferredId) {
+    const chosen = voices.find((v) => v.voiceURI === preferredId || v.name === preferredId);
+    if (chosen) return chosen;
+  }
   return (
     voices.find((v) => v.lang.toLowerCase() === 'nl-nl') ??
     voices.find((v) => v.lang.toLowerCase().startsWith('nl')) ??
@@ -68,24 +80,57 @@ export function warmUpSpeech(): void {
     if (!voicesWired) {
       voicesWired = true;
       synth.addEventListener?.('voiceschanged', () => {
-        dutchVoice = pickDutchVoice();
+        dutchVoice = pickDutchVoice(loadSettings().deviceVoice);
       });
     }
-    dutchVoice = pickDutchVoice();
+    dutchVoice = pickDutchVoice(loadSettings().deviceVoice);
     synth.getVoices();
   } catch {
     /* ignore */
   }
 }
 
-/** Name of the Dutch browser voice that is ready, or null. */
+/** Name of the selected Dutch browser voice that is ready, or null. */
 export function getBrowserVoiceName(): string | null {
   try {
+    const pref = loadSettings().deviceVoice;
+    const chosen = pref ? pickDutchVoice(pref) : null;
+    if (chosen) {
+      dutchVoice = chosen;
+      return chosen.name;
+    }
     if (!dutchVoice) dutchVoice = pickDutchVoice();
     return dutchVoice?.name ?? null;
   } catch {
     return null;
   }
+}
+
+export interface VoiceOption {
+  id: string;
+  label: string;
+  kind: 'device' | 'gemini';
+}
+
+/** Real voices that exist on this device (Dutch only), for the Settings picker. */
+export async function listAvailableVoices(): Promise<VoiceOption[]> {
+  const out: VoiceOption[] = [];
+  if (isNativeApp()) {
+    try {
+      const res = await TextToSpeech.getSupportedVoices();
+      for (const v of res.voices ?? []) {
+        if (!isDutchLang(v.lang)) continue;
+        out.push({ id: v.name, label: `${v.name} (${v.lang})`, kind: 'device' });
+      }
+    } catch {
+      /* no native voice list */
+    }
+  } else {
+    for (const v of dutchBrowserVoices()) {
+      out.push({ id: v.voiceURI || v.name, label: `${v.name} (${v.lang})`, kind: 'device' });
+    }
+  }
+  return out;
 }
 
 // ---------- Native TTS (Android/iOS WebView has no working speechSynthesis) ----------
@@ -341,9 +386,23 @@ async function playClip(clip: AudioRow, text: string, rate: number, handlers: Sp
   }
 }
 
+async function selectedNativeVoiceIndex(): Promise<number | undefined> {
+  const pref = loadSettings().deviceVoice;
+  if (!pref) return undefined;
+  try {
+    const res = await TextToSpeech.getSupportedVoices();
+    const list = res.voices ?? [];
+    const idx = list.findIndex((v) => v.name === pref || v.voiceURI === pref);
+    return idx >= 0 ? idx : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 async function playNativeTts(text: string, rate: number, handlers: SpeakHandlers): Promise<boolean> {
   try {
     await wireNativeRange();
+    const voiceIndex = await selectedNativeVoiceIndex();
     const ranges = wordRanges(text);
     nativeOnWord = (start) => {
       const idx = wordIndexAt(ranges, start);
@@ -360,6 +419,7 @@ async function playNativeTts(text: string, rate: number, handlers: SpeakHandlers
           pitch: 1,
           volume: 1,
           queueStrategy: 0,
+          ...(voiceIndex !== undefined ? { voice: voiceIndex } : {}),
         }),
         new Promise<void>((resolve) => {
           // Safety timer in case the native engine never reports completion.
@@ -386,7 +446,8 @@ function playBrowserSpeech(text: string, rate: number, handlers: SpeakHandlers):
       return;
     }
     const synth = window.speechSynthesis;
-    const voice = dutchVoice ?? pickDutchVoice();
+    const pref = loadSettings().deviceVoice;
+    const voice = (pref ? pickDutchVoice(pref) : null) ?? dutchVoice ?? pickDutchVoice();
     if (!voice) {
       resolve(false);
       return;
@@ -481,13 +542,23 @@ const speaker = createSpeaker({
   stopPlayback,
 });
 
-function preferredVoice(explicit?: 'A' | 'B'): 'A' | 'B' {
-  if (explicit === 'A' || explicit === 'B') return explicit;
+/**
+ * The selected voice wins over the voice hint from a dialogue line.
+ * Only Gemini A keeps the second voice for speaker B; Gemini B is used for everything.
+ * Automatic mode keeps speaker B as the second voice for Gemini fallback.
+ */
+function resolveVoice(explicit?: 'A' | 'B'): { mode: 'auto' | 'device' | 'gemini'; voice: 'A' | 'B' } {
+  let setting: ReturnType<typeof loadSettings>['ttsVoice'];
   try {
-    return loadSettings().ttsVoice === 'B' ? 'B' : 'A';
+    setting = loadSettings().ttsVoice;
   } catch {
-    return 'A';
+    setting = 'device';
   }
+  const lineVoice: 'A' | 'B' = explicit === 'B' ? 'B' : 'A';
+  if (setting === 'A') return { mode: 'gemini', voice: lineVoice };
+  if (setting === 'B') return { mode: 'gemini', voice: 'B' };
+  if (setting === 'auto') return { mode: 'auto', voice: lineVoice };
+  return { mode: 'device', voice: lineVoice };
 }
 
 function ttsDebugEnabled(): boolean {
@@ -505,10 +576,12 @@ export async function speakDutch(text: string, opts: SpeakOptions = {}): Promise
     opts.onEnd?.();
     return;
   }
+  const selected = resolveVoice(opts.voice);
   await speaker.speak({
     text: clean,
     rate: opts.rate ?? 1,
-    voice: preferredVoice(opts.voice),
+    voice: selected.voice,
+    mode: selected.mode,
     audioKey: opts.audioKey,
     handlers: { onStart: opts.onStart, onWord: opts.onWord, onEnd: opts.onEnd },
   });
@@ -537,8 +610,18 @@ export function cancelSpeech(): void {
 
 /** Warm the cache for text that will likely be played soon. Never plays audio. */
 export function prefetchSpeech(texts: string | string[], voice?: 'A' | 'B'): void {
+  let setting: ReturnType<typeof loadSettings>['ttsVoice'];
+  try {
+    setting = loadSettings().ttsVoice;
+  } catch {
+    setting = 'device';
+  }
+  // Do not fill the Gemini cache when a device voice will play; that is what made single words change voice.
+  if (setting === 'device') return;
+  if (setting === 'auto' && (isNativeApp() || getBrowserVoiceName())) return;
   const list = Array.isArray(texts) ? texts : [texts];
-  const v = preferredVoice(voice);
+  const lineVoice: 'A' | 'B' = voice === 'B' ? 'B' : 'A';
+  const v: 'A' | 'B' = setting === 'B' ? 'B' : lineVoice;
   for (const t of list) speaker.prefetch(t, v);
 }
 

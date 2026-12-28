@@ -27,7 +27,15 @@ import {
 } from '../state/keys';
 import { hasAnyKey, testProvider } from '../ai/providers';
 import { DEFAULT_GEMINI_MODEL, DEFAULT_GROQ_MODEL, DEFAULT_TTS_MODEL, TTS_VOICES } from '../ai/defaults';
-import { getTtsMetrics, getTtsStatus, speakDutch, warmUpSpeech, type TtsStatus } from '../ai/speech';
+import {
+  getTtsMetrics,
+  getTtsStatus,
+  listAvailableVoices,
+  speakDutch,
+  warmUpSpeech,
+  type TtsStatus,
+  type VoiceOption,
+} from '../ai/speech';
 import { feedback } from '../engines/feedback';
 import { ChunkyButton } from '../components/ui/ChunkyButton';
 
@@ -293,6 +301,7 @@ export function SettingsPage({ onClose }: SettingsPageProps) {
   const [tts, setTts] = useState<TtsStatus | null>(null);
   const [testingVoice, setTestingVoice] = useState(false);
   const [voiceNote, setVoiceNote] = useState<string | null>(null);
+  const [voices, setVoices] = useState<VoiceOption[]>([]);
 
   const loadStatus = useCallback(async () => {
     try {
@@ -312,6 +321,27 @@ export function SettingsPage({ onClose }: SettingsPageProps) {
     warmUpSpeech();
     void loadStatus();
   }, [loadStatus, keysVersion, settings.ttsVoice]);
+
+  // Load the real Dutch voices from this phone or browser (Chrome fills the list late).
+  useEffect(() => {
+    let alive = true;
+    const load = () => {
+      void listAvailableVoices()
+        .then((list) => {
+          if (alive) setVoices(list);
+        })
+        .catch(() => undefined);
+    };
+    load();
+    const synth = typeof window !== 'undefined' && 'speechSynthesis' in window ? window.speechSynthesis : null;
+    synth?.addEventListener?.('voiceschanged', load);
+    const timer = window.setTimeout(load, 500);
+    return () => {
+      alive = false;
+      window.clearTimeout(timer);
+      synth?.removeEventListener?.('voiceschanged', load);
+    };
+  }, [keysVersion]);
 
   const toggleRemember = (next: boolean) => {
     setRememberKeys(next);
@@ -335,7 +365,7 @@ export function SettingsPage({ onClose }: SettingsPageProps) {
       await speakDutch(TEST_PHRASE, { rate: 0.92 });
       const m = getTtsMetrics();
       const pathLabel = m.lastPath === 'cache' ? 'cached clip' : m.lastPath === 'local' ? 'device voice' : m.lastPath === 'remote' ? 'Gemini clip' : 'silent timing';
-      setVoiceNote(m.lastTapToStartMs != null ? `Start delay: ${m.lastTapToStartMs} ms (${pathLabel}). Cached clips start almost at once; the first play uses your device voice.` : null);
+      setVoiceNote(m.lastTapToStartMs != null ? `Start delay: ${m.lastTapToStartMs} ms (${pathLabel}).` : null);
     } finally {
       setTestingVoice(false);
       void loadStatus();
@@ -438,8 +468,8 @@ export function SettingsPage({ onClose }: SettingsPageProps) {
             <Volume2 size={17} className="text-brandPurple" /> Pronunciation & voice
           </h2>
           <p className="mt-1 text-[11px] font-bold text-muted">
-            Basic Dutch pronunciation never needs a key. Playback starts with cached audio or your device voice; a Gemini TTS clip
-            ({DEFAULT_TTS_MODEL}) is made in the background and used on the next play.
+            Basic Dutch pronunciation never needs a key. Choose a device voice or a Gemini voice ({DEFAULT_TTS_MODEL}). The selected
+            voice is used for all speech; Gemini voices are saved for instant replay.
           </p>
           <div className="mt-3 space-y-1.5 text-[11px] font-bold">
             <p className="flex items-start gap-1.5 rounded-xl bg-surface2 px-3 py-2 text-ink">
@@ -476,30 +506,67 @@ export function SettingsPage({ onClose }: SettingsPageProps) {
             </p>
           </div>
 
-          <p className="mt-3 text-[11px] font-black uppercase tracking-wide text-muted">Gemini voice for new clips</p>
-          <div className="mt-1.5 grid grid-cols-3 gap-2">
-            {(
-              [
-                { id: 'auto', label: `Auto (${TTS_VOICES.A})` },
-                { id: 'A', label: `${TTS_VOICES.A} (narrator)` },
-                { id: 'B', label: `${TTS_VOICES.B} (second)` },
-              ] as const
-            ).map((v) => (
-              <button
-                key={v.id}
-                type="button"
-                onClick={() => updateSettings({ ttsVoice: v.id })}
-                className={`rounded-2xl border-2 px-2 py-2 text-[11px] font-black ${
-                  settings.ttsVoice === v.id ? 'border-brandPurple bg-purple-100 text-purple-800 dark:bg-purple-500/20 dark:text-purple-100' : 'border-line bg-surface2 text-muted'
-                }`}
-              >
-                {v.label}
-              </button>
-            ))}
+          <p className="mt-3 text-[11px] font-black uppercase tracking-wide text-muted">Voice</p>
+          <div className="mt-1.5 space-y-1.5">
+            {(() => {
+              const optionCls = (active: boolean) =>
+                `w-full rounded-2xl border-2 px-3 py-2 text-left text-[11px] font-black ${
+                  active
+                    ? 'border-brandPurple bg-purple-100 text-purple-800 dark:bg-purple-500/20 dark:text-purple-100'
+                    : 'border-line bg-surface2 text-muted'
+                }`;
+              const nativeVoices = voices.filter((v) => v.kind === 'device');
+              return (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => updateSettings({ ttsVoice: 'auto' })}
+                    className={optionCls(settings.ttsVoice === 'auto')}
+                  >
+                    Automatic (offline pack → device voice → Gemini)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => updateSettings({ ttsVoice: 'device', deviceVoice: '' })}
+                    className={optionCls(settings.ttsVoice === 'device' && !settings.deviceVoice)}
+                  >
+                    Device default (system Dutch voice)
+                  </button>
+                  {nativeVoices.map((v) => (
+                    <button
+                      key={v.id}
+                      type="button"
+                      onClick={() => updateSettings({ ttsVoice: 'device', deviceVoice: v.id })}
+                      className={optionCls(settings.ttsVoice === 'device' && settings.deviceVoice === v.id)}
+                    >
+                      {v.label}
+                    </button>
+                  ))}
+                  {nativeVoices.length === 0 && (
+                    <p className="px-1 text-[10px] font-bold text-muted">
+                      No Dutch device voice is listed yet. The system voice is used. Install a Dutch voice in your device settings to see
+                      more choices.
+                    </p>
+                  )}
+                  {(['A', 'B'] as const).map((id) => (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => updateSettings({ ttsVoice: id })}
+                      className={optionCls(settings.ttsVoice === id)}
+                    >
+                      {TTS_VOICES[id]} · Gemini {id === 'A' ? 'narrator' : 'second voice'}
+                      {tts?.geminiKeyConfigured === false ? ' (needs a Gemini key)' : ''}
+                    </button>
+                  ))}
+                </>
+              );
+            })()}
           </div>
-          <p className="mt-1 text-[10px] font-bold text-muted">
-            Dialogues always use the second voice for speaker B. Device voices differ per phone and computer and sound different from
-            Gemini. Existing cached clips keep the voice they were made with.
+          <p className="mt-1.5 text-[10px] font-bold text-muted">
+            The selected voice is used for all speech. Gemini voices use the Gemini key and play saved clips; without a key the device
+            voice is used.             Dialogues keep the second voice for speaker B only when Kore is the narrator. Existing saved clips keep the
+            voice they were made with. Clear saved audio in Insights to remove old clips.
           </p>
 
           <div className="mt-3">

@@ -46,7 +46,7 @@ details, see `docs/tts-and-keys.md`. For the optional offline audio pack, see `d
 - **Arcade**: De/Het Rush, Verb Magnet, Phoneme Sniper.
 - **SpeakSandbox**: free speaking practice and phrase log.
 - **Insights**: progress, CEFR bands, mistake log, audio pack tools, progress backup, theme.
-- **Settings**: provider cards (masked keys), storage policy, TTS status and voice.
+- **Settings**: provider cards (masked keys), storage policy, TTS status and voice picker (device voices, Gemini Kore/Puck, automatic).
 
 Query `?tab=home|arcade|speak|insights` opens a tab from PWA shortcuts, then cleans the URL.
 
