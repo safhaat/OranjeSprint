@@ -112,12 +112,10 @@ export function WritingStage({ lesson, day, api, onComplete }: WritingStageProps
 
   const advanceTr = (requeue?: { item: TrItem; tries: number }) => {
     const res = advanceDeferredQueue(trItems, trIdx, extraRef.current, requeue);
-    if (!res.done) {
-      if (res.queue !== trItems) setTrItems(res.queue);
-      setTrIdx(res.index);
-      setTrInput('');
-      return;
-    }
+    if (res.queue !== trItems) setTrItems(res.queue);
+    setTrIdx(res.index);
+    setTrInput('');
+    if (!res.done) return;
     if (surgeryPending) {
       // The missed word-order sentence comes back after all translations.
       setSurgeryPending(false);
