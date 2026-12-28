@@ -10,9 +10,9 @@ details, see `docs/tts-and-keys.md`. For the optional offline audio pack, see `d
   and an English meaning. Grammar tips are in English.
 - **Goal:** a fixed 90-day path, about 60 minutes per day, 4 phases, milestone bosses on days
   15, 35, 65 and 90, exam days 87–90.
-- **Vocabulary goal:** 2,000 active words reviewed at least once (seeded words count only after a
-  review). New-word caps: 25 non-cognate and 50 cognate per day. The non-cognate cap drops to
-  20/15/10 when more than 30/50/80 reviews are due (`adaptiveNonCognateCap` in
+- **Vocabulary goal:** 3,000 active words reviewed at least once (seeded words count only after a
+  review). New-word caps: 35 non-cognate and 50 cognate per day. The non-cognate cap drops to
+  30/25/15 when more than 30/50/80 reviews are due (`adaptiveNonCognateCap` in
   `src/engines/fsrsEngine.ts`). Up to 3 phrase slots are kept per day.
 - **Works without keys:** all 90 lessons are fixed and built into the app. Offline writing
   checks, FSRS reviews, device TTS (browser or Android) and scripted roleplay work with no

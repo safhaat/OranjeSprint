@@ -1,4 +1,4 @@
-// ts-fsrs scheduling wrapper: blitz queue, 25/day new non-cognate cap, mistake re-queue support, error cards.
+// ts-fsrs scheduling wrapper: blitz queue, 35/day new non-cognate cap, mistake re-queue support, error cards.
 import { createEmptyCard, fsrs, generatorParameters, Rating, type Card, type Grade } from 'ts-fsrs';
 import { db } from '../db/dexie';
 import type { ErrorRow, FSRSCardRow, Lemma, LessonAst } from '../types';
@@ -13,17 +13,17 @@ const scheduler = fsrs(
   }),
 );
 
-export const NEW_NONCOGNATE_CAP = 25;
+export const NEW_NONCOGNATE_CAP = 35;
 export const NEW_COGNATE_CAP = 50;
 
 /**
  * Adaptive new-word limit: when many reviews are due, add fewer new words so the
- * daily session stays near one hour.
+ * daily session stays near one hour. The base cap of 35 supports the 3,000-word goal.
  */
 export function adaptiveNonCognateCap(dueReviews: number): number {
-  if (dueReviews > 80) return 10;
-  if (dueReviews > 50) return 15;
-  if (dueReviews > 30) return 20;
+  if (dueReviews > 80) return 15;
+  if (dueReviews > 50) return 25;
+  if (dueReviews > 30) return 30;
   return NEW_NONCOGNATE_CAP;
 }
 /** Sentence cards kept in a Blitz queue when the lesson has translated sentences, even on days with many new words. */
@@ -137,7 +137,7 @@ function phraseCandidates(lesson: LessonAst, day: number): FSRSCardRow[] {
 
 /**
  * Build the FSRS Blitz queue for a day:
- * 1) due review cards 2) new lemma cards within the daily caps (25 non-cognate / 50 cognate)
+ * 1) due review cards 2) new lemma cards within the daily caps (35 non-cognate / 50 cognate)
  * 3) phrase cards derived from the lesson so every day is playable even without new lemmas.
  */
 export async function buildBlitzQueue(day: number, limit: number, lesson?: LessonAst): Promise<FSRSCardRow[]> {

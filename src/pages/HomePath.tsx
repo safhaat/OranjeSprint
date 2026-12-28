@@ -191,7 +191,7 @@ export function HomePath({ onStart }: HomePathProps) {
   };
 
   const dailyDue = profile.dueCount;
-  const newCapNote = activeDay <= 5 ? '40-50 cognates' : 'up to 25 new words (less with many reviews)';
+  const newCapNote = activeDay <= 5 ? '40-50 cognates' : 'up to 35 new words (less with many reviews)';
 
   return (
     <div className="mx-auto w-full max-w-md px-4 pb-28 pt-3">
@@ -245,9 +245,9 @@ export function HomePath({ onStart }: HomePathProps) {
             </button>
 
             <div className="mt-3 flex items-center gap-2.5 border-t-2 border-line pt-3">
-              <ToneRing value={Math.min(1, profile.knownWords / 2000)} size={34} stroke={5} />
+              <ToneRing value={Math.min(1, profile.knownWords / 3000)} size={34} stroke={5} />
               <p className="text-xs font-black text-ink">
-                {profile.knownWords.toLocaleString('en-US')} / 2,000 words reviewed
+                {profile.knownWords.toLocaleString('en-US')} / 3,000 words reviewed
               </p>
               {streak > 0 && (
                 <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-orange-100 px-2 py-0.5 text-[11px] font-black text-brandOrange dark:bg-orange-500/20">

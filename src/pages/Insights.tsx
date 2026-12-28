@@ -114,7 +114,7 @@ export function Insights({ onOpenSettings }: InsightsProps) {
 
   const completed = useMemo(() => new Set(profile.dayRows.filter((r) => r.completed).map((r) => r.day)), [profile.dayRows]);
   const streak = effectiveStreak(stats);
-  const knownPct = Math.min(1, profile.knownWords / 2000);
+  const knownPct = Math.min(1, profile.knownWords / 3000);
   const currentLevel = profile.completedDays >= 90 ? 'B1+' : profile.completedDays >= 65 ? 'B1' : profile.completedDays >= 35 ? 'A2' : profile.completedDays >= 15 ? 'A1' : 'A0';
   const startDay = Math.min(90, Math.max(1, profile.completedDays + 1));
 
@@ -227,10 +227,10 @@ export function Insights({ onOpenSettings }: InsightsProps) {
           <div className="min-w-0 flex-1">
             <p className="text-[11px] font-black uppercase tracking-wide text-muted">Active vocabulary</p>
             <p className="text-2xl font-black leading-tight text-ink">
-              {formatNumber(profile.knownWords)} <span className="text-base font-extrabold text-muted">/ 2,000 active</span>
+              {formatNumber(profile.knownWords)} <span className="text-base font-extrabold text-muted">/ 3,000 active</span>
             </p>
             <p className="text-xs font-bold text-muted">
-              {profile.knownWords >= 2000 ? 'Goal reached! Keep reviewing.' : `${formatNumber(Math.max(0, 2000 - profile.knownWords))} words to go to the B1+ goal.`}
+              {profile.knownWords >= 3000 ? 'Goal reached! Keep reviewing.' : `${formatNumber(Math.max(0, 3000 - profile.knownWords))} words to go to the B1+ goal.`}
             </p>
           </div>
         </div>
@@ -497,7 +497,7 @@ export function Insights({ onOpenSettings }: InsightsProps) {
             {cacheMsg && <p className="mt-1 text-[11px] font-bold text-muted">{cacheMsg}</p>}
 
             <p className="mt-3 text-[10px] font-bold text-muted">
-              {profile.totalLemmas} starter words in the database • {formatNumber(profile.introducedToday)} cards introduced today (daily caps: 25 non-cognate + 50 cognate, phrase cards included) • {formatNumber(profile.knownWords)} words reviewed at least once (active) • seeded words only count as known after you review them • mistakes are queued automatically as FSRS cards for tomorrow.
+              {profile.totalLemmas} starter words in the database • {formatNumber(profile.introducedToday)} cards introduced today (daily caps: up to 35 non-cognate + 50 cognate, phrase cards included) • {formatNumber(profile.knownWords)} words reviewed at least once (active) • seeded words only count as known after you review them • mistakes are queued automatically as FSRS cards for tomorrow.
             </p>
           </div>
         )}

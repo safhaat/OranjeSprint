@@ -342,7 +342,7 @@ export function DailySession({ day, mode, onExit }: DailySessionProps) {
 
   // ---------- Victory screen ----------
   if (victory) {
-    const recognition = Math.min(100, Math.round((victory.known / 2500) * 100));
+    const recognition = Math.min(100, Math.round((victory.known / 3000) * 100));
     const statTiles: { value: number; label: string; color: string; delay: number; prefix?: string }[] = [
       { value: victory.XP, label: 'XP', color: 'text-brandOrange', delay: 0.2, prefix: '+' },
       { value: maxComboRef.current, label: 'Best combo', color: 'text-brandPurple', delay: 0.3, prefix: 'x' },
