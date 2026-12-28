@@ -23,8 +23,12 @@ export interface Lemma {
   id: string;
   nl: string;
   en: string;
-  /** English hint + phonetic memory hook */
+  /** Egyptian Arabic gloss (ar-EG), in Arabic script. Shown under the Dutch word. */
   ar: string;
+  /** English phonetic hint for high-friction sounds (ui/eu/uu/oe/g/ch/ij/sch). */
+  pron?: string;
+  /** Egypt-specific memory hook for words that keep slipping (false friends, de/het traps). */
+  hook?: string;
   article?: Article | null;
   pos: Pos;
   isCognate: boolean;
@@ -73,6 +77,7 @@ export interface Token {
   hint?: string;
   en?: string;
   ar?: string;
+  pron?: string;
   article?: Article | null;
   locked?: boolean;
   slot?: number;
@@ -159,6 +164,7 @@ export interface ReadingVocab {
   nl: string;
   en: string;
   ar?: string;
+  pron?: string;
   article?: Article | null;
 }
 
@@ -246,6 +252,7 @@ export interface FSRSCardRow {
   article?: Article | null;
   back: string;
   ar?: string;
+  pron?: string;
   example?: string;
   errorTag?: string;
   audioKey?: string;
@@ -268,7 +275,7 @@ export interface LessonCacheRow {
   id: string;
   day: number;
   lesson: LessonAst;
-  source: 'preloaded' | 'gemini' | 'groq' | 'offline';
+  source: 'preloaded';
   createdAt: number;
 }
 

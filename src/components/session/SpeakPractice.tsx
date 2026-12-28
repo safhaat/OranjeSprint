@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Check, Mic, RotateCcw, Square, Volume2 } from 'lucide-react';
-import { compareSpoken, speakDutch, cancelSpeech } from '../../ai/speech';
+import { compareSpoken, speakDutch, cancelSpeech, listenOnceBrowser } from '../../ai/speech';
 import { feedback } from '../../engines/feedback';
 import type { SessionApi } from './types';
 import { useVoiceInput } from './useVoiceInput';
@@ -76,7 +76,6 @@ export function SpeakPractice({ target, translation, focus, audioKey, api, onDon
       setResult(null);
       setListening(true);
       try {
-        const { listenOnceBrowser } = await import('../../ai/speech');
         const text = await listenOnceBrowser('nl-NL', 8000);
         if (text) handleHeard(text);
         else setMicError('Nothing heard. Try again or type your sentence below.');

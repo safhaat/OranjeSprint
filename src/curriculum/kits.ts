@@ -48,12 +48,12 @@ export const BOSSES: Record<PhaseId, Boss> = {
     ],
     opening: { nl: 'Hallo! Jij bent zeker de nieuwe buur? Ik ben Anne.', en: 'Hello! You must be the new neighbour? I am Anne.' },
     turns: [
-      { nl: 'Leuk je te ontmoeten! Waar kom je vandaan?', en: 'Nice to meet you! Where are you from?' },
-      { nl: 'Oh, interessant! En wat doe je hier in Nederland?', en: 'Oh, interesting! And what do you do here in the Netherlands?' },
-      { nl: 'Wat fijn. Heb je al vrienden gemaakt in de buurt?', en: 'How nice. Have you already made friends in the neighbourhood?' },
-      { nl: 'Gezellig! Je kunt altijd bij mij terecht, hoor.', en: 'Lovely! You can always come to me, you know.' },
+      { nl: 'Leuk je te ontmoeten! Hoe heet jij?', en: 'Nice to meet you! What is your name?' },
+      { nl: 'Waar woon jij?', en: 'Where do you live?' },
+      { nl: 'Heb jij al een fiets of een auto?', en: 'Do you already have a bicycle or a car?' },
+      { nl: 'Wat heb jij thuis?', en: 'What do you have at home?' },
+      { nl: 'Wil jij koffie of thee?', en: 'Would you like coffee or tea?' },
       { nl: 'Tot snel dan! Fijne dag nog.', en: 'See you soon then! Have a nice day!' },
-      { nl: 'Doe de groetjes aan je familie!', en: 'Say hello to your family!' },
     ],
   },
   2: {

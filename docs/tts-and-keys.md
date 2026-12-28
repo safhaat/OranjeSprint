@@ -1,12 +1,13 @@
 # Provider keys, pronunciation (TTS), grading and tests
 
-This document describes the behaviour added for the curriculum refresh and the no-key release. `architecture.md` stays the spec for the overall app structure and is not edited here.
+This document describes provider keys, pronunciation (TTS), grading and tests. `architecture.md` describes the overall app structure.
+For the optional offline edge-tts audio pack, see `docs/audio-pack.md`.
 
 ## 1. API keys: user-owned only
 
 - No provider key is bundled. `src/ai/defaults.ts` holds only model names, voice names and timeouts.
 - Keys live in `src/state/keys.ts`, separate from app settings (`src/state/settings.ts`). Storage keys: `oranje.key.gemini.v1`, `oranje.key.groq.v1`, `oranje.keys.remember.v1`.
-- Fresh install: both keys are empty. The app works offline: preloaded lesson kits (Days 1–15), offline writing rules, device text-to-speech and scripted roleplay.
+- Fresh install: both keys are empty. The app works offline: all 90 lessons are fixed and built into the app, plus offline writing rules, device text-to-speech and scripted roleplay.
 - Web storage policy: **session-only by default** (key disappears when the tab or app closes). "Remember on this device" is an explicit opt-in that writes to `localStorage`. A key used by browser JavaScript cannot be made fully secret from the device owner, extensions or injected same-origin scripts; this is stated in Settings.
 - Legacy settings records that still contain `geminiKey` / `groqKey` are cleaned on load and never copied into the key store.
 - Settings page (gear icon, top bar): separate Gemini and Groq cards with masked input, show/hide, save/replace/remove (with confirm), local format check, "Test connection" (small provider request), tail-only status (last 4 characters), model override, "Forget keys on this device". Saving or removing a key refreshes the whole Settings page (storage notice, Forget button, TTS status) and keeps the card's confirmation message.
@@ -17,7 +18,7 @@ This document describes the behaviour added for the curriculum refresh and the n
 
 | Feature | Gemini key | Groq key | No key |
 |---|---|---|---|
-| AI lesson generation for Days 6+ | yes (primary) | chat fallback when Gemini fails | offline kit only |
+| Lessons (Days 1–90) | never AI: fixed in-app content | never AI: fixed in-app content | fixed in-app content |
 | Writing feedback (free write) | yes (validated) | no | local rule-based checker |
 | Boss roleplay reply + mission check | yes | chat fallback | scripted reply + local evaluator |
 | Speech to text (mic) | no | Groq Whisper | browser speech recognition or typing |
@@ -59,17 +60,23 @@ Instrumentation: `getTtsMetrics()` (also via `localStorage 'oranje.tts.debug' = 
 
 ## 4. Vocabulary and FSRS
 
-- Blitz queue: due cards first, then new lemmas up to 25 non-cognate and 50 cognate per day. Up to 3 slots are kept for phrase cards from `phraseSources.ts` (shadowing, translation answers, recall samples), each with a real English translation on the back; they count against the cognate cap and also fill any other free slots. Seed lemmas exist in the database but count as known only after a review (`reps > 0`). Insights shows: total seeded words, cards introduced today (with caps), words reviewed at least once (active).
-- Days 6–90 use shared offline kits plus day-specific concept screens (`src/curriculum/dayExtras.ts`) for days that teach more than the kit covers (for example Day 38 er + quantity, Day 49 passive with modals, Day 62 renting, Day 85/89 exam writing). Day 15 has its own A1 review kit (`review_a1`) instead of the past-tense review kit.
-- FSRS scheduling data is untouched by curriculum edits; lesson cache version is `v5:day:N`.
+- Blitz queue: due cards first, then new lemmas up to 25 non-cognate and 50 cognate per day. The non-cognate cap is adaptive: it drops to 20, 15 or 10 new words when more than 30, 50 or 80 reviews are due (`adaptiveNonCognateCap`). Up to 3 slots are kept for phrase cards from `phraseSources.ts` (shadowing, translation answers, recall samples), each with a real English translation on the back; they count against the cognate cap and also fill any other free slots. Seed lemmas exist in the database but count as known only after a review (`reps > 0`). The active-word goal is 2,000. Insights shows: total seeded words, cards introduced today (with caps), words reviewed at least once (active).
+- Progress backup (`src/state/backup.ts`): Insights → Theme, cache & audio pack can export a JSON file with days, FSRS cards, phrases, mistakes and stats, and import it again. Provider keys are never in the file. Import validates the file first and replaces progress tables.
+- All 90 lessons are fixed. `generateLesson` (`src/ai/providers.ts`) never calls an AI model: it returns the cached fixed lesson or `buildOfflineLesson(plan)`. Days 6–90 use shared kits (`src/curriculum/kits*.ts`) plus day-specific concept screens: every day 6–90 has at least one focus screen in `src/curriculum/dayFocus.ts` (merged into `DAY_EXTRAS` in `src/curriculum/dayExtras.ts`) that teaches its exact subtitle. Day 15 has its own A1 review kit (`review_a1`).
+- Reading/listening packs for days 6–90 live in `src/curriculum/data/dayPacksPhase{1..4}.json` (one JSON file per phase). Exam days 87–90 have full-length reading (90+ words) and listening (45+ words) texts.
+- Every day has a `PRONUNCIATION` card: minimal pairs rotate by phase. The minimal-pairs widget includes a record-and-compare step (MediaRecorder; no key needed). The practice bank has 52 minimal pairs and 16 word-order sentences.
+- AI keys are used only for writing feedback, roleplay replies and TTS/Whisper, never for lesson content.
+- Seeding preloads all 90 fixed lessons and deletes old cached lessons with other ids. FSRS scheduling data is untouched by curriculum edits; lesson cache version is `v6:day:N`.
 - Seed pronunciation hints updated: `uu` = /yː/ (like French "tu"), `eu` = /øː/ (like French "peu", not "tu"), `ui` = /œy/ (no English equivalent), `oe` = /uː/, `ij` = /ɛi/.
 
 ## 5. Tests and checks
 
-- `npm test` → Vitest (`ttsCore`, keys/settings, offline writing, speaking evaluator, session progress, Days 1–5 authored lessons, and Days 6–90 built offline lessons: structure, answer keys, token order, recall keywords, no known bad hints).
+- `npm test` → Vitest (`ttsCore`, keys/settings, offline writing, speaking evaluator, session progress, backup export/import, Days 1–5 authored lessons, Days 6–90 fixed lessons: structure, answer keys, token order, recall keywords, day-specific focus concepts for every day, no duplicate/empty contrast rows, no known bad hints, quality guards, and App smoke tests in jsdom without keys).
 - `npm run typecheck` → `tsc --noEmit`.
-- `npm run build` → production bundle. Confirm the bundle has no key-like strings: `grep -rE "gsk_[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{30,}|AQ\.Ab8" dist` should return nothing (the strings in `keys.ts` / `Settings.tsx` are placeholders for validation only).
-- No lint tool is configured in this repository (no ESLint config or `lint` script).
+- `npm run lint` → ESLint (`eslint.config.js`, TypeScript + React hooks rules).
+- `npm run build` → production bundle (pages, lesson builder and curriculum load as separate chunks). Confirm the bundle has no key-like strings: `grep -rE "gsk_[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{30,}|AQ\.Ab8" dist` should return nothing (the strings in `keys.ts` / `Settings.tsx` are placeholders for validation only).
+- `npm run check` → lint, typecheck, tests and build in one command.
+- CI: `.github/workflows/ci.yml` runs lint, typecheck, tests and build on pushes and pull requests to `main`.
 
 ## 6. Known limitations
 
@@ -79,3 +86,5 @@ Instrumentation: `getTtsMetrics()` (also via `localStorage 'oranje.tts.debug' = 
 - Previously bundled keys were exposed in the repo history; they must be revoked/rotated with Google and Groq. History was not rewritten.
 - Offline writing feedback is rule-based and limited to the patterns in `src/ai/offline.ts`; it does not catch every error and never claims to.
 - AI-based grading/speaking evaluation requires a user key and was tested with mocks/offline logic, not against a live provider with a valid quota key.
+- UI smoke tests cover the no-key path (home, arcade, settings) in jsdom; full lesson flows, pronunciation recordings and Android TTS are not covered by automated tests.
+- The 90-day volume (about 2,000 active words plus grammar) is still ambitious for 1 hour per day; the adaptive new-word cap reduces load on days with many reviews.

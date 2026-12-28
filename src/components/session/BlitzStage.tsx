@@ -6,7 +6,7 @@ import { feedback } from '../../engines/feedback';
 import { cancelSpeech, prefetchSpeech, speakDutch } from '../../ai/speech';
 import type { FSRSCardRow, LessonAst } from '../../types';
 import type { SessionApi } from './types';
-import { englishHint } from '../../utils/text';
+import { Gloss } from '../ui/Gloss';
 import { ChunkyButton } from '../ui/ChunkyButton';
 import { WordTile3D } from '../ui/WordTile3D';
 
@@ -280,7 +280,7 @@ export function BlitzStage({ day, rescue = false, lesson, api, onComplete }: Bli
             >
               <div className="rounded-2xl border-2 border-emerald-300 bg-emerald-50 px-3 py-3 text-left dark:border-emerald-500/40 dark:bg-emerald-500/10">
                 <p className="text-lg font-black text-ink">{row.kind === 'word' && row.article ? `${row.article} ` : ''}{row.front} → <span className="text-emerald-700 dark:text-emerald-200">{row.back}</span></p>
-                {englishHint(row.ar) && <p className="mt-1 text-xs font-bold text-ink/70">{englishHint(row.ar)}</p>}
+                <Gloss ar={row.ar} />
                 {row.example && <p className="mt-1 text-xs font-bold text-muted">{row.example}</p>}
               </div>
               <p className="mt-3 text-[11px] font-black uppercase tracking-wide text-muted">How well did you know it?</p>

@@ -1,0 +1,1188 @@
+{
+  "6": {
+    "reading": {
+      "title": "Een nieuwe buur",
+      "text": "Vandaag ontmoet ik mijn nieuwe buur. Hij heet Pieter en hij woont in Utrecht. Ik vraag hem: Waar kom je vandaan? Hij zegt: Ik kom uit Groningen. Daarna vraag ik: Werk je in Utrecht? Hij antwoordt: Ja, ik werk in een ziekenhuis.",
+      "vocab": [
+        {
+          "nl": "vandaag",
+          "en": "today",
+          "ar": "today",
+          "article": null
+        },
+        {
+          "nl": "ontmoet",
+          "en": "meet",
+          "ar": "meet",
+          "article": null
+        },
+        {
+          "nl": "nieuwe",
+          "en": "new",
+          "ar": "new",
+          "article": null
+        },
+        {
+          "nl": "buur",
+          "en": "neighbour",
+          "ar": "neighbour",
+          "article": "de"
+        },
+        {
+          "nl": "heeft",
+          "en": "has",
+          "ar": "has",
+          "article": null
+        },
+        {
+          "nl": "vandaan",
+          "en": "from where",
+          "ar": "from where",
+          "article": null
+        },
+        {
+          "nl": "zegt",
+          "en": "says",
+          "ar": "says",
+          "article": null
+        },
+        {
+          "nl": "antwoordt",
+          "en": "answers",
+          "ar": "answers",
+          "article": null
+        },
+        {
+          "nl": "ziekenhuis",
+          "en": "hospital",
+          "ar": "hospital",
+          "article": "het"
+        }
+      ],
+      "gistQuestion": {
+        "question": "Waar komt Pieter vandaan?",
+        "answer": "Ik kom uit Groningen."
+      },
+      "checks": [
+        {
+          "before": "Vandaag ontmoet ik mijn nieuwe",
+          "after": ".",
+          "options": [
+            "buur",
+            "vriend",
+            "leraar"
+          ],
+          "answer": "buur"
+        }
+      ]
+    },
+    "listening": {
+      "title": "Informatie vragen",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Hallo, waar is het station?",
+          "translation": "Hello, where is the station?"
+        },
+        {
+          "speaker": "B",
+          "text": "Het station is daar, om de hoek.",
+          "translation": "The station is there, around the corner."
+        },
+        {
+          "speaker": "A",
+          "text": "Hoe laat gaat de trein?",
+          "translation": "What time does the train leave?"
+        },
+        {
+          "speaker": "B",
+          "text": "De trein gaat om drie uur.",
+          "translation": "The train leaves at three o'clock."
+        }
+      ],
+      "gistQuestion": {
+        "question": "Waar is het station?",
+        "options": [
+          "Om de hoek.",
+          "In het centrum.",
+          "Bij de winkel."
+        ],
+        "answerIndex": 0
+      },
+      "dictation": {
+        "audioText": "Het station is daar, om de hoek.",
+        "hint": "Where is the station?",
+        "translation": "The station is there, around the corner."
+      },
+      "minimalPairs": []
+    }
+  },
+  "7": {
+    "reading": {
+      "title": "In huis",
+      "text": "Mijn huis is klein, maar ik vind het gezellig. Er is een woonkamer, een keuken en een slaapkamer. Het raam in de woonkamer is groot. De tafel staat in de keuken. Ik heb ook een kleine tuin.",
+      "vocab": [
+        {
+          "nl": "huis",
+          "en": "house",
+          "ar": "house",
+          "article": "het"
+        },
+        {
+          "nl": "klein",
+          "en": "small",
+          "ar": "small",
+          "article": null
+        },
+        {
+          "nl": "gezellig",
+          "en": "cosy",
+          "ar": "cosy",
+          "article": null
+        },
+        {
+          "nl": "woonkamer",
+          "en": "living room",
+          "ar": "living room",
+          "article": "de"
+        },
+        {
+          "nl": "keuken",
+          "en": "kitchen",
+          "ar": "kitchen",
+          "article": "de"
+        },
+        {
+          "nl": "slaapkamer",
+          "en": "bedroom",
+          "ar": "bedroom",
+          "article": "de"
+        },
+        {
+          "nl": "raam",
+          "en": "window",
+          "ar": "window",
+          "article": "het"
+        },
+        {
+          "nl": "groot",
+          "en": "big",
+          "ar": "big",
+          "article": null
+        },
+        {
+          "nl": "tafel",
+          "en": "table",
+          "ar": "table",
+          "article": "de"
+        },
+        {
+          "nl": "staat",
+          "en": "stands",
+          "ar": "stands",
+          "article": null
+        },
+        {
+          "nl": "tuin",
+          "en": "garden",
+          "ar": "garden",
+          "article": "de"
+        }
+      ],
+      "gistQuestion": {
+        "question": "Welke kamers heeft het huis?",
+        "answer": "Er is een woonkamer, een keuken en een slaapkamer."
+      },
+      "checks": [
+        {
+          "before": "Mijn huis is",
+          "after": ", maar ik vind het gezellig.",
+          "options": [
+            "klein",
+            "groot",
+            "duur"
+          ],
+          "answer": "klein"
+        }
+      ]
+    },
+    "listening": {
+      "title": "Een kamer beschrijven",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Hoe is je huis?",
+          "translation": "How is your house?"
+        },
+        {
+          "speaker": "B",
+          "text": "Het is klein, maar gezellig.",
+          "translation": "It is small, but cosy."
+        },
+        {
+          "speaker": "A",
+          "text": "Heb je een tuin?",
+          "translation": "Do you have a garden?"
+        },
+        {
+          "speaker": "B",
+          "text": "Ja, ik heb een kleine tuin.",
+          "translation": "Yes, I have a small garden."
+        }
+      ],
+      "gistQuestion": {
+        "question": "Heeft hij een tuin?",
+        "options": [
+          "Ja.",
+          "Nee.",
+          "Misschien."
+        ],
+        "answerIndex": 0
+      },
+      "dictation": {
+        "audioText": "Ja, ik heb een kleine tuin.",
+        "hint": "Does he have a garden?",
+        "translation": "Yes, I have a small garden."
+      },
+      "minimalPairs": []
+    }
+  },
+  "8": {
+    "reading": {
+      "title": "Op de markt",
+      "text": "Op zaterdag ga ik naar de markt. Ik koop een broodje, een appel en een kopje koffie. Het broodje kost twee euro. De appel is rood en zoet. Ik betaal contant.",
+      "vocab": [
+        {
+          "nl": "zaterdag",
+          "en": "Saturday",
+          "ar": "Saturday",
+          "article": "de"
+        },
+        {
+          "nl": "markt",
+          "en": "market",
+          "ar": "market",
+          "article": "de"
+        },
+        {
+          "nl": "koop",
+          "en": "buy",
+          "ar": "buy",
+          "article": null
+        },
+        {
+          "nl": "broodje",
+          "en": "bread roll",
+          "ar": "bread roll",
+          "article": "het"
+        },
+        {
+          "nl": "appel",
+          "en": "apple",
+          "ar": "apple",
+          "article": "de"
+        },
+        {
+          "nl": "kopje",
+          "en": "cup (small)",
+          "ar": "cup (small)",
+          "article": "het"
+        },
+        {
+          "nl": "koffie",
+          "en": "coffee",
+          "ar": "coffee",
+          "article": "de"
+        },
+        {
+          "nl": "kost",
+          "en": "costs",
+          "ar": "costs",
+          "article": null
+        },
+        {
+          "nl": "euro",
+          "en": "euro",
+          "ar": "euro",
+          "article": "de"
+        },
+        {
+          "nl": "rood",
+          "en": "red",
+          "ar": "red",
+          "article": null
+        },
+        {
+          "nl": "zoet",
+          "en": "sweet",
+          "ar": "sweet",
+          "article": null
+        },
+        {
+          "nl": "betaal",
+          "en": "pay",
+          "ar": "pay",
+          "article": null
+        },
+        {
+          "nl": "contant",
+          "en": "cash",
+          "ar": "cash",
+          "article": null
+        }
+      ],
+      "gistQuestion": {
+        "question": "Wat koopt hij op de markt?",
+        "answer": "Ik koop een broodje, een appel en een kopje koffie."
+      },
+      "checks": [
+        {
+          "before": "Het broodje kost",
+          "after": ".",
+          "options": [
+            "twee euro",
+            "drie euro",
+            "een euro"
+          ],
+          "answer": "twee euro"
+        }
+      ]
+    },
+    "listening": {
+      "title": "Betalen",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Hoeveel kost de appel?",
+          "translation": "How much does the apple cost?"
+        },
+        {
+          "speaker": "B",
+          "text": "De appel kost een euro.",
+          "translation": "The apple costs one euro."
+        },
+        {
+          "speaker": "A",
+          "text": "Betaal ik met de pinpas?",
+          "translation": "Do I pay by card?"
+        },
+        {
+          "speaker": "B",
+          "text": "Ja, dat kan.",
+          "translation": "Yes, that is possible."
+        }
+      ],
+      "gistQuestion": {
+        "question": "Hoeveel kost de appel?",
+        "options": [
+          "Een euro.",
+          "Twee euro.",
+          "Drie euro."
+        ],
+        "answerIndex": 0
+      },
+      "dictation": {
+        "audioText": "De appel kost een euro.",
+        "hint": "Price of the apple.",
+        "translation": "The apple costs one euro."
+      },
+      "minimalPairs": []
+    }
+  },
+  "9": {
+    "reading": {
+      "title": "Een dag plannen",
+      "text": "Morgen heb ik een drukke dag. Om acht uur ga ik naar het werk. Om twaalf uur eet ik een broodje. Om drie uur heb ik een afspraak met de dokter. In de avond ga ik naar de sportschool.",
+      "vocab": [
+        {
+          "nl": "morgen",
+          "en": "tomorrow",
+          "ar": "tomorrow",
+          "article": null
+        },
+        {
+          "nl": "drukke",
+          "en": "busy",
+          "ar": "busy",
+          "article": null
+        },
+        {
+          "nl": "dag",
+          "en": "day",
+          "ar": "day",
+          "article": "de"
+        },
+        {
+          "nl": "acht",
+          "en": "eight",
+          "ar": "eight",
+          "article": null
+        },
+        {
+          "nl": "uur",
+          "en": "hour / o'clock",
+          "ar": "hour / o'clock",
+          "article": "het"
+        },
+        {
+          "nl": "werk",
+          "en": "work",
+          "ar": "work",
+          "article": "het"
+        },
+        {
+          "nl": "twaalf",
+          "en": "twelve",
+          "ar": "twelve",
+          "article": null
+        },
+        {
+          "nl": "eet",
+          "en": "eat",
+          "ar": "eat",
+          "article": null
+        },
+        {
+          "nl": "drie",
+          "en": "three",
+          "ar": "three",
+          "article": null
+        },
+        {
+          "nl": "afspraak",
+          "en": "appointment",
+          "ar": "appointment",
+          "article": "de"
+        },
+        {
+          "nl": "dokter",
+          "en": "doctor",
+          "ar": "doctor",
+          "article": "de"
+        },
+        {
+          "nl": "avond",
+          "en": "evening",
+          "ar": "evening",
+          "article": "de"
+        },
+        {
+          "nl": "sportschool",
+          "en": "gym",
+          "ar": "gym",
+          "article": "de"
+        }
+      ],
+      "gistQuestion": {
+        "question": "Wat doet hij om drie uur?",
+        "answer": "Om drie uur heb ik een afspraak met de dokter."
+      },
+      "checks": [
+        {
+          "before": "Om acht uur ga ik naar het",
+          "after": ".",
+          "options": [
+            "werk",
+            "huis",
+            "park"
+          ],
+          "answer": "werk"
+        }
+      ]
+    },
+    "listening": {
+      "title": "Een afspraak maken",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Kan ik een afspraak maken?",
+          "translation": "Can I make an appointment?"
+        },
+        {
+          "speaker": "B",
+          "text": "Ja, wanneer wilt u komen?",
+          "translation": "Yes, when do you want to come?"
+        },
+        {
+          "speaker": "A",
+          "text": "Morgen om drie uur.",
+          "translation": "Tomorrow at three o'clock."
+        },
+        {
+          "speaker": "B",
+          "text": "Dat is goed.",
+          "translation": "That is good."
+        }
+      ],
+      "gistQuestion": {
+        "question": "Wanneer is de afspraak?",
+        "options": [
+          "Morgen om drie uur.",
+          "Vandaag om acht uur.",
+          "Overmorgen om twaalf uur."
+        ],
+        "answerIndex": 0
+      },
+      "dictation": {
+        "audioText": "Morgen om drie uur.",
+        "hint": "When is the appointment?",
+        "translation": "Tomorrow at three o'clock."
+      },
+      "minimalPairs": []
+    }
+  },
+  "10": {
+    "reading": {
+      "title": "Vandaag drink ik koffie",
+      "text": "Vandaag drink ik koffie in de stad. Morgen werk ik thuis. In Utrecht woon ik met mijn vriend. Elke dag fiets ik naar het werk. In de avond kook ik voor mijn familie.",
+      "vocab": [
+        {
+          "nl": "stad",
+          "en": "city",
+          "ar": "city",
+          "article": "de"
+        },
+        {
+          "nl": "thuis",
+          "en": "at home",
+          "ar": "at home",
+          "article": null
+        },
+        {
+          "nl": "vriend",
+          "en": "friend",
+          "ar": "friend",
+          "article": "de"
+        },
+        {
+          "nl": "elke",
+          "en": "every",
+          "ar": "every",
+          "article": null
+        },
+        {
+          "nl": "fiets",
+          "en": "cycle",
+          "ar": "cycle",
+          "article": "de"
+        },
+        {
+          "nl": "kook",
+          "en": "cook",
+          "ar": "cook",
+          "article": null
+        },
+        {
+          "nl": "familie",
+          "en": "family",
+          "ar": "family",
+          "article": "de"
+        }
+      ],
+      "gistQuestion": {
+        "question": "Waar werkt hij morgen?",
+        "answer": "Morgen werk ik thuis."
+      },
+      "checks": [
+        {
+          "before": "Elke dag fiets ik naar het",
+          "after": ".",
+          "options": [
+            "werk",
+            "huis",
+            "park"
+          ],
+          "answer": "werk"
+        }
+      ]
+    },
+    "listening": {
+      "title": "Een dag in Utrecht",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Waar woon je?",
+          "translation": "Where do you live?"
+        },
+        {
+          "speaker": "B",
+          "text": "Ik woon in Utrecht.",
+          "translation": "I live in Utrecht."
+        },
+        {
+          "speaker": "A",
+          "text": "En waar werk je?",
+          "translation": "And where do you work?"
+        },
+        {
+          "speaker": "B",
+          "text": "Ik werk in Amsterdam.",
+          "translation": "I work in Amsterdam."
+        }
+      ],
+      "gistQuestion": {
+        "question": "Waar werkt hij?",
+        "options": [
+          "In Amsterdam.",
+          "In Utrecht.",
+          "In Groningen."
+        ],
+        "answerIndex": 0
+      },
+      "dictation": {
+        "audioText": "Ik werk in Amsterdam.",
+        "hint": "Where does he work?",
+        "translation": "I work in Amsterdam."
+      },
+      "minimalPairs": []
+    }
+  },
+  "11": {
+    "reading": {
+      "title": "Zaterdag in de stad",
+      "text": "Zaterdag ga ik met de trein naar de stad. Ik ga eerst naar de winkel en daarna naar het museum. Morgen blijf ik thuis en ik lees een boek. In de avond bel ik mijn moeder.",
+      "vocab": [
+        {
+          "nl": "trein",
+          "en": "train",
+          "ar": "train",
+          "article": "de"
+        },
+        {
+          "nl": "eerst",
+          "en": "first",
+          "ar": "first",
+          "article": null
+        },
+        {
+          "nl": "winkel",
+          "en": "shop",
+          "ar": "shop",
+          "article": "de"
+        },
+        {
+          "nl": "daarna",
+          "en": "after that",
+          "ar": "after that",
+          "article": null
+        },
+        {
+          "nl": "museum",
+          "en": "museum",
+          "ar": "museum",
+          "article": "het"
+        },
+        {
+          "nl": "blijf",
+          "en": "stay",
+          "ar": "stay",
+          "article": null
+        },
+        {
+          "nl": "lees",
+          "en": "read",
+          "ar": "read",
+          "article": null
+        },
+        {
+          "nl": "boek",
+          "en": "book",
+          "ar": "book",
+          "article": "het"
+        },
+        {
+          "nl": "bel",
+          "en": "call",
+          "ar": "call",
+          "article": null
+        },
+        {
+          "nl": "moeder",
+          "en": "mother",
+          "ar": "mother",
+          "article": "de"
+        }
+      ],
+      "gistQuestion": {
+        "question": "Waar gaat hij eerst?",
+        "answer": "Ik ga eerst naar de winkel en daarna naar het museum."
+      },
+      "checks": [
+        {
+          "before": "Zaterdag ga ik met de trein naar de",
+          "after": ".",
+          "options": [
+            "stad",
+            "school",
+            "werk"
+          ],
+          "answer": "stad"
+        }
+      ]
+    },
+    "listening": {
+      "title": "Plannen maken",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Wat doe je zaterdag?",
+          "translation": "What are you doing on Saturday?"
+        },
+        {
+          "speaker": "B",
+          "text": "Ik ga met de trein naar de stad.",
+          "translation": "I go by train to the city."
+        },
+        {
+          "speaker": "A",
+          "text": "En zondag?",
+          "translation": "And Sunday?"
+        },
+        {
+          "speaker": "B",
+          "text": "Dan blijf ik thuis en ik lees.",
+          "translation": "Then I stay home and read."
+        }
+      ],
+      "gistQuestion": {
+        "question": "Wat doet hij zondag?",
+        "options": [
+          "Hij blijft thuis.",
+          "Hij gaat naar de stad.",
+          "Hij werkt."
+        ],
+        "answerIndex": 0
+      },
+      "dictation": {
+        "audioText": "Dan blijf ik thuis en ik lees.",
+        "hint": "What does he do on Sunday?",
+        "translation": "Then I stay home and read."
+      },
+      "minimalPairs": []
+    }
+  },
+  "12": {
+    "reading": {
+      "title": "Geen tijd vandaag",
+      "text": "Ik heb geen tijd vandaag. Ik heb geen geld voor de trein. Maar ik ben niet moe. Ik ga niet naar de stad, maar ik blijf thuis en ik lees een boek.",
+      "vocab": [
+        {
+          "nl": "geen",
+          "en": "no / none",
+          "ar": "no / none",
+          "article": null
+        },
+        {
+          "nl": "tijd",
+          "en": "time",
+          "ar": "time",
+          "article": "de"
+        },
+        {
+          "nl": "geld",
+          "en": "money",
+          "ar": "money",
+          "article": "het"
+        },
+        {
+          "nl": "moe",
+          "en": "tired",
+          "ar": "tired",
+          "article": null
+        },
+        {
+          "nl": "blijf",
+          "en": "stay",
+          "ar": "stay",
+          "article": null
+        }
+      ],
+      "gistQuestion": {
+        "question": "Gaat hij naar de stad?",
+        "answer": "Ik ga niet naar de stad, maar ik blijf thuis en ik lees een boek."
+      },
+      "checks": [
+        {
+          "before": "Ik heb",
+          "after": "geld voor de trein.",
+          "options": [
+            "geen",
+            "niet",
+            "een"
+          ],
+          "answer": "geen"
+        }
+      ]
+    },
+    "listening": {
+      "title": "Niet gaan",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Ga je mee naar de stad?",
+          "translation": "Are you coming to the city?"
+        },
+        {
+          "speaker": "B",
+          "text": "Nee, ik heb geen tijd.",
+          "translation": "No, I have no time."
+        },
+        {
+          "speaker": "A",
+          "text": "Ben je moe?",
+          "translation": "Are you tired?"
+        },
+        {
+          "speaker": "B",
+          "text": "Nee, maar ik blijf thuis.",
+          "translation": "No, but I stay home."
+        }
+      ],
+      "gistQuestion": {
+        "question": "Gaat hij mee?",
+        "options": [
+          "Nee.",
+          "Ja.",
+          "Misschien."
+        ],
+        "answerIndex": 0
+      },
+      "dictation": {
+        "audioText": "Nee, ik heb geen tijd.",
+        "hint": "Is he coming?",
+        "translation": "No, I have no time."
+      },
+      "minimalPairs": []
+    }
+  },
+  "13": {
+    "reading": {
+      "title": "Ik moet werken",
+      "text": "Vandaag moet ik werken. Ik kan niet naar de stad gaan. Mijn vriend wil koffie drinken, maar hij moet ook werken. We gaan later samen iets eten.",
+      "vocab": [
+        {
+          "nl": "moet",
+          "en": "must",
+          "ar": "must",
+          "article": null
+        },
+        {
+          "nl": "kan",
+          "en": "can",
+          "ar": "can",
+          "article": null
+        },
+        {
+          "nl": "wil",
+          "en": "want",
+          "ar": "want",
+          "article": null
+        },
+        {
+          "nl": "drinken",
+          "en": "drink",
+          "ar": "drink",
+          "article": null
+        },
+        {
+          "nl": "later",
+          "en": "later",
+          "ar": "later",
+          "article": null
+        },
+        {
+          "nl": "samen",
+          "en": "together",
+          "ar": "together",
+          "article": null
+        },
+        {
+          "nl": "eten",
+          "en": "eat",
+          "ar": "eat",
+          "article": null
+        }
+      ],
+      "gistQuestion": {
+        "question": "Gaat hij naar de stad?",
+        "answer": "Ik kan niet naar de stad gaan."
+      },
+      "checks": [
+        {
+          "before": "Mijn vriend wil koffie",
+          "after": ", maar hij moet ook werken.",
+          "options": [
+            "drinken",
+            "eten",
+            "kopen"
+          ],
+          "answer": "drinken"
+        }
+      ]
+    },
+    "listening": {
+      "title": "Plannen veranderen",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Zullen we koffie drinken?",
+          "translation": "Shall we drink coffee?"
+        },
+        {
+          "speaker": "B",
+          "text": "Ik moet werken vandaag.",
+          "translation": "I have to work today."
+        },
+        {
+          "speaker": "A",
+          "text": "Dan gaan we later.",
+          "translation": "Then we go later."
+        },
+        {
+          "speaker": "B",
+          "text": "Goed, later samen eten.",
+          "translation": "Good, eat together later."
+        }
+      ],
+      "gistQuestion": {
+        "question": "Gaat hij koffie drinken?",
+        "options": [
+          "Nee.",
+          "Ja.",
+          "Misschien."
+        ],
+        "answerIndex": 0
+      },
+      "dictation": {
+        "audioText": "Ik moet werken vandaag.",
+        "hint": "Why not coffee?",
+        "translation": "I have to work today."
+      },
+      "minimalPairs": []
+    }
+  },
+  "14": {
+    "reading": {
+      "title": "Mag ik helpen?",
+      "text": "In de winkel vraag ik: Mag ik u helpen? De verkoper zegt: Ja, natuurlijk. Ik wil een brood kopen. Mag ik pinnen? Hij zegt: Ja, dat mag. Ik betaal en ik ga naar huis.",
+      "vocab": [
+        {
+          "nl": "winkel",
+          "en": "shop",
+          "ar": "shop",
+          "article": "de"
+        },
+        {
+          "nl": "vraag",
+          "en": "ask",
+          "ar": "ask",
+          "article": null
+        },
+        {
+          "nl": "verkoper",
+          "en": "shop assistant",
+          "ar": "shop assistant",
+          "article": "de"
+        },
+        {
+          "nl": "zegt",
+          "en": "says",
+          "ar": "says",
+          "article": null
+        },
+        {
+          "nl": "natuurlijk",
+          "en": "of course",
+          "ar": "of course",
+          "article": null
+        },
+        {
+          "nl": "brood",
+          "en": "bread",
+          "ar": "bread",
+          "article": "het"
+        },
+        {
+          "nl": "kopen",
+          "en": "buy",
+          "ar": "buy",
+          "article": null
+        },
+        {
+          "nl": "pinnen",
+          "en": "pay by card",
+          "ar": "pay by card",
+          "article": null
+        },
+        {
+          "nl": "betaal",
+          "en": "pay",
+          "ar": "pay",
+          "article": null
+        }
+      ],
+      "gistQuestion": {
+        "question": "Mag hij pinnen?",
+        "answer": "Mag ik pinnen? Hij zegt: Ja, dat mag."
+      },
+      "checks": [
+        {
+          "before": "Ik wil een",
+          "after": "kopen.",
+          "options": [
+            "brood",
+            "appel",
+            "koffie"
+          ],
+          "answer": "brood"
+        }
+      ]
+    },
+    "listening": {
+      "title": "In de winkel",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Mag ik u helpen?",
+          "translation": "May I help you?"
+        },
+        {
+          "speaker": "B",
+          "text": "Ja, ik wil een brood.",
+          "translation": "Yes, I want bread."
+        },
+        {
+          "speaker": "A",
+          "text": "Wilt u pinnen?",
+          "translation": "Do you want to pay by card?"
+        },
+        {
+          "speaker": "B",
+          "text": "Ja, graag.",
+          "translation": "Yes, please."
+        }
+      ],
+      "gistQuestion": {
+        "question": "Wat koopt hij?",
+        "options": [
+          "Een brood.",
+          "Een appel.",
+          "Koffie."
+        ],
+        "answerIndex": 0
+      },
+      "dictation": {
+        "audioText": "Ja, ik wil een brood.",
+        "hint": "What does he want?",
+        "translation": "Yes, I want bread."
+      },
+      "minimalPairs": []
+    }
+  },
+  "15": {
+    "reading": {
+      "title": "Mijn verhaal",
+      "text": "Ik ben Sam en ik woon in Utrecht. Ik werk in een ziekenhuis. In de avond leer ik Nederlands. Ik vind het leuk. Soms maak ik fouten, maar ik oefen elke dag.",
+      "vocab": [
+        {
+          "nl": "woon",
+          "en": "live",
+          "ar": "live",
+          "article": null
+        },
+        {
+          "nl": "ziekenhuis",
+          "en": "hospital",
+          "ar": "hospital",
+          "article": "het"
+        },
+        {
+          "nl": "leer",
+          "en": "learn",
+          "ar": "learn",
+          "article": null
+        },
+        {
+          "nl": "leuk",
+          "en": "fun",
+          "ar": "fun",
+          "article": null
+        },
+        {
+          "nl": "soms",
+          "en": "sometimes",
+          "ar": "sometimes",
+          "article": null
+        },
+        {
+          "nl": "fouten",
+          "en": "mistakes",
+          "ar": "mistakes",
+          "article": "de"
+        },
+        {
+          "nl": "oefen",
+          "en": "practice",
+          "ar": "practice",
+          "article": null
+        }
+      ],
+      "gistQuestion": {
+        "question": "Waar woont Sam?",
+        "answer": "Ik ben Sam en ik woon in Utrecht."
+      },
+      "checks": [
+        {
+          "before": "In de avond leer ik",
+          "after": ".",
+          "options": [
+            "Nederlands",
+            "Engels",
+            "Frans"
+          ],
+          "answer": "Nederlands"
+        }
+      ]
+    },
+    "listening": {
+      "title": "Je voorstellen",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Hoe heet je?",
+          "translation": "What is your name?"
+        },
+        {
+          "speaker": "B",
+          "text": "Ik heet Sam.",
+          "translation": "My name is Sam."
+        },
+        {
+          "speaker": "A",
+          "text": "Waar woon je?",
+          "translation": "Where do you live?"
+        },
+        {
+          "speaker": "B",
+          "text": "Ik woon in Utrecht.",
+          "translation": "I live in Utrecht."
+        }
+      ],
+      "gistQuestion": {
+        "question": "Hoe heet hij?",
+        "options": [
+          "Sam.",
+          "Pieter.",
+          "Tom."
+        ],
+        "answerIndex": 0
+      },
+      "dictation": {
+        "audioText": "Ik woon in Utrecht.",
+        "hint": "Where does he live?",
+        "translation": "I live in Utrecht."
+      },
+      "minimalPairs": []
+    }
+  }
+}

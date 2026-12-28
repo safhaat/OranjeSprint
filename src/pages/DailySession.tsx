@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Flame, Heart, ShieldCheck, Sparkles, Trophy, Volume2, X } from 'lucide-react';
 import { getDay } from '../curriculum/curriculum90';
-import { generateLesson, type LessonSource } from '../ai/providers';
+import { generateLesson } from '../ai/providers';
 import { cancelSpeech, speakDutch } from '../ai/speech';
 import { audioKey } from '../ai/audioPack';
 import { db } from '../db/dexie';
@@ -38,13 +38,6 @@ const STAGE_LABEL: Record<string, string> = {
   writing: '4 • Writing Lab',
   speaking: '5 • Speaking Boss',
   mini: 'Mini-dialogue',
-};
-
-const SOURCE_LABEL: Record<LessonSource, string> = {
-  preloaded: 'pre-written lesson',
-  gemini: 'AI lesson (Gemini)',
-  groq: 'AI lesson (Groq)',
-  offline: 'offline lesson',
 };
 
 interface FloatingXp {
@@ -138,8 +131,6 @@ export function DailySession({ day, mode, onExit }: DailySessionProps) {
   const stages: readonly string[] = mode === 'rescue' ? RESCUE_STAGES : FULL_STAGES;
 
   const [lesson, setLesson] = useState<LessonAst | null>(null);
-  const [source, setSource] = useState<LessonSource>('offline');
-  const [warning, setWarning] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   // Resume at the stage the learner left off at, if they closed the session early before.
@@ -181,8 +172,6 @@ export function DailySession({ day, mode, onExit }: DailySessionProps) {
       .then((res) => {
         if (!alive) return;
         setLesson(res.lesson);
-        setSource(res.source);
-        setWarning(res.warning ?? null);
         setLoading(false);
       })
       .catch((e) => {
@@ -571,12 +560,6 @@ export function DailySession({ day, mode, onExit }: DailySessionProps) {
             </div>
           </div>
 
-          {warning && (
-            <div className="mb-3 rounded-2xl border-2 border-amber-300 bg-amber-50 px-3 py-2 text-xs font-bold text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/15 dark:text-amber-100">
-              {warning}
-            </div>
-          )}
-
           {loading && (
             <div className="flex flex-col items-center gap-3 rounded-3xl border-2 border-line bg-surface px-4 py-12 text-center">
               <div className="relative flex h-12 w-12 items-center justify-center">
@@ -621,7 +604,6 @@ export function DailySession({ day, mode, onExit }: DailySessionProps) {
                   {currentStage === 'mini' && <MiniDialogue lesson={lesson} day={day} api={api} onComplete={handleStageComplete} />}
                 </motion.div>
               </AnimatePresence>
-              {source !== 'preloaded' && <p className="mt-4 text-center text-[11px] font-bold text-muted">Lesson source: {SOURCE_LABEL[source]}</p>}
             </>
           )}
         </div>

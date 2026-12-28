@@ -21,6 +21,7 @@ import { clearLessonCache } from '../ai/providers';
 import { DEFAULT_TTS_MODEL, TTS_VOICES } from '../ai/defaults';
 import { audioPackStats, buildAudioRequest, clearAudioPack, importAudioPackJson, type AudioRequest } from '../ai/audioPack';
 import { useApp, effectiveStreak } from '../state/AppContext';
+import { buildBackup, importBackup } from '../state/backup';
 import type { ErrorRow } from '../types';
 import { ChunkyButton } from '../components/ui/ChunkyButton';
 import { ToneRing } from '../utils/ToneRing';
@@ -82,8 +83,11 @@ export function Insights({ onOpenSettings }: InsightsProps) {
   const [packBusy, setPackBusy] = useState(false);
   const [packMsg, setPackMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [cacheMsg, setCacheMsg] = useState<string | null>(null);
+  const [backupMsg, setBackupMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [backupBusy, setBackupBusy] = useState(false);
   const [showAdvanced, setShowAdvanced] = useState(false);
   const fileRef = useRef<HTMLInputElement | null>(null);
+  const backupRef = useRef<HTMLInputElement | null>(null);
 
   const loadErrors = useCallback(async () => {
     try {
@@ -110,7 +114,7 @@ export function Insights({ onOpenSettings }: InsightsProps) {
 
   const completed = useMemo(() => new Set(profile.dayRows.filter((r) => r.completed).map((r) => r.day)), [profile.dayRows]);
   const streak = effectiveStreak(stats);
-  const knownPct = Math.min(1, profile.knownWords / 2500);
+  const knownPct = Math.min(1, profile.knownWords / 2000);
   const currentLevel = profile.completedDays >= 90 ? 'B1+' : profile.completedDays >= 65 ? 'B1' : profile.completedDays >= 35 ? 'A2' : profile.completedDays >= 15 ? 'A1' : 'A0';
   const startDay = Math.min(90, Math.max(1, profile.completedDays + 1));
 
@@ -169,9 +173,39 @@ export function Insights({ onOpenSettings }: InsightsProps) {
     setPackMsg({ ok: true, text: 'Audio cache cleared. New sentences are made again through Gemini TTS.' });
   };
 
+  const exportProgress = async () => {
+    setBackupBusy(true);
+    setBackupMsg(null);
+    try {
+      const data = await buildBackup();
+      downloadJson(`oranjesprint-progress-${new Date().toISOString().slice(0, 10)}.json`, data);
+      setBackupMsg({ ok: true, text: `Progress saved: ${data.days.length} days, ${data.fsrsCards.length} cards. Provider keys are not included.` });
+    } catch (e) {
+      setBackupMsg({ ok: false, text: `Could not export progress: ${e instanceof Error ? e.message : 'unknown error'}` });
+    } finally {
+      setBackupBusy(false);
+    }
+  };
+
+  const onImportBackup = async (file: File | null) => {
+    if (!file) return;
+    setBackupBusy(true);
+    setBackupMsg(null);
+    try {
+      const res = await importBackup(await file.text());
+      await refresh();
+      setBackupMsg({ ok: true, text: `Progress restored: ${res.days} days, ${res.cards} cards, ${res.errors} mistakes.` });
+    } catch (e) {
+      setBackupMsg({ ok: false, text: `Import failed: ${e instanceof Error ? e.message : 'invalid backup file'}` });
+    } finally {
+      setBackupBusy(false);
+      if (backupRef.current) backupRef.current.value = '';
+    }
+  };
+
   const wipeLessons = async () => {
     const n = await clearLessonCache();
-    setCacheMsg(`${n} lesson(s) removed from the cache. They will be made again.`);
+    setCacheMsg(`${n} lesson(s) removed from the cache. The fixed lessons load again when you open a day.`);
   };
 
   return (
@@ -193,10 +227,10 @@ export function Insights({ onOpenSettings }: InsightsProps) {
           <div className="min-w-0 flex-1">
             <p className="text-[11px] font-black uppercase tracking-wide text-muted">Active vocabulary</p>
             <p className="text-2xl font-black leading-tight text-ink">
-              {formatNumber(profile.knownWords)} <span className="text-base font-extrabold text-muted">/ 2,500 active</span>
+              {formatNumber(profile.knownWords)} <span className="text-base font-extrabold text-muted">/ 2,000 active</span>
             </p>
             <p className="text-xs font-bold text-muted">
-              {profile.knownWords >= 2500 ? 'Goal reached! Keep reviewing.' : `${formatNumber(Math.max(0, 2500 - profile.knownWords))} words to go to the B1+ goal.`}
+              {profile.knownWords >= 2000 ? 'Goal reached! Keep reviewing.' : `${formatNumber(Math.max(0, 2000 - profile.knownWords))} words to go to the B1+ goal.`}
             </p>
           </div>
         </div>
@@ -396,6 +430,25 @@ export function Insights({ onOpenSettings }: InsightsProps) {
               </div>
             )}
 
+            <div className="mb-3 rounded-2xl border-2 border-line bg-surface2 px-3 py-3">
+              <p className="text-xs font-extrabold text-ink">Progress backup</p>
+              <p className="text-[10px] font-bold text-muted">Save days, cards, phrases and mistakes to a file, or restore them on another device. Provider keys are never in the file.</p>
+              <div className="mt-2 grid grid-cols-2 gap-2">
+                <ChunkyButton size="sm" color="green" icon={<Download size={14} />} disabled={backupBusy} onClick={() => void exportProgress()}>
+                  Export progress
+                </ChunkyButton>
+                <ChunkyButton size="sm" color="sky" icon={<Upload size={14} />} disabled={backupBusy} onClick={() => backupRef.current?.click()}>
+                  Import progress
+                </ChunkyButton>
+              </div>
+              <input ref={backupRef} type="file" accept=".json,application/json" className="hidden" onChange={(e) => void onImportBackup(e.target.files?.[0] ?? null)} />
+              {backupMsg && (
+                <p className={`mt-2 rounded-xl px-3 py-2 text-xs font-bold ${backupMsg.ok ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-100' : 'bg-rose-100 text-rose-800 dark:bg-rose-500/20 dark:text-rose-100'}`}>
+                  {backupMsg.text}
+                </p>
+              )}
+            </div>
+
             <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
@@ -434,8 +487,8 @@ export function Insights({ onOpenSettings }: InsightsProps) {
 
             <div className="mt-2 flex items-center justify-between gap-2 rounded-2xl border-2 border-line bg-surface2 px-3 py-2">
               <div className="min-w-0">
-                <p className="text-xs font-extrabold text-ink">AI lesson cache</p>
-                <p className="text-[10px] font-bold text-muted">Generated lessons are saved locally.</p>
+                <p className="text-xs font-extrabold text-ink">Lesson cache</p>
+                <p className="text-[10px] font-bold text-muted">The fixed lessons are saved locally.</p>
               </div>
               <ChunkyButton size="sm" color="white" icon={<RefreshCw size={13} />} onClick={() => void wipeLessons()}>
                 Clear cache

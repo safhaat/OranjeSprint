@@ -1,29 +1,28 @@
-// Direct browser clients for Google AI Studio (Gemini) + Groq, with IndexedDB lesson cache and offline fallbacks.
+// Direct browser clients for Google AI Studio (Gemini) + Groq for writing feedback and the speaking partner.
+// All Day 1-90 lessons are fixed and built inside the app; AI keys never change lesson content.
 import { db } from '../db/dexie';
 import { getDay } from '../curriculum/curriculum90';
 import { buildOfflineLesson } from '../curriculum/fallbackLessons';
-import { lemmasForDay } from '../engines/fsrsEngine';
 import type { ChatTurn, DayPlan, LessonAst, RoleplayReply, WritingGrade } from '../types';
 import { loadSettings } from '../state/settings';
 import { getGeminiKey, getGroqKey } from '../state/keys';
 import { DEFAULT_GEMINI_MODEL, DEFAULT_GROQ_MODEL } from './defaults';
-import { offlineRoleplayReply, offlineWritingGrade } from './offline';
-import {
-  buildLessonPrompt,
-  buildRoleplayPrompt,
-  buildWritingPrompt,
-  SYSTEM_LESSON,
-  SYSTEM_ROLEPLAY,
-  SYSTEM_WRITING,
-} from './prompts';
-import { localDiff, parseJsonLoose, validateLesson, validateRoleplay, validateWritingGrade } from './validator';
+import { buildRoleplayPrompt, buildWritingPrompt, SYSTEM_ROLEPLAY, SYSTEM_WRITING } from './prompts';
+import { localDiff, parseJsonLoose, validateRoleplay, validateWritingGrade } from './validator';
 
-export type LessonSource = 'preloaded' | 'gemini' | 'groq' | 'offline';
+export type LessonSource = 'preloaded';
 
 export interface LessonResult {
   lesson: LessonAst;
   source: LessonSource;
-  warning?: string;
+}
+
+/** Thrown when the app has no AI key. The UI turns this into "add a key in Settings". */
+export class MissingKeysError extends Error {
+  constructor(message = 'Add a Gemini or Groq key in Settings to use writing feedback and the speaking partner.') {
+    super(message);
+    this.name = 'MissingKeysError';
+  }
 }
 
 function keys() {
@@ -41,7 +40,7 @@ export function describeProviderError(provider: 'gemini' | 'groq', status: numbe
   const name = provider === 'gemini' ? 'Gemini' : 'Groq';
   if (status === 400 || status === 401 || status === 403) return `${name} rejected this key (HTTP ${status}). Check that the key is complete and active in Settings.`;
   if (status === 404) return `${name} does not offer this model for your key (HTTP 404). Check the model name in Settings.`;
-  if (status === 429) return `${name} quota or rate limit reached (HTTP 429). Try again later, check your plan in the provider console, or keep using the offline activities.`;
+  if (status === 429) return `${name} quota or rate limit reached (HTTP 429). Try again in a minute, or add a second provider key in Settings so the app can switch over.`;
   if (status >= 500) return `${name} is having a service problem (HTTP ${status}). Try again in a moment.`;
   return `${name} request failed (HTTP ${status}).`;
 }
@@ -54,6 +53,13 @@ export function hasGroqKey(): boolean {
 }
 export function hasAnyKey(): boolean {
   return hasGeminiKey() || hasGroqKey();
+}
+
+/** Keys are required by design: every AI surface throws instead of degrading silently. */
+export function requireKeys(): { geminiKey: string; groqKey: string } {
+  const k = keys();
+  if (!k.geminiKey && !k.groqKey) throw new MissingKeysError();
+  return { geminiKey: k.geminiKey, groqKey: k.groqKey };
 }
 
 async function withTimeout<T>(run: (signal: AbortSignal) => Promise<T>, ms = 60000): Promise<T> {
@@ -130,7 +136,7 @@ async function callGroq(system: string, user: string, json: boolean, signal: Abo
 
 /** Try Gemini first, then Groq. Returns the raw text and the provider used. */
 export async function callLlm(system: string, user: string, json = true): Promise<{ text: string; provider: 'gemini' | 'groq' }> {
-  const k = keys();
+  const k = requireKeys();
   const errors: string[] = [];
   if (k.geminiKey) {
     try {
@@ -148,61 +154,24 @@ export async function callLlm(system: string, user: string, json = true): Promis
       errors.push(e instanceof Error ? e.message : String(e));
     }
   }
-  throw new Error(errors.length ? errors.join(' | ') : 'No AI key set. Add one in Settings, or continue with the offline activities.');
+  throw new Error(errors.join(' | ') || 'The AI provider did not answer.');
 }
 
-// v5: lessons cached before the Days 1-5 curriculum refresh are rebuilt. FSRS progress is not touched.
-const cacheId = (day: number) => `v5:day:${day}`;
+// v6: every day is now the fixed, pre-written lesson. Old offline/AI cached lessons (v5 and older) are replaced.
+export const FIXED_LESSON_PREFIX = 'v6:day:';
+export const fixedLessonId = (day: number) => `${FIXED_LESSON_PREFIX}${day}`;
 
-/** Load a lesson: cache -> AI (if keys) -> authored/offline fallback. Always resolves. */
+/** Load the fixed lesson for a day. AI keys never change lesson content. */
 export async function generateLesson(day: number, opts: { force?: boolean } = {}): Promise<LessonResult> {
   const plan = getDay(day);
-  const id = cacheId(day);
-  let cached = await db.lessonsCache.get(id).catch(() => undefined);
-  const hasKeys = hasAnyKey();
-
-  if (cached && !opts.force) {
-    const isOffline = cached.source === 'offline';
-    if (!(isOffline && hasKeys) || plan.day <= 5) {
-      return { lesson: cached.lesson, source: cached.source as LessonSource };
-    }
+  const id = fixedLessonId(day);
+  if (!opts.force) {
+    const cached = await db.lessonsCache.get(id).catch(() => undefined);
+    if (cached) return { lesson: cached.lesson, source: 'preloaded' };
   }
-
-  // Days 1-5 are always the pre-written lessons, also when the learner taps "regenerate".
-  if (plan.day <= 5) {
-    const offline = buildOfflineLesson(plan);
-    await db.lessonsCache.put({ id, day, lesson: offline, source: 'preloaded', createdAt: Date.now() }).catch(() => undefined);
-    return { lesson: offline, source: 'preloaded' };
-  }
-
-  if (hasKeys) {
-    try {
-      const { text, provider } = await callLlm(SYSTEM_LESSON, buildLessonPrompt(plan, lemmasForDay(day)));
-      const parsed = parseJsonLoose(text);
-      const lesson = validateLesson(parsed);
-      lesson.day = day;
-      lesson.title = plan.title;
-      await db.lessonsCache.put({ id, day, lesson, source: provider, createdAt: Date.now() });
-      return { lesson, source: provider };
-    } catch (e) {
-      const offline = buildOfflineLesson(plan);
-      await db.lessonsCache.put({ id, day, lesson: offline, source: 'offline', createdAt: Date.now() }).catch(() => undefined);
-      return {
-        lesson: offline,
-        source: 'offline',
-        warning: `AI lesson failed (${e instanceof Error ? e.message : 'unknown error'}). The offline lesson is used.`,
-      };
-    }
-  }
-
-  const offline = buildOfflineLesson(plan);
-  await db.lessonsCache.put({ id, day, lesson: offline, source: 'offline', createdAt: Date.now() }).catch(() => undefined);
-  return { lesson: offline, source: 'offline' };
-}
-
-export async function regenerateLesson(day: number): Promise<LessonResult> {
-  await db.lessonsCache.delete(cacheId(day)).catch(() => undefined);
-  return generateLesson(day, { force: true });
+  const lesson = buildOfflineLesson(plan);
+  await db.lessonsCache.put({ id, day, lesson, source: 'preloaded', createdAt: Date.now() }).catch(() => undefined);
+  return { lesson, source: 'preloaded' };
 }
 
 export async function clearLessonCache(): Promise<number> {
@@ -211,23 +180,17 @@ export async function clearLessonCache(): Promise<number> {
   return count;
 }
 
-export async function gradeWriting(plan: DayPlan, prompt: string, text: string, sample?: string): Promise<WritingGrade> {
-  if (hasAnyKey()) {
-    try {
-      const { text: raw } = await callLlm(SYSTEM_WRITING, buildWritingPrompt(prompt, text, plan));
-      const parsed = parseJsonLoose(raw);
-      const grade = validateWritingGrade(parsed);
-      // Reject an unusable or contradictory AI grade and use the offline checker instead.
-      if (!grade.corrected.trim()) throw new Error('Empty correction');
-      const changed = grade.corrected.trim().toLowerCase() !== text.trim().toLowerCase();
-      if (changed && !grade.errorTags.length) throw new Error('Correction without an error tag');
-      if (!grade.diff.length && changed) grade.diff = localDiff(text, grade.corrected);
-      return grade;
-    } catch {
-      // fall through to offline
-    }
-  }
-  return offlineWritingGrade(prompt, text, sample);
+export async function gradeWriting(plan: DayPlan, prompt: string, text: string, _sample?: string): Promise<WritingGrade> {
+  requireKeys();
+  const { text: raw } = await callLlm(SYSTEM_WRITING, buildWritingPrompt(prompt, text, plan));
+  const parsed = parseJsonLoose(raw);
+  const grade = validateWritingGrade(parsed);
+  // Reject an unusable or contradictory AI grade instead of showing a wrong correction.
+  if (!grade.corrected.trim()) throw new Error('The checker returned an empty correction. Try again.');
+  const changed = grade.corrected.trim().toLowerCase() !== text.trim().toLowerCase();
+  if (changed && !grade.errorTags.length) throw new Error('The checker corrected the text without naming an error. Try again.');
+  if (!grade.diff.length && changed) grade.diff = localDiff(text, grade.corrected);
+  return grade;
 }
 
 export interface RoleplayArgs {
@@ -242,32 +205,20 @@ export interface RoleplayArgs {
 }
 
 export async function roleplayReply(args: RoleplayArgs): Promise<RoleplayReply> {
-  if (hasAnyKey()) {
-    try {
-      const { text } = await callLlm(
-        SYSTEM_ROLEPLAY,
-        buildRoleplayPrompt({
-          persona: args.persona,
-          personaEn: args.personaEn,
-          setting: args.setting,
-          mission: args.mission,
-          missionDone: args.missionDone,
-          plan: args.plan,
-          history: args.history,
-        }),
-      );
-      return validateRoleplay(parseJsonLoose(text));
-    } catch {
-      // fall through
-    }
-  }
-  return offlineRoleplayReply({
-    persona: args.persona,
-    turns: args.fallbackTurns,
-    missions: args.mission,
-    missionDone: args.missionDone,
-    history: args.history,
-  });
+  requireKeys();
+  const { text } = await callLlm(
+    SYSTEM_ROLEPLAY,
+    buildRoleplayPrompt({
+      persona: args.persona,
+      personaEn: args.personaEn,
+      setting: args.setting,
+      mission: args.mission,
+      missionDone: args.missionDone,
+      plan: args.plan,
+      history: args.history,
+    }),
+  );
+  return validateRoleplay(parseJsonLoose(text));
 }
 
 export async function testProvider(provider: 'gemini' | 'groq'): Promise<{ ok: boolean; message: string }> {

@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight, RotateCcw, Volume2 } from 'lucide-react';
 import type { ConceptScreen, Token, TokenColor } from '../../types';
 import { speakDutch, speakWord } from '../../ai/speech';
+import { RecordCompare } from '../ui/RecordCompare';
 import { audioKey } from '../../ai/audioPack';
 import type { SessionApi } from '../session/types';
 import { ChunkyButton } from '../ui/ChunkyButton';
@@ -114,7 +115,7 @@ function WidgetBody({ screen, day, index }: { screen: ConceptScreen; day: number
                 </div>
                 <button
                   type="button"
-                  onClick={() => void speakDutch(r.right.replace(/^[✅💡]\s*/, ''), { rate: 0.88 })}
+                  onClick={() => void speakDutch(r.right.replace(/^(?:✅|💡)\s*/, ''), { rate: 0.88 })}
                   className="flex items-center rounded-xl border-2 border-b-4 border-emerald-400 bg-emerald-50 px-2.5 py-2 text-left text-sm font-extrabold text-emerald-800 active:border-b-2 active:translate-y-[2px] dark:border-emerald-500/60 dark:bg-emerald-500/10 dark:text-emerald-100"
                 >
                   {r.right}
@@ -201,6 +202,7 @@ function WidgetBody({ screen, day, index }: { screen: ConceptScreen; day: number
             </div>
           ))}
           <p className="text-center text-xs font-bold text-muted">Tap a word to hear it. Do you hear the difference?</p>
+          {w.pairs[0] && <RecordCompare words={[w.pairs[0].a, w.pairs[0].b]} />}
         </div>
       );
 

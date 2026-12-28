@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, CheckCircle2, Lightbulb, PenLine, Sparkles, Wand2 } from 'lucide-react';
 import type { LessonAst, WritingGrade } from '../../types';
 import { getDay } from '../../curriculum/curriculum90';
-import { gradeWriting, hasAnyKey } from '../../ai/providers';
+import { gradeWriting } from '../../ai/providers';
 import { answersMatch } from '../../ai/speech';
 import { sameWordBag } from '../../ai/offline';
 import { feedback } from '../../engines/feedback';
@@ -121,9 +121,9 @@ export function WritingStage({ lesson, day, api, onComplete }: WritingStageProps
     // Offline: accept any listed answer, minor typos, and the same words in another valid order.
     let ok = candidates.some((c) => answersMatch(trInput, c) || sameWordBag(trInput, c));
     let acceptedText = current.item.answer;
-    // With an AI key: the grader may accept another valid Dutch formulation.
-    // gradeWriting already rejects empty or contradictory AI grades.
-    if (!ok && hasAnyKey()) {
+    // The AI grader may accept another valid Dutch formulation; keys are mandatory, so this always runs.
+    // gradeWriting rejects empty or contradictory corrections.
+    if (!ok) {
       try {
         const g = await gradeWriting(plan, `Translate this sentence into Dutch: "${current.item.promptEn}"`, trInput, candidates.join(' / '));
         const corrected = g.corrected.trim();
@@ -132,7 +132,7 @@ export function WritingStage({ lesson, day, api, onComplete }: WritingStageProps
           acceptedText = corrected;
         }
       } catch {
-        /* fall back to the sample check below */
+        /* provider problem: the sample check above still decides */
       }
     }
     if (ok) {
@@ -204,7 +204,11 @@ export function WritingStage({ lesson, day, api, onComplete }: WritingStageProps
       setStep('result');
     } catch (e) {
       console.error(e);
-      await api.wrong({ title: 'Almost!', message: 'Checking failed. Try again.', correction: freeWrite.sample || 'Keep practising short sentences.' });
+      await api.wrong({
+        title: 'Could not check that',
+        message: e instanceof Error ? e.message : 'The checker did not answer. Try again in a moment.',
+        correction: freeWrite.sample || 'Keep practising short sentences.',
+      });
     } finally {
       setGrading(false);
     }
@@ -319,7 +323,7 @@ export function WritingStage({ lesson, day, api, onComplete }: WritingStageProps
               {showSample ? 'Hide sample' : 'Sample'}
             </ChunkyButton>
             <ChunkyButton color="green" size="md" className="flex-1" icon={<Wand2 size={16} />} disabled={!canCheckFree} onClick={() => void checkFreeWrite()}>
-              {grading ? 'Checking…' : hasAnyKey() ? 'Check with AI' : 'Check writing'}
+              {grading ? 'Checking…' : 'Check with AI'}
             </ChunkyButton>
           </div>
           {showSample && (
@@ -368,17 +372,12 @@ export function WritingStage({ lesson, day, api, onComplete }: WritingStageProps
               <p className="mt-1 text-[10px] font-bold text-muted">Use the red/green correction above to see exactly what changed. A different but correct wording is not an error.</p>
             </div>
           ) : (
-            <p className="mt-2 text-xs font-bold text-muted">
-              {grade.offline
-                ? 'The local checker found no clear mistake. It only corrects a fixed list of rules, so a different but correct wording counts as good.'
-                : 'No error tags — your text is correct. Different valid wordings are accepted.'}
-            </p>
+            <p className="mt-2 text-xs font-bold text-muted">No error tags — your text is correct. Different valid wordings are accepted.</p>
           )}
           <p className="mt-3 flex items-start gap-1.5 text-sm font-bold text-ink/90">
             <Sparkles size={15} className="mt-0.5 shrink-0 text-brandPurple" />
             {grade.feedback}
           </p>
-          {grade.offline && <p className="mt-1 text-[10px] font-bold text-muted">Checked offline (no AI key in Settings). Word order, verb forms, articles and spelling are checked with local rules.</p>}
           <div className="mt-4">
             <ChunkyButton full size="lg" color="green" icon={<ArrowRight size={18} />} onClick={onComplete}>
               Continue to the speaking boss

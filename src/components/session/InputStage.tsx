@@ -4,7 +4,7 @@ import type { LessonAst } from '../../types';
 import { answersMatch, cancelSpeech, prefetchSpeech, speakDutch, speakWord } from '../../ai/speech';
 import { cleanWord, lookupWord, type WordInfo } from '../../curriculum/wordLookup';
 import { audioKey } from '../../ai/audioPack';
-import { englishHint } from '../../utils/text';
+import { Gloss } from '../ui/Gloss';
 import type { SessionApi } from './types';
 import { ChunkyButton } from '../ui/ChunkyButton';
 import { WordTile3D } from '../ui/WordTile3D';
@@ -397,7 +397,7 @@ export function InputStage({ lesson, day, api, onComplete }: InputStageProps) {
                   {popover.nl}
                 </p>
                 {popover.en && <p className="text-xs font-bold text-ink/80">EN: {popover.en}</p>}
-                {englishHint(popover.ar) && <p className="text-xs font-bold text-ink/70">{englishHint(popover.ar)}</p>}
+                <Gloss ar={popover.ar} pron={popover.pron} />
                 {!popover.en && !popover.ar && <p className="text-xs font-bold text-muted">No translation available. Listen and guess from the context.</p>}
               </div>
               <button type="button" aria-label="Close" onClick={() => setPopover(null)} className="rounded-full p-1 text-muted hover:bg-line">

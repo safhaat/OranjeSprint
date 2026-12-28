@@ -142,5 +142,5 @@ export function phaseDays(phase: PhaseId): DayPlan[] {
   return DAYS.filter((d) => d.phase === phase);
 }
 
-export { LEMMAS, LEMMA_BY_ID } from './seedLemmas';
-export { FALLBACK_LESSONS, buildOfflineLesson } from './fallbackLessons';
+// Lesson content is not re-exported here: it is heavy and loads on demand
+// (see src/curriculum/fallbackLessons.ts and src/db/seed.ts).

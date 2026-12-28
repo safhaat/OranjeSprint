@@ -1,15 +1,26 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { BarChart3, Flame, Gamepad2, Map, Mic, Settings as SettingsIcon, Volume2, VolumeX, Zap } from 'lucide-react';
 import { useApp, effectiveStreak } from './state/AppContext';
 import { feedback } from './engines/feedback';
 import { AnimatedNumber } from './utils/AnimatedNumber';
-import { HomePath } from './pages/HomePath';
-import { DailySession } from './pages/DailySession';
-import { Arcade } from './pages/Arcade';
-import { SpeakSandbox } from './pages/SpeakSandbox';
-import { Insights } from './pages/Insights';
-import { SettingsPage } from './pages/Settings';
+
+// Pages and heavy lesson data load on demand so the first screen stays small.
+const HomePath = lazy(() => import('./pages/HomePath').then((m) => ({ default: m.HomePath })));
+const DailySession = lazy(() => import('./pages/DailySession').then((m) => ({ default: m.DailySession })));
+const Arcade = lazy(() => import('./pages/Arcade').then((m) => ({ default: m.Arcade })));
+const SpeakSandbox = lazy(() => import('./pages/SpeakSandbox').then((m) => ({ default: m.SpeakSandbox })));
+const Insights = lazy(() => import('./pages/Insights').then((m) => ({ default: m.Insights })));
+const SettingsPage = lazy(() => import('./pages/Settings').then((m) => ({ default: m.SettingsPage })));
+
+function PageLoader({ label = 'Loading…' }: { label?: string }) {
+  return (
+    <div className="flex flex-col items-center gap-2 px-4 py-16 text-center">
+      <div className="h-8 w-8 animate-spin rounded-full border-4 border-line border-t-brandOrange" />
+      <p className="text-sm font-bold text-muted">{label}</p>
+    </div>
+  );
+}
 
 type Tab = 'home' | 'arcade' | 'speak' | 'insights';
 
@@ -183,10 +194,12 @@ export default function App() {
             exit={{ opacity: 0, y: -10, scale: 0.99 }}
             transition={{ duration: 0.22, ease: 'easeOut' }}
           >
-            {tab === 'home' && <HomePath onStart={startSession} />}
-            {tab === 'arcade' && <Arcade />}
-            {tab === 'speak' && <SpeakSandbox />}
-            {tab === 'insights' && <Insights onOpenSettings={() => setShowSettings(true)} />}
+            <Suspense fallback={<PageLoader />}>
+              {tab === 'home' && <HomePath onStart={startSession} />}
+              {tab === 'arcade' && <Arcade />}
+              {tab === 'speak' && <SpeakSandbox />}
+              {tab === 'insights' && <Insights onOpenSettings={() => setShowSettings(true)} />}
+            </Suspense>
           </motion.div>
         </AnimatePresence>
       </main>
@@ -232,19 +245,25 @@ export default function App() {
       </nav>
 
       {/* Settings page overlay */}
-      {showSettings && <SettingsPage onClose={() => setShowSettings(false)} />}
+      {showSettings && (
+        <Suspense fallback={null}>
+          <SettingsPage onClose={() => setShowSettings(false)} />
+        </Suspense>
+      )}
 
       {/* Stage runner overlay */}
       {session && (
-        <DailySession
-          key={`${session.day}-${session.mode}`}
-          day={session.day}
-          mode={session.mode}
-          onExit={() => {
-            setSession(null);
-            window.scrollTo({ top: 0, behavior: 'auto' });
-          }}
-        />
+        <Suspense fallback={<PageLoader label="Loading lesson…" />}>
+          <DailySession
+            key={`${session.day}-${session.mode}`}
+            day={session.day}
+            mode={session.mode}
+            onExit={() => {
+              setSession(null);
+              window.scrollTo({ top: 0, behavior: 'auto' });
+            }}
+          />
+        </Suspense>
       )}
     </div>
   );

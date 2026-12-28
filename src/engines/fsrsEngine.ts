@@ -15,6 +15,17 @@ const scheduler = fsrs(
 
 export const NEW_NONCOGNATE_CAP = 25;
 export const NEW_COGNATE_CAP = 50;
+
+/**
+ * Adaptive new-word limit: when many reviews are due, add fewer new words so the
+ * daily session stays near one hour.
+ */
+export function adaptiveNonCognateCap(dueReviews: number): number {
+  if (dueReviews > 80) return 10;
+  if (dueReviews > 50) return 15;
+  if (dueReviews > 30) return 20;
+  return NEW_NONCOGNATE_CAP;
+}
 /** Sentence cards kept in a Blitz queue when the lesson has translated sentences, even on days with many new words. */
 export const PHRASE_RESERVE = 3;
 
@@ -91,6 +102,7 @@ export function lemmaToCardRow(lemma: Lemma, introducedDay: number, now = new Da
     article: lemma.article ?? null,
     back: lemma.en,
     ar: lemma.ar,
+    pron: lemma.pron,
     example: lemma.example,
     ...emptyFields(now),
     introducedDay,
@@ -135,6 +147,8 @@ export async function buildBlitzQueue(day: number, limit: number, lesson?: Lesso
   const all = await db.fsrsCards.toArray();
 
   const due = all.filter((c) => c.due <= nowTs + 30_000).sort((a, b) => a.due - b.due);
+  const dueReviews = due.filter((c) => c.reps > 0).length;
+  const nonCognateCap = adaptiveNonCognateCap(dueReviews);
   const queue: FSRSCardRow[] = [];
   const seen = new Set<string>();
   for (const c of due) {
@@ -169,7 +183,7 @@ export async function buildBlitzQueue(day: number, limit: number, lesson?: Lesso
       if (cogToday >= NEW_COGNATE_CAP) continue;
       cogToday++;
     } else {
-      if (nonCogToday >= NEW_NONCOGNATE_CAP) continue;
+      if (nonCogToday >= nonCognateCap) continue;
       nonCogToday++;
     }
     fresh.push(lemmaToCardRow(lemma, day, now));

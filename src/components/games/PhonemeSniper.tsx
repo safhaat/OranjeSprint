@@ -8,8 +8,10 @@ import { MouthShapeSvg } from '../ast/MouthShapeSvg';
 import { ChunkyButton } from '../ui/ChunkyButton';
 import { LiquidProgressBar } from '../ui/LiquidProgressBar';
 
-const SOUND_A: Phoneme[] = ['uu', 'uu', 'uu', 'uu', 'eu', 'eu', 'eu', 'ui'];
-const SOUND_B: Phoneme[] = ['oe', 'oe', 'oe', 'oe', 'uu', 'ui', 'ui', 'ui'];
+/** Mouth-shape sound for a pair; length and consonant pairs have no mouth diagram. */
+function mouthSound(sound: string): Phoneme | null {
+  return sound === 'ui' || sound === 'eu' || sound === 'uu' || sound === 'oe' ? sound : null;
+}
 
 const ROUNDS = 10;
 const BEST_KEY = 'oranje.arcade.sniper.best';
@@ -49,15 +51,7 @@ export function PhonemeSniper() {
   const current = rounds[round];
   const pair = current ? MINIMAL_PAIRS[current.pairIndex] : null;
   const targetWord = pair && current ? (current.target === 'a' ? pair.a : pair.b) : '';
-  const soundFor = useMemo(() => {
-    if (!pair || !current) return { a: 'ui' as Phoneme, b: 'oe' as Phoneme, target: 'ui' as Phoneme };
-    const idx = MINIMAL_PAIRS.indexOf(pair);
-    return {
-      a: SOUND_A[idx] ?? 'ui',
-      b: SOUND_B[idx] ?? 'oe',
-      target: current.target === 'a' ? SOUND_A[idx] ?? 'ui' : SOUND_B[idx] ?? 'oe',
-    };
-  }, [pair, current]);
+  const pairSound = useMemo(() => (pair ? mouthSound(pair.sound) : null), [pair]);
 
   const playTarget = useCallback(() => {
     if (!targetWord) return;
@@ -141,14 +135,13 @@ export function PhonemeSniper() {
   }
 
   const correct = picked === current.target;
-  const chosenSound = picked === 'a' ? soundFor.a : picked === 'b' ? soundFor.b : null;
 
   return (
     <div className="rounded-3xl border-2 border-line bg-surface p-4">
       <div className="flex items-center justify-between">
         <div>
           <h3 className="text-lg font-black text-ink">Phoneme Sniper</h3>
-          <p className="text-xs font-bold text-muted">ui / eu / uu / oe • listen and pick the word</p>
+          <p className="text-xs font-bold text-muted">Round vowels, vowel length and consonants • listen and pick the word</p>
         </div>
         <span className="rounded-full bg-surface2 px-2.5 py-1 text-xs font-black text-ink">
           {round + 1}/{rounds.length}
@@ -201,9 +194,11 @@ export function PhonemeSniper() {
       {picked !== null && (
         <div className={`mt-3 rounded-2xl border-2 p-3 ${correct ? 'border-duolingo bg-emerald-50 dark:bg-emerald-500/15' : 'border-brandRed bg-rose-50 dark:bg-rose-500/15'}`}>
           <div className="flex items-start gap-3">
-            <div className="shrink-0">
-              <MouthShapeSvg sound={correct ? soundFor.target : (chosenSound ?? soundFor.target)} size={104} showLabels />
-            </div>
+            {pairSound && (
+              <div className="shrink-0">
+                <MouthShapeSvg sound={pairSound} size={104} showLabels />
+              </div>
+            )}
             <div className="min-w-0 flex-1">
               <p className={`text-base font-black ${correct ? 'text-emerald-700 dark:text-emerald-200' : 'text-rose-700 dark:text-rose-200'}`}>
                 {correct ? `Good hearing: ${targetWord}` : `It was "${targetWord}" (${current.target === 'a' ? pair.enA : pair.enB})`}

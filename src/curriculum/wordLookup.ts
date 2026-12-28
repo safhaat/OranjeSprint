@@ -3,12 +3,22 @@
 import type { Article, ReadingVocab } from '../types';
 import { LEMMA_BY_ID } from './seedLemmas';
 import { GLOSSARY } from './glossary';
+import { arabicFor } from './arGlossary';
+import { EXTRA_EN } from './inflections';
+import { hasArabic } from '../utils/text';
 
 export interface WordInfo {
   nl: string;
   en?: string;
   ar?: string;
+  pron?: string;
   article?: Article | null;
+}
+
+/** Older vocab entries stored English phonetics in `ar`; keep them as `pron` instead of losing them. */
+function splitHint(value?: string): { ar?: string; pron?: string } {
+  if (!value) return {};
+  return hasArabic(value) ? { ar: value } : { pron: value };
 }
 
 export const cleanWord = (w: string) => w.toLowerCase().replace(/^[^a-zà-öø-ÿ0-9']+|[^a-zà-öø-ÿ0-9']+$/gi, '');
@@ -19,10 +29,11 @@ export { GLOSSARY };
 const ARTICLES: Record<string, Article> = { de: 'de', het: 'het' };
 
 function fromGlossary(w: string, raw: string): WordInfo | undefined {
-  const en = GLOSSARY[w];
+  // Base glossary first, then inflected surface forms (gekocht, bezochten, buurtbewoners).
+  const en = GLOSSARY[w] ?? EXTRA_EN[w];
   if (en) {
     const article = ARTICLES[w] ?? null;
-    return { nl: article ? raw.replace(/[.,!?;:"'()]/g, '') : w, en, article };
+    return { nl: article ? raw.replace(/[.,!?;:"'()]/g, '') : w, en, ar: arabicFor(w), article };
   }
   return undefined;
 }
@@ -99,20 +110,24 @@ export function lookupWord(raw: string, vocab: ReadingVocab[] = []): WordInfo {
   if (!w) return { nl: visible };
 
   const v = vocab.find((x) => cleanWord(x.nl) === w);
-  if (v) return { nl: v.nl, en: v.en, ar: v.ar, article: v.article ?? null };
+  if (v) {
+    const hint = splitHint(v.ar);
+    return { nl: v.nl, en: v.en, ar: hint.ar ?? arabicFor(w), pron: hint.pron, article: v.article ?? null };
+  }
 
   const lemma = LEMMA_BY_ID[w] ?? Object.values(LEMMA_BY_ID).find((l) => l.nl.toLowerCase() === w);
-  if (lemma) return { nl: lemma.nl, en: lemma.en, ar: lemma.ar, article: lemma.article ?? null };
+  if (lemma) return { nl: lemma.nl, en: lemma.en, ar: lemma.ar || arabicFor(w), pron: lemma.pron, article: lemma.article ?? null };
 
   const direct = fromGlossary(w, raw);
   if (direct) return direct;
 
   for (const cand of morphCandidates(w)) {
     const l = LEMMA_BY_ID[cand];
-    if (l) return { nl: l.nl, en: l.en, ar: l.ar, article: l.article ?? null };
+    if (l) return { nl: l.nl, en: l.en, ar: l.ar || arabicFor(w), pron: l.pron, article: l.article ?? null };
     const g = fromGlossary(cand, raw);
-    if (g) return { ...g, nl: visible };
+    if (g) return { ...g, nl: visible, ar: g.ar ?? arabicFor(w) };
   }
 
-  return { nl: visible };
+  const ar = arabicFor(w);
+  return { nl: visible, ar };
 }

@@ -1,13 +1,12 @@
 // Anti-Wall-of-Text Zod validator: enforces <= 180 chars prose and a visual widget per concept.
 import { z } from 'zod';
 import type { ConceptScreen, LessonAst, Token, VisualWidget, WritingGrade, RoleplayReply } from '../types';
-import { hasArabic } from '../utils/text';
 
 export const MAX_PROSE = 180;
 
 /** Collapse whitespace, limit to at most 2 short sentences and <= 180 characters. */
 export function clampProse(input: string, max = MAX_PROSE): string {
-  let s = String(input ?? '')
+  const s = String(input ?? '')
     .replace(/\s+/g, ' ')
     .trim();
   if (s.length <= max) return s;
@@ -40,6 +39,7 @@ const tokenSchema = z.object({
   hint: z.string().optional(),
   en: z.string().optional(),
   ar: z.string().optional(),
+  pron: z.string().optional(),
   article: z.enum(['de', 'het']).nullable().optional(),
   locked: z.boolean().optional(),
   slot: z.coerce.number().optional(),
@@ -124,7 +124,7 @@ export const conceptScreenSchema = z.object({
 export const readingSchema = z.object({
   title: z.string(),
   text: z.string(),
-  vocab: z.array(z.object({ nl: z.string(), en: z.string(), ar: z.string().optional(), article: z.enum(['de', 'het']).nullable().optional() })).default([]),
+  vocab: z.array(z.object({ nl: z.string(), en: z.string(), ar: z.string().optional(), pron: z.string().optional(), article: z.enum(['de', 'het']).nullable().optional() })).default([]),
   gistQuestion: z.object({ question: z.string(), answer: z.string() }),
   checks: z
     .array(z.object({ before: z.string(), after: z.string(), options: z.array(z.string()).min(2), answer: z.string(), translation: z.string().optional() }))
@@ -232,7 +232,9 @@ function sanitizeTokens(tokens: Token[]): Token[] {
     text: t.text,
     hint: t.hint ? clampShort(t.hint, 80) : undefined,
     en: t.en ? clampShort(t.en, 60) : undefined,
-    ar: t.ar && !hasArabic(t.ar) ? clampShort(t.ar, 60) : undefined,
+    // Arabic hints are kept: they are the learner's fastest route to meaning.
+    ar: t.ar ? clampShort(t.ar, 120) : undefined,
+    pron: t.pron ? clampShort(t.pron, 80) : undefined,
   }));
 }
 
@@ -254,8 +256,8 @@ function sanitizeWidget(w: VisualWidget): VisualWidget {
     case 'mouth_shape':
       return {
         ...w,
-        tipEn: w.tipEn && !hasArabic(w.tipEn) ? clampProse(w.tipEn) : undefined,
-        tipAr: w.tipAr && !hasArabic(w.tipAr) ? clampShort(w.tipAr, 160) : undefined,
+        tipEn: w.tipEn ? clampProse(w.tipEn) : undefined,
+        tipAr: w.tipAr ? clampShort(w.tipAr, 200) : undefined,
       };
     case 'minimal_pairs':
       return w;
@@ -275,7 +277,7 @@ export function sanitizeConcept(c: ConceptScreen): ConceptScreen {
     headline: clampShort(c.headline, 80),
     ruleMicroText: clampProse(c.ruleMicroText),
     ruleEnHint: c.ruleEnHint ? clampShort(c.ruleEnHint, 150) : undefined,
-    ruleArHint: c.ruleArHint && !hasArabic(c.ruleArHint) ? clampShort(c.ruleArHint, 150) : undefined,
+    ruleArHint: c.ruleArHint ? clampShort(c.ruleArHint, 200) : undefined,
     visualWidget: widget,
     check: c.check
       ? {
@@ -305,7 +307,11 @@ export function sanitizeLesson(lesson: LessonAst): LessonAst {
     reading: {
       ...lesson.reading,
       title: clampShort(lesson.reading.title, 80),
-      vocab: lesson.reading.vocab.map((v) => ({ ...v, ar: v.ar && !hasArabic(v.ar) ? clampShort(v.ar, 160) : undefined })),
+      vocab: lesson.reading.vocab.map((v) => ({
+        ...v,
+        ar: v.ar ? clampShort(v.ar, 200) : undefined,
+        pron: v.pron ? clampShort(v.pron, 100) : undefined,
+      })),
       checks: lesson.reading.checks.map((ch) => {
         const idx = ch.options.indexOf(ch.answer);
         const options = ch.options.slice(0, 4);
@@ -327,19 +333,19 @@ export function sanitizeLesson(lesson: LessonAst): LessonAst {
         // ensure the broken tokens are a real permutation when possible
         brokenTokens: lesson.writing.surgery.brokenTokens.length >= 2 ? lesson.writing.surgery.brokenTokens : lesson.writing.surgery.correctOrder,
       },
-      translations: lesson.writing.translations.map((t) => ({ ...t, promptAr: hasArabic(t.promptAr) ? '' : clampShort(t.promptAr ?? '', 160) })),
+      translations: lesson.writing.translations.map((t) => ({ ...t, promptAr: clampShort(t.promptAr ?? '', 200) })),
       freeWrite: {
         ...lesson.writing.freeWrite,
-        promptAr: hasArabic(lesson.writing.freeWrite.promptAr) ? '' : clampShort(lesson.writing.freeWrite.promptAr ?? '', 160),
+        promptAr: clampShort(lesson.writing.freeWrite.promptAr ?? '', 200),
         minSentences: Math.max(1, Math.min(5, Math.round(lesson.writing.freeWrite.minSentences || 2))),
       },
     },
     speaking: {
       ...lesson.speaking,
-      recall: lesson.speaking.recall.map((r) => ({ ...r, scenarioAr: hasArabic(r.scenarioAr) ? '' : clampShort(r.scenarioAr ?? '', 160) })),
+      recall: lesson.speaking.recall.map((r) => ({ ...r, scenarioAr: clampShort(r.scenarioAr ?? '', 200) })),
       boss: {
         ...lesson.speaking.boss,
-        mission: lesson.speaking.boss.mission.slice(0, 3),
+        mission: lesson.speaking.boss.mission.slice(0, 4),
         turns: lesson.speaking.boss.turns.slice(0, 8),
       },
     },
@@ -376,9 +382,9 @@ export function validateRoleplay(raw: unknown): RoleplayReply {
   return {
     reply: p.reply,
     translation: p.translation ?? '',
-    tipAr: p.tipAr && !hasArabic(p.tipAr) ? clampShort(p.tipAr, 160) : undefined,
+    tipAr: p.tipAr ? clampShort(p.tipAr, 200) : undefined,
     tipEn: p.tipEn ? clampShort(p.tipEn, 160) : undefined,
-    missionDone: p.missionDone ? p.missionDone.slice(0, 3).map(Boolean) : undefined,
+    missionDone: p.missionDone ? p.missionDone.slice(0, 4).map(Boolean) : undefined,
   };
 }
 
@@ -413,17 +419,7 @@ export function localDiff(original: string, corrected: string): WritingGrade['di
   }
   while (i < n) out.push({ type: 'del', text: a[i++] });
   while (j < m) out.push({ type: 'ins', text: b[j++] });
-  // merge adjacent ins/del pairs into a replace hunk for nicer pills
-  const merged: WritingGrade['diff'] = [];
-  for (let k = 0; k < out.length; k++) {
-    const cur = out[k];
-    if (cur.type === 'del' && out[k + 1]?.type === 'ins') {
-      merged.push({ type: 'del', text: cur.text + ' ' + out[k + 1].text });
-      merged[merged.length - 1].type = 'del';
-      k++;
-    } else {
-      merged.push(cur);
-    }
-  }
-  return merged;
+  // Keep deletions and insertions as separate pills so a replaced word shows
+  // the wrong word in red and the right word in green.
+  return out;
 }

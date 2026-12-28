@@ -53,10 +53,9 @@ const PROVIDERS: Record<Provider, ProviderMeta> = {
     title: 'Google AI Studio (Gemini)',
     placeholder: 'AIza… or AQ.…',
     uses: [
-      'AI lesson generation for Days 6–90 (Days 1–5 are pre-written)',
-      'Writing feedback on free-writing tasks',
-      'AI speaking partner in the boss dialogue',
-      'Optional high-quality Gemini TTS voice (cached after the first play)',
+      'Writing feedback on every translation and free-writing task',
+      'AI speaking partner in the daily boss dialogue',
+      'Gemini TTS voice for cached audio clips',
     ],
     modelLabel: 'Chat model',
     modelDefault: DEFAULT_GEMINI_MODEL,
@@ -65,8 +64,8 @@ const PROVIDERS: Record<Provider, ProviderMeta> = {
     title: 'Groq',
     placeholder: 'gsk_…',
     uses: [
-      'Whisper speech recognition for speaking practice (Dutch)',
-      'Fallback for AI lessons, writing feedback and the speaking partner when Gemini is not set or fails',
+      'Whisper speech recognition for every spoken answer (Dutch)',
+      'Second model for writing feedback and the speaking partner when Gemini is rate-limited',
     ],
     modelLabel: 'Chat model',
     modelDefault: DEFAULT_GROQ_MODEL,
@@ -368,19 +367,19 @@ export function SettingsPage({ onClose }: SettingsPageProps) {
       </header>
 
       <div className="mx-auto w-full max-w-md space-y-3 px-4 pb-16 pt-4">
-        {/* Works without keys */}
+        {/* Keys are required */}
         <section className="rounded-3xl border-2 border-line bg-surface p-4">
           <h2 className="flex items-center gap-1.5 text-base font-black text-ink">
-            <ShieldCheck size={17} className="text-duolingo" /> Keys are optional
+            <ShieldCheck size={17} className="text-duolingo" /> Keys are required
           </h2>
           <p className="mt-1 text-xs font-bold text-muted">
-            A fresh install has no keys. The app still works without them: Days 1–5 are pre-written, Days 6–90 fall back to offline lesson
-            kits, writing uses a local checker, and pronunciation uses your device voice or an offline audio pack.
+            Every writing check and every speaking turn runs on a live model, so the app needs at least one key. Nothing falls back to a
+            weaker offline checker: if a provider is down, you get a clear error and a retry instead of a fake result.
           </p>
           <p className="mt-2 rounded-2xl bg-surface2 px-3 py-2 text-[11px] font-bold text-muted">
-            <span className="font-black text-ink">Feature order:</span> AI text uses Gemini first, then Groq. Lessons: pre-written (Days
-            1–5) → AI (if a key is set) → offline kit. Speaking practice: device voice or cached clip first → Gemini TTS in the background.
-            Speech recognition: Groq Whisper → browser recognition → type your answer.
+            <span className="font-black text-ink">Routing:</span> AI text uses Gemini first, then Groq. Lessons are fixed for Days 1–90.
+            Speech recognition needs Groq Whisper (browser recognition is the fallback). Audio uses cached clips and the device voice first,
+            then Gemini TTS.
           </p>
         </section>
 
@@ -430,7 +429,7 @@ export function SettingsPage({ onClose }: SettingsPageProps) {
               </div>
             )
           ) : null}
-          {!hasAnyKey() && <p className="mt-2 text-[11px] font-bold text-muted">No keys are stored right now.</p>}
+          {!hasAnyKey() && <p className="mt-2 text-[11px] font-bold text-muted">No key stored: lessons, FSRS reviews and offline checks still work. AI feedback, roleplay and cloud TTS need a key.</p>}
         </section>
 
         {/* TTS status and voice */}

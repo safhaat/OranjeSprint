@@ -87,7 +87,7 @@ export const DAY_1_LESSON: LessonDraft = {
       },
     ),
     c(
-      'MINIMAL PAIRS',
+      'PRONUNCIATION',
       'Listen, identify, repeat',
       'Listen to both words, then say them out loud. Tap each word to hear it. Contrasts: uu/eu, ui/eu, oe/ui, uu/oo.',
       { type: 'minimal_pairs', pairs: day1Pairs },

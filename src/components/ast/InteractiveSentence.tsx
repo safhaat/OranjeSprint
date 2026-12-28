@@ -3,7 +3,7 @@ import { Volume2, X } from 'lucide-react';
 import type { ArcSpec, Token, TokenColor } from '../../types';
 import { speakWord, speakDutch } from '../../ai/speech';
 import { SvgArcOverlay } from './SvgArcOverlay';
-import { englishHint } from '../../utils/text';
+import { Gloss } from '../ui/Gloss';
 import { lookupWord } from '../../curriculum/wordLookup';
 
 const COLOR_CLASS: Record<TokenColor, string> = {
@@ -128,7 +128,7 @@ export function InteractiveSentence({
                 {selectedToken.text}
               </p>
               {selectedEn && <p className="text-xs font-bold text-muted">EN: {selectedEn}</p>}
-              {englishHint(selectedAr) && <p className="text-xs font-bold text-muted">{englishHint(selectedAr)}</p>}
+              <Gloss ar={selectedAr} pron={selectedToken.pron ?? selectedMeaning?.pron} />
               {selectedToken.hint && <p className="text-xs font-bold text-muted">{selectedToken.hint}</p>}
               {!selectedEn && !selectedAr && !selectedToken.hint && <p className="text-xs font-bold text-muted">No translation available. Listen and guess from the context.</p>}
             </div>

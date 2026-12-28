@@ -2,8 +2,10 @@
 // buildOfflineLesson appends these after the kit's own concepts, so every day matches its plan.
 import type { ConceptScreen } from '../types';
 import { c, chk, tok } from './kitTypes';
+import { DAY_FOCUS } from './dayFocus';
 
 export const DAY_EXTRAS: Record<number, ConceptScreen[]> = {
+  ...DAY_FOCUS,
   37: [
     c(
       'ER + PLACE',

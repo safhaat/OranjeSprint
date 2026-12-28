@@ -1,0 +1,4358 @@
+{
+  "66": {
+    "reading": {
+      "title": "Toch wel",
+      "text": "Het is toch wel druk vandaag. Ik heb wel tijd voor koffie, maar niet voor een lang gesprek. Kom toch binnen.",
+      "vocab": [
+        {
+          "nl": "het",
+          "en": "it",
+          "ar": "it",
+          "article": "het"
+        },
+        {
+          "nl": "is",
+          "en": "is",
+          "ar": "is",
+          "article": null
+        },
+        {
+          "nl": "toch",
+          "en": "after all",
+          "ar": "after all",
+          "article": null
+        },
+        {
+          "nl": "wel",
+          "en": "indeed",
+          "ar": "indeed",
+          "article": null
+        },
+        {
+          "nl": "druk",
+          "en": "busy",
+          "ar": "busy",
+          "article": null
+        },
+        {
+          "nl": "vandaag",
+          "en": "today",
+          "ar": "today",
+          "article": null
+        },
+        {
+          "nl": "heb",
+          "en": "have",
+          "ar": "have",
+          "article": null
+        },
+        {
+          "nl": "tijd",
+          "en": "time",
+          "ar": "time",
+          "article": "de"
+        },
+        {
+          "nl": "voor",
+          "en": "for",
+          "ar": "for",
+          "article": null
+        },
+        {
+          "nl": "koffie",
+          "en": "coffee",
+          "ar": "coffee",
+          "article": "de"
+        },
+        {
+          "nl": "maar",
+          "en": "but",
+          "ar": "but",
+          "article": null
+        },
+        {
+          "nl": "niet",
+          "en": "not",
+          "ar": "not",
+          "article": null
+        },
+        {
+          "nl": "lang",
+          "en": "long",
+          "ar": "long",
+          "article": null
+        },
+        {
+          "nl": "gesprek",
+          "en": "conversation",
+          "ar": "conversation",
+          "article": "het"
+        },
+        {
+          "nl": "kom",
+          "en": "come",
+          "ar": "come",
+          "article": null
+        },
+        {
+          "nl": "binnen",
+          "en": "in",
+          "ar": "in",
+          "article": null
+        }
+      ],
+      "gistQuestion": {
+        "question": "Is het druk vandaag?",
+        "answer": "Het is toch wel druk vandaag."
+      },
+      "checks": [
+        {
+          "before": "Ik heb wel tijd voor",
+          "after": ", maar niet voor een lang gesprek.",
+          "options": [
+            "koffie",
+            "thee",
+            "water"
+          ],
+          "answer": "koffie"
+        }
+      ]
+    },
+    "listening": {
+      "title": "Druk",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Kom je binnen?",
+          "translation": "Are you coming in?"
+        },
+        {
+          "speaker": "B",
+          "text": "Ja, maar ik ben moe.",
+          "translation": "Yes, but I am tired."
+        },
+        {
+          "speaker": "A",
+          "text": "Toch even koffie?",
+          "translation": "Coffee anyway?"
+        },
+        {
+          "speaker": "B",
+          "text": "Oké, maar kort.",
+          "translation": "Okay, but short."
+        }
+      ],
+      "gistQuestion": {
+        "question": "Heeft hij veel tijd?",
+        "options": [
+          "Nee.",
+          "Ja.",
+          "Veel."
+        ],
+        "answerIndex": 0
+      },
+      "dictation": {
+        "audioText": "Toch even koffie?",
+        "hint": "Coffee anyway?",
+        "translation": "Coffee anyway?"
+      },
+      "minimalPairs": []
+    }
+  },
+  "67": {
+    "reading": {
+      "title": "Een gunst",
+      "text": "Kun je even helpen? Ik moet deze tafel tillen. Doe maar, ik houd hem vast. Wacht even, ik ben er zo.",
+      "vocab": [
+        {
+          "nl": "kun",
+          "en": "can",
+          "ar": "can",
+          "article": null
+        },
+        {
+          "nl": "je",
+          "en": "you",
+          "ar": "you",
+          "article": null
+        },
+        {
+          "nl": "even",
+          "en": "a moment",
+          "ar": "a moment",
+          "article": null
+        },
+        {
+          "nl": "helpen",
+          "en": "help",
+          "ar": "help",
+          "article": null
+        },
+        {
+          "nl": "moet",
+          "en": "must",
+          "ar": "must",
+          "article": null
+        },
+        {
+          "nl": "deze",
+          "en": "this",
+          "ar": "this",
+          "article": null
+        },
+        {
+          "nl": "tafel",
+          "en": "table",
+          "ar": "table",
+          "article": "de"
+        },
+        {
+          "nl": "tillen",
+          "en": "lift",
+          "ar": "lift",
+          "article": null
+        },
+        {
+          "nl": "doe",
+          "en": "do",
+          "ar": "do",
+          "article": null
+        },
+        {
+          "nl": "maar",
+          "en": "just",
+          "ar": "just",
+          "article": null
+        },
+        {
+          "nl": "houd",
+          "en": "hold",
+          "ar": "hold",
+          "article": null
+        },
+        {
+          "nl": "vast",
+          "en": "firm",
+          "ar": "firm",
+          "article": null
+        },
+        {
+          "nl": "wacht",
+          "en": "wait",
+          "ar": "wait",
+          "article": null
+        },
+        {
+          "nl": "ben",
+          "en": "am",
+          "ar": "am",
+          "article": null
+        },
+        {
+          "nl": "er",
+          "en": "there",
+          "ar": "there",
+          "article": null
+        },
+        {
+          "nl": "zo",
+          "en": "soon",
+          "ar": "soon",
+          "article": null
+        }
+      ],
+      "gistQuestion": {
+        "question": "Wat moet hij doen?",
+        "answer": "Ik moet deze tafel tillen."
+      },
+      "checks": [
+        {
+          "before": "Kun je",
+          "after": "helpen?",
+          "options": [
+            "even",
+            "altijd",
+            "nooit"
+          ],
+          "answer": "even"
+        }
+      ]
+    },
+    "listening": {
+      "title": "Helpen",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Kun je even helpen?",
+          "translation": "Can you help for a moment?"
+        },
+        {
+          "speaker": "B",
+          "text": "Ja, wat moet ik doen?",
+          "translation": "Yes, what should I do?"
+        },
+        {
+          "speaker": "A",
+          "text": "Til deze tafel even.",
+          "translation": "Lift this table for a moment."
+        },
+        {
+          "speaker": "B",
+          "text": "Oké, ik houd hem vast.",
+          "translation": "Okay, I hold it."
+        }
+      ],
+      "gistQuestion": {
+        "question": "Wat moet hij doen?",
+        "options": [
+          "De tafel tillen.",
+          "De stoel dragen.",
+          "De deur openen."
+        ],
+        "answerIndex": 0
+      },
+      "dictation": {
+        "audioText": "Kun je even helpen?",
+        "hint": "What does he ask?",
+        "translation": "Can you help for a moment?"
+      },
+      "minimalPairs": []
+    }
+  },
+  "68": {
+    "reading": {
+      "title": "Wel en toch",
+      "text": "Het is toch wel gezellig vandaag. Ik heb wel tijd voor koffie, maar niet voor een lang gesprek. Kom toch even binnen.",
+      "vocab": [
+        {
+          "nl": "het",
+          "en": "it",
+          "ar": "it",
+          "article": "het"
+        },
+        {
+          "nl": "is",
+          "en": "is",
+          "ar": "is",
+          "article": null
+        },
+        {
+          "nl": "toch",
+          "en": "after all",
+          "ar": "after all",
+          "article": null
+        },
+        {
+          "nl": "wel",
+          "en": "indeed",
+          "ar": "indeed",
+          "article": null
+        },
+        {
+          "nl": "druk",
+          "en": "busy",
+          "ar": "busy",
+          "article": null
+        },
+        {
+          "nl": "vandaag",
+          "en": "today",
+          "ar": "today",
+          "article": null
+        },
+        {
+          "nl": "heb",
+          "en": "have",
+          "ar": "have",
+          "article": null
+        },
+        {
+          "nl": "tijd",
+          "en": "time",
+          "ar": "time",
+          "article": "de"
+        },
+        {
+          "nl": "voor",
+          "en": "for",
+          "ar": "for",
+          "article": null
+        },
+        {
+          "nl": "koffie",
+          "en": "coffee",
+          "ar": "coffee",
+          "article": "de"
+        },
+        {
+          "nl": "maar",
+          "en": "but",
+          "ar": "but",
+          "article": null
+        },
+        {
+          "nl": "niet",
+          "en": "not",
+          "ar": "not",
+          "article": null
+        },
+        {
+          "nl": "lang",
+          "en": "long",
+          "ar": "long",
+          "article": null
+        },
+        {
+          "nl": "gesprek",
+          "en": "conversation",
+          "ar": "conversation",
+          "article": "het"
+        },
+        {
+          "nl": "kom",
+          "en": "come",
+          "ar": "come",
+          "article": null
+        },
+        {
+          "nl": "binnen",
+          "en": "in",
+          "ar": "in",
+          "article": null
+        }
+      ],
+      "gistQuestion": {
+        "question": "Is het gezellig?",
+        "answer": "Het is toch wel gezellig vandaag."
+      },
+      "checks": [
+        {
+          "before": "Ik heb wel tijd voor",
+          "after": ", maar niet voor een lang gesprek.",
+          "options": [
+            "koffie",
+            "thee",
+            "water"
+          ],
+          "answer": "koffie"
+        }
+      ]
+    },
+    "listening": {
+      "title": "Druk",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Kom je binnen?",
+          "translation": "Are you coming in?"
+        },
+        {
+          "speaker": "B",
+          "text": "Ja, maar ik heb weinig tijd.",
+          "translation": "Yes, but I have little time."
+        },
+        {
+          "speaker": "A",
+          "text": "Toch even koffie?",
+          "translation": "Coffee anyway?"
+        },
+        {
+          "speaker": "B",
+          "text": "Oké, maar kort.",
+          "translation": "Okay, but short."
+        }
+      ],
+      "gistQuestion": {
+        "question": "Heeft hij veel tijd?",
+        "options": [
+          "Nee.",
+          "Ja.",
+          "Veel."
+        ],
+        "answerIndex": 0
+      },
+      "dictation": {
+        "audioText": "Ja, maar ik heb weinig tijd.",
+        "hint": "Does he have much time?",
+        "translation": "Yes, but I have little time."
+      },
+      "minimalPairs": []
+    }
+  },
+  "69": {
+    "reading": {
+      "title": "Helpen",
+      "text": "Kun je even helpen? Ik moet deze stoel tillen. Doe maar, ik houd hem vast. Wacht even, ik ben er zo.",
+      "vocab": [
+        {
+          "nl": "kun",
+          "en": "can",
+          "ar": "can",
+          "article": null
+        },
+        {
+          "nl": "je",
+          "en": "you",
+          "ar": "you",
+          "article": null
+        },
+        {
+          "nl": "even",
+          "en": "a moment",
+          "ar": "a moment",
+          "article": null
+        },
+        {
+          "nl": "helpen",
+          "en": "help",
+          "ar": "help",
+          "article": null
+        },
+        {
+          "nl": "moet",
+          "en": "must",
+          "ar": "must",
+          "article": null
+        },
+        {
+          "nl": "deze",
+          "en": "this",
+          "ar": "this",
+          "article": null
+        },
+        {
+          "nl": "stoel",
+          "en": "chair",
+          "ar": "chair",
+          "article": "de"
+        },
+        {
+          "nl": "tillen",
+          "en": "lift",
+          "ar": "lift",
+          "article": null
+        },
+        {
+          "nl": "doe",
+          "en": "do",
+          "ar": "do",
+          "article": null
+        },
+        {
+          "nl": "maar",
+          "en": "just",
+          "ar": "just",
+          "article": null
+        },
+        {
+          "nl": "houd",
+          "en": "hold",
+          "ar": "hold",
+          "article": null
+        },
+        {
+          "nl": "vast",
+          "en": "firm",
+          "ar": "firm",
+          "article": null
+        },
+        {
+          "nl": "wacht",
+          "en": "wait",
+          "ar": "wait",
+          "article": null
+        },
+        {
+          "nl": "ben",
+          "en": "am",
+          "ar": "am",
+          "article": null
+        },
+        {
+          "nl": "er",
+          "en": "there",
+          "ar": "there",
+          "article": null
+        },
+        {
+          "nl": "zo",
+          "en": "soon",
+          "ar": "soon",
+          "article": null
+        }
+      ],
+      "gistQuestion": {
+        "question": "Wat moet hij doen?",
+        "answer": "Ik moet deze stoel tillen."
+      },
+      "checks": [
+        {
+          "before": "Kun je",
+          "after": "helpen?",
+          "options": [
+            "even",
+            "altijd",
+            "nooit"
+          ],
+          "answer": "even"
+        }
+      ]
+    },
+    "listening": {
+      "title": "Helpen",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Kun je even helpen?",
+          "translation": "Can you help for a moment?"
+        },
+        {
+          "speaker": "B",
+          "text": "Ja, wat moet ik doen?",
+          "translation": "Yes, what should I do?"
+        },
+        {
+          "speaker": "A",
+          "text": "Til deze stoel even.",
+          "translation": "Lift this chair for a moment."
+        },
+        {
+          "speaker": "B",
+          "text": "Oké, ik houd hem vast.",
+          "translation": "Okay, I hold it."
+        }
+      ],
+      "gistQuestion": {
+        "question": "Wat moet hij doen?",
+        "options": [
+          "De stoel tillen.",
+          "De tafel dragen.",
+          "De deur openen."
+        ],
+        "answerIndex": 0
+      },
+      "dictation": {
+        "audioText": "Kun je even helpen?",
+        "hint": "What does he ask?",
+        "translation": "Can you help for a moment?"
+      },
+      "minimalPairs": []
+    }
+  },
+  "70": {
+    "reading": {
+      "title": "Partikels",
+      "text": "Kom maar binnen. Het is toch gezellig. Eigenlijk heb ik geen tijd, maar ik blijf even. Hoor, het is goed.",
+      "vocab": [
+        {
+          "nl": "kom",
+          "en": "come",
+          "ar": "come",
+          "article": null
+        },
+        {
+          "nl": "maar",
+          "en": "just",
+          "ar": "just",
+          "article": null
+        },
+        {
+          "nl": "binnen",
+          "en": "in",
+          "ar": "in",
+          "article": null
+        },
+        {
+          "nl": "het",
+          "en": "it",
+          "ar": "it",
+          "article": "het"
+        },
+        {
+          "nl": "is",
+          "en": "is",
+          "ar": "is",
+          "article": null
+        },
+        {
+          "nl": "toch",
+          "en": "after all",
+          "ar": "after all",
+          "article": null
+        },
+        {
+          "nl": "gezellig",
+          "en": "cosy",
+          "ar": "cosy",
+          "article": null
+        },
+        {
+          "nl": "eigenlijk",
+          "en": "actually",
+          "ar": "actually",
+          "article": null
+        },
+        {
+          "nl": "heb",
+          "en": "have",
+          "ar": "have",
+          "article": null
+        },
+        {
+          "nl": "geen",
+          "en": "no",
+          "ar": "no",
+          "article": null
+        },
+        {
+          "nl": "tijd",
+          "en": "time",
+          "ar": "time",
+          "article": "de"
+        },
+        {
+          "nl": "blijf",
+          "en": "stay",
+          "ar": "stay",
+          "article": null
+        },
+        {
+          "nl": "even",
+          "en": "a moment",
+          "ar": "a moment",
+          "article": null
+        },
+        {
+          "nl": "hoor",
+          "en": "you know",
+          "ar": "you know",
+          "article": null
+        },
+        {
+          "nl": "goed",
+          "en": "good",
+          "ar": "good",
+          "article": null
+        }
+      ],
+      "gistQuestion": {
+        "question": "Blijft hij?",
+        "answer": "Ik blijf even."
+      },
+      "checks": [
+        {
+          "before": "Kom",
+          "after": "binnen.",
+          "options": [
+            "maar",
+            "altijd",
+            "nooit"
+          ],
+          "answer": "maar"
+        }
+      ]
+    },
+    "listening": {
+      "title": "Partikels",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Kom je binnen?",
+          "translation": "Are you coming in?"
+        },
+        {
+          "speaker": "B",
+          "text": "Ja, maar ik blijf even.",
+          "translation": "Yes, but I stay for a moment."
+        },
+        {
+          "speaker": "A",
+          "text": "Toch koffie?",
+          "translation": "Coffee anyway?"
+        },
+        {
+          "speaker": "B",
+          "text": "Graag, hoor.",
+          "translation": "Yes please."
+        }
+      ],
+      "gistQuestion": {
+        "question": "Blijft hij lang?",
+        "options": [
+          "Nee, even.",
+          "Ja, lang.",
+          "Heel lang."
+        ],
+        "answerIndex": 0
+      },
+      "dictation": {
+        "audioText": "Ja, maar ik blijf even.",
+        "hint": "Does he stay long?",
+        "translation": "Yes, but I stay for a moment."
+      },
+      "minimalPairs": []
+    }
+  },
+  "71": {
+    "reading": {
+      "title": "Bovendien",
+      "text": "Het plan is goed. Bovendien is het goedkoop. Desondanks ga ik niet, want ik ben moe.",
+      "vocab": [
+        {
+          "nl": "plan",
+          "en": "plan",
+          "ar": "plan",
+          "article": "het"
+        },
+        {
+          "nl": "is",
+          "en": "is",
+          "ar": "is",
+          "article": null
+        },
+        {
+          "nl": "goed",
+          "en": "good",
+          "ar": "good",
+          "article": null
+        },
+        {
+          "nl": "bovendien",
+          "en": "moreover",
+          "ar": "moreover",
+          "article": null
+        },
+        {
+          "nl": "goedkoop",
+          "en": "cheap",
+          "ar": "cheap",
+          "article": null
+        },
+        {
+          "nl": "desondanks",
+          "en": "nevertheless",
+          "ar": "nevertheless",
+          "article": null
+        },
+        {
+          "nl": "ga",
+          "en": "go",
+          "ar": "go",
+          "article": null
+        },
+        {
+          "nl": "niet",
+          "en": "not",
+          "ar": "not",
+          "article": null
+        },
+        {
+          "nl": "want",
+          "en": "because",
+          "ar": "because",
+          "article": null
+        },
+        {
+          "nl": "ben",
+          "en": "am",
+          "ar": "am",
+          "article": null
+        },
+        {
+          "nl": "moe",
+          "en": "tired",
+          "ar": "tired",
+          "article": null
+        }
+      ],
+      "gistQuestion": {
+        "question": "Gaat hij?",
+        "answer": "Desondanks ga ik niet, want ik ben moe."
+      },
+      "checks": [
+        {
+          "before": "Bovendien is het",
+          "after": ".",
+          "options": [
+            "goedkoop",
+            "duur",
+            "slecht"
+          ],
+          "answer": "goedkoop"
+        }
+      ]
+    },
+    "listening": {
+      "title": "Connectors",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Ga je mee?",
+          "translation": "Are you coming along?"
+        },
+        {
+          "speaker": "B",
+          "text": "Nee, ik ben moe.",
+          "translation": "No, I am tired."
+        },
+        {
+          "speaker": "A",
+          "text": "Maar het is goedkoop.",
+          "translation": "But it is cheap."
+        },
+        {
+          "speaker": "B",
+          "text": "Desondanks niet.",
+          "translation": "Nevertheless no."
+        }
+      ],
+      "gistQuestion": {
+        "question": "Gaat hij mee?",
+        "options": [
+          "Nee.",
+          "Ja.",
+          "Misschien."
+        ],
+        "answerIndex": 0
+      },
+      "dictation": {
+        "audioText": "Desondanks niet.",
+        "hint": "Does he go?",
+        "translation": "Nevertheless no."
+      },
+      "minimalPairs": []
+    }
+  },
+  "72": {
+    "reading": {
+      "title": "Had moeten",
+      "text": "Ik had gisteren moeten werken, maar ik was ziek. Ik had de baas moeten bellen. Volgende keer bel ik wel.",
+      "vocab": [
+        {
+          "nl": "had",
+          "en": "had",
+          "ar": "had",
+          "article": null
+        },
+        {
+          "nl": "gisteren",
+          "en": "yesterday",
+          "ar": "yesterday",
+          "article": null
+        },
+        {
+          "nl": "moeten",
+          "en": "must",
+          "ar": "must",
+          "article": null
+        },
+        {
+          "nl": "werken",
+          "en": "work",
+          "ar": "work",
+          "article": null
+        },
+        {
+          "nl": "maar",
+          "en": "but",
+          "ar": "but",
+          "article": null
+        },
+        {
+          "nl": "was",
+          "en": "was",
+          "ar": "was",
+          "article": null
+        },
+        {
+          "nl": "ziek",
+          "en": "sick",
+          "ar": "sick",
+          "article": null
+        },
+        {
+          "nl": "baas",
+          "en": "boss",
+          "ar": "boss",
+          "article": "de"
+        },
+        {
+          "nl": "bellen",
+          "en": "call",
+          "ar": "call",
+          "article": null
+        },
+        {
+          "nl": "volgende",
+          "en": "next",
+          "ar": "next",
+          "article": null
+        },
+        {
+          "nl": "keer",
+          "en": "time",
+          "ar": "time",
+          "article": "de"
+        },
+        {
+          "nl": "doe",
+          "en": "do",
+          "ar": "do",
+          "article": null
+        },
+        {
+          "nl": "dat",
+          "en": "that",
+          "ar": "that",
+          "article": null
+        },
+        {
+          "nl": "wel",
+          "en": "indeed",
+          "ar": "indeed",
+          "article": null
+        }
+      ],
+      "gistQuestion": {
+        "question": "Wat had hij moeten doen?",
+        "answer": "Ik had gisteren moeten werken, maar ik was ziek."
+      },
+      "checks": [
+        {
+          "before": "Ik had de baas moeten",
+          "after": ".",
+          "options": [
+            "bellen",
+            "zien",
+            "helpen"
+          ],
+          "answer": "bellen"
+        }
+      ]
+    },
+    "listening": {
+      "title": "Had moeten",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Waarom ben je niet geweest?",
+          "translation": "Why were you not there?"
+        },
+        {
+          "speaker": "B",
+          "text": "Ik was ziek.",
+          "translation": "I was sick."
+        },
+        {
+          "speaker": "A",
+          "text": "Had je moeten werken?",
+          "translation": "Did you have to work?"
+        },
+        {
+          "speaker": "B",
+          "text": "Ja, maar ik kon niet.",
+          "translation": "Yes, but I could not."
+        }
+      ],
+      "gistQuestion": {
+        "question": "Waarom was hij er niet?",
+        "options": [
+          "Hij was ziek.",
+          "Hij was moe.",
+          "Hij was laat."
+        ],
+        "answerIndex": 0
+      },
+      "dictation": {
+        "audioText": "Ik was ziek.",
+        "hint": "Why not there?",
+        "translation": "I was sick."
+      },
+      "minimalPairs": []
+    }
+  },
+  "73": {
+    "reading": {
+      "title": "Voorwaarden",
+      "text": "Tenzij je ziek bent, kom je morgen. Hoewel het regent, ga ik wandelen. Ondanks de kou ga ik naar buiten.",
+      "vocab": [
+        {
+          "nl": "tenzij",
+          "en": "unless",
+          "ar": "unless",
+          "article": null
+        },
+        {
+          "nl": "je",
+          "en": "you",
+          "ar": "you",
+          "article": null
+        },
+        {
+          "nl": "ziek",
+          "en": "sick",
+          "ar": "sick",
+          "article": null
+        },
+        {
+          "nl": "bent",
+          "en": "are",
+          "ar": "are",
+          "article": null
+        },
+        {
+          "nl": "kom",
+          "en": "come",
+          "ar": "come",
+          "article": null
+        },
+        {
+          "nl": "morgen",
+          "en": "tomorrow",
+          "ar": "tomorrow",
+          "article": null
+        },
+        {
+          "nl": "hoewel",
+          "en": "although",
+          "ar": "although",
+          "article": null
+        },
+        {
+          "nl": "het",
+          "en": "it",
+          "ar": "it",
+          "article": "het"
+        },
+        {
+          "nl": "regent",
+          "en": "rains",
+          "ar": "rains",
+          "article": null
+        },
+        {
+          "nl": "ga",
+          "en": "go",
+          "ar": "go",
+          "article": null
+        },
+        {
+          "nl": "ik",
+          "en": "I",
+          "ar": "I",
+          "article": null
+        },
+        {
+          "nl": "wandelen",
+          "en": "walk",
+          "ar": "walk",
+          "article": null
+        },
+        {
+          "nl": "ondanks",
+          "en": "despite",
+          "ar": "despite",
+          "article": null
+        },
+        {
+          "nl": "de",
+          "en": "the",
+          "ar": "the",
+          "article": null
+        },
+        {
+          "nl": "kou",
+          "en": "cold",
+          "ar": "cold",
+          "article": "de"
+        },
+        {
+          "nl": "naar",
+          "en": "to",
+          "ar": "to",
+          "article": null
+        },
+        {
+          "nl": "buiten",
+          "en": "outside",
+          "ar": "outside",
+          "article": null
+        }
+      ],
+      "gistQuestion": {
+        "question": "Wanneer komt hij niet?",
+        "answer": "Tenzij je ziek bent, kom je morgen."
+      },
+      "checks": [
+        {
+          "before": "Hoewel het",
+          "after": ", ga ik wandelen.",
+          "options": [
+            "regent",
+            "sneeuwt",
+            "waait"
+          ],
+          "answer": "regent"
+        }
+      ]
+    },
+    "listening": {
+      "title": "Voorwaarden",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Kom je morgen?",
+          "translation": "Are you coming tomorrow?"
+        },
+        {
+          "speaker": "B",
+          "text": "Tenzij ik ziek ben.",
+          "translation": "Unless I am sick."
+        },
+        {
+          "speaker": "A",
+          "text": "En ondanks de regen?",
+          "translation": "And despite the rain?"
+        },
+        {
+          "speaker": "B",
+          "text": "Dan ga ik toch.",
+          "translation": "Then I go anyway."
+        }
+      ],
+      "gistQuestion": {
+        "question": "Wanneer komt hij niet?",
+        "options": [
+          "Als hij ziek is.",
+          "Als het regent.",
+          "Als hij moe is."
+        ],
+        "answerIndex": 0
+      },
+      "dictation": {
+        "audioText": "Tenzij ik ziek ben.",
+        "hint": "When not?",
+        "translation": "Unless I am sick."
+      },
+      "minimalPairs": []
+    }
+  },
+  "74": {
+    "reading": {
+      "title": "Formeel",
+      "text": "Beste meneer De Vries, ik schrijf u omdat ik een vraag heb. Kunt u mij helpen? Met vriendelijke groet, Sam.",
+      "vocab": [
+        {
+          "nl": "beste",
+          "en": "dear",
+          "ar": "dear",
+          "article": null
+        },
+        {
+          "nl": "meneer",
+          "en": "mister",
+          "ar": "mister",
+          "article": "de"
+        },
+        {
+          "nl": "schrijf",
+          "en": "write",
+          "ar": "write",
+          "article": null
+        },
+        {
+          "nl": "u",
+          "en": "you (formal)",
+          "ar": "you (formal)",
+          "article": null
+        },
+        {
+          "nl": "omdat",
+          "en": "because",
+          "ar": "because",
+          "article": null
+        },
+        {
+          "nl": "ik",
+          "en": "I",
+          "ar": "I",
+          "article": null
+        },
+        {
+          "nl": "vraag",
+          "en": "question",
+          "ar": "question",
+          "article": "de"
+        },
+        {
+          "nl": "heb",
+          "en": "have",
+          "ar": "have",
+          "article": null
+        },
+        {
+          "nl": "kunt",
+          "en": "can",
+          "ar": "can",
+          "article": null
+        },
+        {
+          "nl": "mij",
+          "en": "me",
+          "ar": "me",
+          "article": null
+        },
+        {
+          "nl": "helpen",
+          "en": "help",
+          "ar": "help",
+          "article": null
+        },
+        {
+          "nl": "met",
+          "en": "with",
+          "ar": "with",
+          "article": null
+        },
+        {
+          "nl": "vriendelijke",
+          "en": "kind",
+          "ar": "kind",
+          "article": null
+        },
+        {
+          "nl": "groet",
+          "en": "greeting",
+          "ar": "greeting",
+          "article": "de"
+        }
+      ],
+      "gistQuestion": {
+        "question": "Waarom schrijft hij?",
+        "answer": "Ik schrijf u omdat ik een vraag heb."
+      },
+      "checks": [
+        {
+          "before": "Kunt",
+          "after": "mij helpen?",
+          "options": [
+            "u",
+            "je",
+            "jij"
+          ],
+          "answer": "u"
+        }
+      ]
+    },
+    "listening": {
+      "title": "Formeel",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Kan ik u helpen?",
+          "translation": "Can I help you?"
+        },
+        {
+          "speaker": "B",
+          "text": "Ja, ik heb een vraag.",
+          "translation": "Yes, I have a question."
+        },
+        {
+          "speaker": "A",
+          "text": "Wat is uw vraag?",
+          "translation": "What is your question?"
+        },
+        {
+          "speaker": "B",
+          "text": "Kunt u mij helpen?",
+          "translation": "Can you help me?"
+        }
+      ],
+      "gistQuestion": {
+        "question": "Wat wil hij?",
+        "options": [
+          "Hulp.",
+          "Geld.",
+          "Eten."
+        ],
+        "answerIndex": 0
+      },
+      "dictation": {
+        "audioText": "Kunt u mij helpen?",
+        "hint": "What does he ask?",
+        "translation": "Can you help me?"
+      },
+      "minimalPairs": []
+    }
+  },
+  "75": {
+    "reading": {
+      "title": "Herhaling",
+      "text": "Ik had gisteren moeten werken, maar ik was ziek. Tenzij je ziek bent, kom je morgen. Kunt u mij helpen?",
+      "vocab": [
+        {
+          "nl": "had",
+          "en": "had",
+          "ar": "had",
+          "article": null
+        },
+        {
+          "nl": "gisteren",
+          "en": "yesterday",
+          "ar": "yesterday",
+          "article": null
+        },
+        {
+          "nl": "moeten",
+          "en": "must",
+          "ar": "must",
+          "article": null
+        },
+        {
+          "nl": "werken",
+          "en": "work",
+          "ar": "work",
+          "article": null
+        },
+        {
+          "nl": "maar",
+          "en": "but",
+          "ar": "but",
+          "article": null
+        },
+        {
+          "nl": "was",
+          "en": "was",
+          "ar": "was",
+          "article": null
+        },
+        {
+          "nl": "ziek",
+          "en": "sick",
+          "ar": "sick",
+          "article": null
+        },
+        {
+          "nl": "tenzij",
+          "en": "unless",
+          "ar": "unless",
+          "article": null
+        },
+        {
+          "nl": "je",
+          "en": "you",
+          "ar": "you",
+          "article": null
+        },
+        {
+          "nl": "bent",
+          "en": "are",
+          "ar": "are",
+          "article": null
+        },
+        {
+          "nl": "kom",
+          "en": "come",
+          "ar": "come",
+          "article": null
+        },
+        {
+          "nl": "morgen",
+          "en": "tomorrow",
+          "ar": "tomorrow",
+          "article": null
+        },
+        {
+          "nl": "kunt",
+          "en": "can",
+          "ar": "can",
+          "article": null
+        },
+        {
+          "nl": "u",
+          "en": "you (formal)",
+          "ar": "you (formal)",
+          "article": null
+        },
+        {
+          "nl": "mij",
+          "en": "me",
+          "ar": "me",
+          "article": null
+        },
+        {
+          "nl": "helpen",
+          "en": "help",
+          "ar": "help",
+          "article": null
+        }
+      ],
+      "gistQuestion": {
+        "question": "Wanneer komt hij niet?",
+        "answer": "Tenzij je ziek bent, kom je morgen."
+      },
+      "checks": [
+        {
+          "before": "Ik had gisteren moeten",
+          "after": ".",
+          "options": [
+            "werken",
+            "slapen",
+            "eten"
+          ],
+          "answer": "werken"
+        }
+      ]
+    },
+    "listening": {
+      "title": "Herhaling",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Kom je morgen?",
+          "translation": "Are you coming tomorrow?"
+        },
+        {
+          "speaker": "B",
+          "text": "Tenzij ik ziek ben.",
+          "translation": "Unless I am sick."
+        },
+        {
+          "speaker": "A",
+          "text": "Kun je helpen?",
+          "translation": "Can you help?"
+        },
+        {
+          "speaker": "B",
+          "text": "Ja, natuurlijk.",
+          "translation": "Yes, of course."
+        }
+      ],
+      "gistQuestion": {
+        "question": "Wanneer komt hij niet?",
+        "options": [
+          "Als hij ziek is.",
+          "Als hij moe is.",
+          "Als hij laat is."
+        ],
+        "answerIndex": 0
+      },
+      "dictation": {
+        "audioText": "Tenzij ik ziek ben.",
+        "hint": "When not?",
+        "translation": "Unless I am sick."
+      },
+      "minimalPairs": []
+    }
+  },
+  "76": {
+    "reading": {
+      "title": "Chat",
+      "text": "'t Is klaar. Ik heb 't gedaan. Kom 's hier. D'r is geen tijd. Ie is ziek. We gaan nu.",
+      "vocab": [
+        {
+          "nl": "'t",
+          "en": "it",
+          "ar": "it",
+          "article": null
+        },
+        {
+          "nl": "is",
+          "en": "is",
+          "ar": "is",
+          "article": null
+        },
+        {
+          "nl": "klaar",
+          "en": "ready",
+          "ar": "ready",
+          "article": null
+        },
+        {
+          "nl": "heb",
+          "en": "have",
+          "ar": "have",
+          "article": null
+        },
+        {
+          "nl": "gedaan",
+          "en": "done",
+          "ar": "done",
+          "article": null
+        },
+        {
+          "nl": "kom",
+          "en": "come",
+          "ar": "come",
+          "article": null
+        },
+        {
+          "nl": "'s",
+          "en": "once",
+          "ar": "once",
+          "article": null
+        },
+        {
+          "nl": "hier",
+          "en": "here",
+          "ar": "here",
+          "article": null
+        },
+        {
+          "nl": "d'r",
+          "en": "there",
+          "ar": "there",
+          "article": null
+        },
+        {
+          "nl": "geen",
+          "en": "no",
+          "ar": "no",
+          "article": null
+        },
+        {
+          "nl": "tijd",
+          "en": "time",
+          "ar": "time",
+          "article": "de"
+        },
+        {
+          "nl": "ie",
+          "en": "he",
+          "ar": "he",
+          "article": null
+        },
+        {
+          "nl": "ziek",
+          "en": "sick",
+          "ar": "sick",
+          "article": null
+        }
+      ],
+      "gistQuestion": {
+        "question": "Is het klaar?",
+        "answer": "'t Is klaar."
+      },
+      "checks": [
+        {
+          "before": "Ik heb",
+          "after": "gedaan.",
+          "options": [
+            "'t",
+            "het",
+            "dit"
+          ],
+          "answer": "'t"
+        }
+      ]
+    },
+    "listening": {
+      "title": "Chat",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Heb je het gedaan?",
+          "translation": "Did you do it?"
+        },
+        {
+          "speaker": "B",
+          "text": "'t Is klaar.",
+          "translation": "It is done."
+        },
+        {
+          "speaker": "A",
+          "text": "Kom 's hier.",
+          "translation": "Come here for a moment."
+        },
+        {
+          "speaker": "B",
+          "text": "Ik kom.",
+          "translation": "I am coming."
+        }
+      ],
+      "gistQuestion": {
+        "question": "Is het klaar?",
+        "options": [
+          "Ja.",
+          "Nee.",
+          "Bijna."
+        ],
+        "answerIndex": 0
+      },
+      "dictation": {
+        "audioText": "'t Is klaar.",
+        "hint": "Is it done?",
+        "translation": "It is done."
+      },
+      "minimalPairs": []
+    }
+  },
+  "77": {
+    "reading": {
+      "title": "Snel spreken",
+      "text": "Hé, heb jij 't al gehoord? M'n vriend is ziek. D'r is geen tijd. Kom 's langs. Echt.",
+      "vocab": [
+        {
+          "nl": "hé",
+          "en": "hey",
+          "ar": "hey",
+          "article": null
+        },
+        {
+          "nl": "heb",
+          "en": "have",
+          "ar": "have",
+          "article": null
+        },
+        {
+          "nl": "jij",
+          "en": "you",
+          "ar": "you",
+          "article": null
+        },
+        {
+          "nl": "'t",
+          "en": "it",
+          "ar": "it",
+          "article": null
+        },
+        {
+          "nl": "al",
+          "en": "already",
+          "ar": "already",
+          "article": null
+        },
+        {
+          "nl": "gehoord",
+          "en": "heard",
+          "ar": "heard",
+          "article": null
+        },
+        {
+          "nl": "m'n",
+          "en": "my",
+          "ar": "my",
+          "article": null
+        },
+        {
+          "nl": "vriend",
+          "en": "friend",
+          "ar": "friend",
+          "article": "de"
+        },
+        {
+          "nl": "is",
+          "en": "is",
+          "ar": "is",
+          "article": null
+        },
+        {
+          "nl": "ziek",
+          "en": "sick",
+          "ar": "sick",
+          "article": null
+        },
+        {
+          "nl": "d'r",
+          "en": "there",
+          "ar": "there",
+          "article": null
+        },
+        {
+          "nl": "geen",
+          "en": "no",
+          "ar": "no",
+          "article": null
+        },
+        {
+          "nl": "tijd",
+          "en": "time",
+          "ar": "time",
+          "article": "de"
+        },
+        {
+          "nl": "kom",
+          "en": "come",
+          "ar": "come",
+          "article": null
+        },
+        {
+          "nl": "'s",
+          "en": "once",
+          "ar": "once",
+          "article": null
+        },
+        {
+          "nl": "langs",
+          "en": "by",
+          "ar": "by",
+          "article": null
+        }
+      ],
+      "gistQuestion": {
+        "question": "Wie is ziek?",
+        "answer": "M'n vriend is ziek."
+      },
+      "checks": [
+        {
+          "before": "Hé, heb jij",
+          "after": "al gehoord?",
+          "options": [
+            "'t",
+            "het",
+            "dit"
+          ],
+          "answer": "'t"
+        }
+      ]
+    },
+    "listening": {
+      "title": "Snel spreken",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Heb je het gehoord?",
+          "translation": "Did you hear it?"
+        },
+        {
+          "speaker": "B",
+          "text": "Nee, wat?",
+          "translation": "No, what?"
+        },
+        {
+          "speaker": "A",
+          "text": "Mijn vriend is ziek.",
+          "translation": "My friend is sick."
+        },
+        {
+          "speaker": "B",
+          "text": "Echt? Wat erg.",
+          "translation": "Really? How bad."
+        }
+      ],
+      "gistQuestion": {
+        "question": "Wie is ziek?",
+        "options": [
+          "Zijn vriend.",
+          "Zijn moeder.",
+          "Zijn baas."
+        ],
+        "answerIndex": 0
+      },
+      "dictation": {
+        "audioText": "Mijn vriend is ziek.",
+        "hint": "Who is sick?",
+        "translation": "My friend is sick."
+      },
+      "minimalPairs": []
+    }
+  },
+  "78": {
+    "reading": {
+      "title": "In het café",
+      "text": "Zeg maar wat je wilt. Doe effe rustig. Ik ben er zo. Neem maar een stoel. Dank je.",
+      "vocab": [
+        {
+          "nl": "zeg",
+          "en": "say",
+          "ar": "say",
+          "article": null
+        },
+        {
+          "nl": "maar",
+          "en": "just",
+          "ar": "just",
+          "article": null
+        },
+        {
+          "nl": "wat",
+          "en": "what",
+          "ar": "what",
+          "article": null
+        },
+        {
+          "nl": "je",
+          "en": "you",
+          "ar": "you",
+          "article": null
+        },
+        {
+          "nl": "wilt",
+          "en": "want",
+          "ar": "want",
+          "article": null
+        },
+        {
+          "nl": "doe",
+          "en": "do",
+          "ar": "do",
+          "article": null
+        },
+        {
+          "nl": "effe",
+          "en": "a moment",
+          "ar": "a moment",
+          "article": null
+        },
+        {
+          "nl": "rustig",
+          "en": "calm",
+          "ar": "calm",
+          "article": null
+        },
+        {
+          "nl": "ben",
+          "en": "am",
+          "ar": "am",
+          "article": null
+        },
+        {
+          "nl": "er",
+          "en": "there",
+          "ar": "there",
+          "article": null
+        },
+        {
+          "nl": "zo",
+          "en": "soon",
+          "ar": "soon",
+          "article": null
+        },
+        {
+          "nl": "neem",
+          "en": "take",
+          "ar": "take",
+          "article": null
+        },
+        {
+          "nl": "stoel",
+          "en": "chair",
+          "ar": "chair",
+          "article": "de"
+        }
+      ],
+      "gistQuestion": {
+        "question": "Wat moet hij doen?",
+        "answer": "Zeg maar wat je wilt."
+      },
+      "checks": [
+        {
+          "before": "Doe",
+          "after": "rustig.",
+          "options": [
+            "effe",
+            "altijd",
+            "nooit"
+          ],
+          "answer": "effe"
+        }
+      ]
+    },
+    "listening": {
+      "title": "In het café",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Wat wil je drinken?",
+          "translation": "What do you want to drink?"
+        },
+        {
+          "speaker": "B",
+          "text": "Een koffie, graag.",
+          "translation": "A coffee, please."
+        },
+        {
+          "speaker": "A",
+          "text": "Doe effe rustig.",
+          "translation": "Take it easy for a moment."
+        },
+        {
+          "speaker": "B",
+          "text": "Oké.",
+          "translation": "Okay."
+        }
+      ],
+      "gistQuestion": {
+        "question": "Wat wil hij drinken?",
+        "options": [
+          "Koffie.",
+          "Thee.",
+          "Water."
+        ],
+        "answerIndex": 0
+      },
+      "dictation": {
+        "audioText": "Een koffie, graag.",
+        "hint": "What does he want?",
+        "translation": "A coffee, please."
+      },
+      "minimalPairs": []
+    }
+  },
+  "79": {
+    "reading": {
+      "title": "Familie",
+      "text": "Mama zegt: Kom, we gaan eten. Papa zet de tafel. De kinderen spelen in de tuin. Het is gezellig.",
+      "vocab": [
+        {
+          "nl": "mama",
+          "en": "mum",
+          "ar": "mum",
+          "article": "de"
+        },
+        {
+          "nl": "zegt",
+          "en": "says",
+          "ar": "says",
+          "article": null
+        },
+        {
+          "nl": "kom",
+          "en": "come",
+          "ar": "come",
+          "article": null
+        },
+        {
+          "nl": "gaan",
+          "en": "go",
+          "ar": "go",
+          "article": null
+        },
+        {
+          "nl": "eten",
+          "en": "eat",
+          "ar": "eat",
+          "article": null
+        },
+        {
+          "nl": "papa",
+          "en": "dad",
+          "ar": "dad",
+          "article": "de"
+        },
+        {
+          "nl": "zet",
+          "en": "sets",
+          "ar": "sets",
+          "article": null
+        },
+        {
+          "nl": "tafel",
+          "en": "table",
+          "ar": "table",
+          "article": "de"
+        },
+        {
+          "nl": "kinderen",
+          "en": "children",
+          "ar": "children",
+          "article": "de"
+        },
+        {
+          "nl": "spelen",
+          "en": "play",
+          "ar": "play",
+          "article": null
+        },
+        {
+          "nl": "tuin",
+          "en": "garden",
+          "ar": "garden",
+          "article": "de"
+        },
+        {
+          "nl": "gezellig",
+          "en": "cosy",
+          "ar": "cosy",
+          "article": null
+        }
+      ],
+      "gistQuestion": {
+        "question": "Wat zegt mama?",
+        "answer": "Mama zegt: Kom, we gaan eten."
+      },
+      "checks": [
+        {
+          "before": "Papa zet de",
+          "after": ".",
+          "options": [
+            "tafel",
+            "stoel",
+            "bank"
+          ],
+          "answer": "tafel"
+        }
+      ]
+    },
+    "listening": {
+      "title": "Familie",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Kom, we gaan eten.",
+          "translation": "Come, we are going to eat."
+        },
+        {
+          "speaker": "B",
+          "text": "Ik kom.",
+          "translation": "I am coming."
+        },
+        {
+          "speaker": "A",
+          "text": "Zet de tafel maar.",
+          "translation": "Set the table."
+        },
+        {
+          "speaker": "B",
+          "text": "Oké.",
+          "translation": "Okay."
+        }
+      ],
+      "gistQuestion": {
+        "question": "Wat moet hij doen?",
+        "options": [
+          "De tafel zetten.",
+          "De deur openen.",
+          "De hond voeren."
+        ],
+        "answerIndex": 0
+      },
+      "dictation": {
+        "audioText": "Zet de tafel maar.",
+        "hint": "What should he do?",
+        "translation": "Set the table."
+      },
+      "minimalPairs": []
+    }
+  },
+  "80": {
+    "reading": {
+      "title": "Op school",
+      "text": "Ik zit in de brugklas. Ik heb veel huiswerk. Mijn leraar is streng, maar aardig. Ik leer elke dag.",
+      "vocab": [
+        {
+          "nl": "zit",
+          "en": "am in",
+          "ar": "am in",
+          "article": null
+        },
+        {
+          "nl": "brugklas",
+          "en": "first year of secondary school",
+          "ar": "first year of secondary school",
+          "article": "de"
+        },
+        {
+          "nl": "heb",
+          "en": "have",
+          "ar": "have",
+          "article": null
+        },
+        {
+          "nl": "veel",
+          "en": "much",
+          "ar": "much",
+          "article": null
+        },
+        {
+          "nl": "huiswerk",
+          "en": "homework",
+          "ar": "homework",
+          "article": "het"
+        },
+        {
+          "nl": "leraar",
+          "en": "teacher",
+          "ar": "teacher",
+          "article": "de"
+        },
+        {
+          "nl": "streng",
+          "en": "strict",
+          "ar": "strict",
+          "article": null
+        },
+        {
+          "nl": "maar",
+          "en": "but",
+          "ar": "but",
+          "article": null
+        },
+        {
+          "nl": "aardig",
+          "en": "nice",
+          "ar": "nice",
+          "article": null
+        },
+        {
+          "nl": "leer",
+          "en": "learn",
+          "ar": "learn",
+          "article": null
+        },
+        {
+          "nl": "elke",
+          "en": "every",
+          "ar": "every",
+          "article": null
+        },
+        {
+          "nl": "dag",
+          "en": "day",
+          "ar": "day",
+          "article": "de"
+        }
+      ],
+      "gistQuestion": {
+        "question": "In welke klas zit hij?",
+        "answer": "Ik zit in de brugklas."
+      },
+      "checks": [
+        {
+          "before": "Mijn leraar is",
+          "after": ", maar aardig.",
+          "options": [
+            "streng",
+            "lui",
+            "grappig"
+          ],
+          "answer": "streng"
+        }
+      ]
+    },
+    "listening": {
+      "title": "Op school",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Hoe is je leraar?",
+          "translation": "How is your teacher?"
+        },
+        {
+          "speaker": "B",
+          "text": "Streng, maar aardig.",
+          "translation": "Strict, but nice."
+        },
+        {
+          "speaker": "A",
+          "text": "Heb je veel huiswerk?",
+          "translation": "Do you have much homework?"
+        },
+        {
+          "speaker": "B",
+          "text": "Ja, elke dag.",
+          "translation": "Yes, every day."
+        }
+      ],
+      "gistQuestion": {
+        "question": "Heeft hij veel huiswerk?",
+        "options": [
+          "Ja.",
+          "Nee.",
+          "Weinig."
+        ],
+        "answerIndex": 0
+      },
+      "dictation": {
+        "audioText": "Ja, elke dag.",
+        "hint": "Does he have homework?",
+        "translation": "Yes, every day."
+      },
+      "minimalPairs": []
+    }
+  },
+  "81": {
+    "reading": {
+      "title": "Ouders",
+      "text": "Het is weer gezellig bij de schoolpoort. De moeders praten en de kinderen spelen. Iedereen is vriendelijk.",
+      "vocab": [
+        {
+          "nl": "het",
+          "en": "it",
+          "ar": "it",
+          "article": "het"
+        },
+        {
+          "nl": "is",
+          "en": "is",
+          "ar": "is",
+          "article": null
+        },
+        {
+          "nl": "weer",
+          "en": "again",
+          "ar": "again",
+          "article": null
+        },
+        {
+          "nl": "gezellig",
+          "en": "cosy",
+          "ar": "cosy",
+          "article": null
+        },
+        {
+          "nl": "bij",
+          "en": "at",
+          "ar": "at",
+          "article": null
+        },
+        {
+          "nl": "schoolpoort",
+          "en": "school gate",
+          "ar": "school gate",
+          "article": "de"
+        },
+        {
+          "nl": "moeders",
+          "en": "mothers",
+          "ar": "mothers",
+          "article": "de"
+        },
+        {
+          "nl": "praten",
+          "en": "talk",
+          "ar": "talk",
+          "article": null
+        },
+        {
+          "nl": "kinderen",
+          "en": "children",
+          "ar": "children",
+          "article": "de"
+        },
+        {
+          "nl": "spelen",
+          "en": "play",
+          "ar": "play",
+          "article": null
+        },
+        {
+          "nl": "iedereen",
+          "en": "everyone",
+          "ar": "everyone",
+          "article": null
+        },
+        {
+          "nl": "vriendelijk",
+          "en": "friendly",
+          "ar": "friendly",
+          "article": null
+        }
+      ],
+      "gistQuestion": {
+        "question": "Waar is het gezellig?",
+        "answer": "Het is weer gezellig bij de schoolpoort."
+      },
+      "checks": [
+        {
+          "before": "De moeders",
+          "after": "en de kinderen spelen.",
+          "options": [
+            "praten",
+            "werken",
+            "slapen"
+          ],
+          "answer": "praten"
+        }
+      ]
+    },
+    "listening": {
+      "title": "Bij de school",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Is het gezellig bij de school?",
+          "translation": "Is it nice at the school?"
+        },
+        {
+          "speaker": "B",
+          "text": "Ja, de moeders praten.",
+          "translation": "Yes, the mothers talk."
+        },
+        {
+          "speaker": "A",
+          "text": "En de kinderen?",
+          "translation": "And the children?"
+        },
+        {
+          "speaker": "B",
+          "text": "Die spelen.",
+          "translation": "They play."
+        }
+      ],
+      "gistQuestion": {
+        "question": "Wat doen de moeders?",
+        "options": [
+          "Ze praten.",
+          "Ze werken.",
+          "Ze slapen."
+        ],
+        "answerIndex": 0
+      },
+      "dictation": {
+        "audioText": "Ja, de moeders praten.",
+        "hint": "What do the mothers do?",
+        "translation": "Yes, the mothers talk."
+      },
+      "minimalPairs": []
+    }
+  },
+  "82": {
+    "reading": {
+      "title": "Een mening",
+      "text": "Ik vind dat iedereen een nieuwe taal zou moeten leren. Ten eerste opent het deuren. Bovendien word je er creatiever van. Daarom vind ik dat scholen meer talen moeten aanbieden.",
+      "vocab": [
+        {
+          "nl": "vind",
+          "en": "think / find",
+          "ar": "think / find",
+          "article": null
+        },
+        {
+          "nl": "dat",
+          "en": "that",
+          "ar": "that",
+          "article": null
+        },
+        {
+          "nl": "iedereen",
+          "en": "everyone",
+          "ar": "everyone",
+          "article": null
+        },
+        {
+          "nl": "nieuwe",
+          "en": "new",
+          "ar": "new",
+          "article": null
+        },
+        {
+          "nl": "taal",
+          "en": "language",
+          "ar": "language",
+          "article": "de"
+        },
+        {
+          "nl": "zou",
+          "en": "would",
+          "ar": "would",
+          "article": null
+        },
+        {
+          "nl": "moeten",
+          "en": "must",
+          "ar": "must",
+          "article": null
+        },
+        {
+          "nl": "leren",
+          "en": "learn",
+          "ar": "learn",
+          "article": null
+        },
+        {
+          "nl": "ten",
+          "en": "at",
+          "ar": "at",
+          "article": null
+        },
+        {
+          "nl": "eerste",
+          "en": "first",
+          "ar": "first",
+          "article": null
+        },
+        {
+          "nl": "opent",
+          "en": "opens",
+          "ar": "opens",
+          "article": null
+        },
+        {
+          "nl": "deuren",
+          "en": "doors",
+          "ar": "doors",
+          "article": "de"
+        },
+        {
+          "nl": "bovendien",
+          "en": "moreover",
+          "ar": "moreover",
+          "article": null
+        },
+        {
+          "nl": "word",
+          "en": "become",
+          "ar": "become",
+          "article": null
+        },
+        {
+          "nl": "je",
+          "en": "you",
+          "ar": "you",
+          "article": null
+        },
+        {
+          "nl": "er",
+          "en": "there",
+          "ar": "there",
+          "article": null
+        },
+        {
+          "nl": "creatiever",
+          "en": "more creative",
+          "ar": "more creative",
+          "article": null
+        },
+        {
+          "nl": "van",
+          "en": "from",
+          "ar": "from",
+          "article": null
+        },
+        {
+          "nl": "daarom",
+          "en": "therefore",
+          "ar": "therefore",
+          "article": null
+        },
+        {
+          "nl": "scholen",
+          "en": "schools",
+          "ar": "schools",
+          "article": "de"
+        },
+        {
+          "nl": "meer",
+          "en": "more",
+          "ar": "more",
+          "article": null
+        },
+        {
+          "nl": "talen",
+          "en": "languages",
+          "ar": "languages",
+          "article": "de"
+        },
+        {
+          "nl": "aanbieden",
+          "en": "offer",
+          "ar": "offer",
+          "article": null
+        }
+      ],
+      "gistQuestion": {
+        "question": "Wat vindt hij?",
+        "answer": "Ik vind dat iedereen een nieuwe taal zou moeten leren."
+      },
+      "checks": [
+        {
+          "before": "Bovendien word je er",
+          "after": "van.",
+          "options": [
+            "creatiever",
+            "slimmer",
+            "rijker"
+          ],
+          "answer": "creatiever"
+        }
+      ]
+    },
+    "listening": {
+      "title": "Een mening",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Wat vind je van talen leren?",
+          "translation": "What do you think about learning languages?"
+        },
+        {
+          "speaker": "B",
+          "text": "Ik vind het belangrijk.",
+          "translation": "I think it is important."
+        },
+        {
+          "speaker": "A",
+          "text": "Waarom?",
+          "translation": "Why?"
+        },
+        {
+          "speaker": "B",
+          "text": "Omdat het deuren opent.",
+          "translation": "Because it opens doors."
+        }
+      ],
+      "gistQuestion": {
+        "question": "Wat vindt hij?",
+        "options": [
+          "Belangrijk.",
+          "Niet nodig.",
+          "Saai."
+        ],
+        "answerIndex": 0
+      },
+      "dictation": {
+        "audioText": "Ik vind het belangrijk.",
+        "hint": "What does he think?",
+        "translation": "I think it is important."
+      },
+      "minimalPairs": []
+    }
+  },
+  "83": {
+    "reading": {
+      "title": "Werkbeleid",
+      "text": "Tenzij het regent, werken we buiten. Hoewel het moeilijk is, geven we niet op. Ondanks de kou gaan we door.",
+      "vocab": [
+        {
+          "nl": "tenzij",
+          "en": "unless",
+          "ar": "unless",
+          "article": null
+        },
+        {
+          "nl": "het",
+          "en": "it",
+          "ar": "it",
+          "article": "het"
+        },
+        {
+          "nl": "regent",
+          "en": "rains",
+          "ar": "rains",
+          "article": null
+        },
+        {
+          "nl": "werken",
+          "en": "work",
+          "ar": "work",
+          "article": null
+        },
+        {
+          "nl": "we",
+          "en": "we",
+          "ar": "we",
+          "article": null
+        },
+        {
+          "nl": "buiten",
+          "en": "outside",
+          "ar": "outside",
+          "article": null
+        },
+        {
+          "nl": "hoewel",
+          "en": "although",
+          "ar": "although",
+          "article": null
+        },
+        {
+          "nl": "moeilijk",
+          "en": "difficult",
+          "ar": "difficult",
+          "article": null
+        },
+        {
+          "nl": "is",
+          "en": "is",
+          "ar": "is",
+          "article": null
+        },
+        {
+          "nl": "geven",
+          "en": "give",
+          "ar": "give",
+          "article": null
+        },
+        {
+          "nl": "niet",
+          "en": "not",
+          "ar": "not",
+          "article": null
+        },
+        {
+          "nl": "op",
+          "en": "up",
+          "ar": "up",
+          "article": null
+        },
+        {
+          "nl": "ondanks",
+          "en": "despite",
+          "ar": "despite",
+          "article": null
+        },
+        {
+          "nl": "de",
+          "en": "the",
+          "ar": "the",
+          "article": null
+        },
+        {
+          "nl": "kou",
+          "en": "cold",
+          "ar": "cold",
+          "article": "de"
+        },
+        {
+          "nl": "gaan",
+          "en": "go",
+          "ar": "go",
+          "article": null
+        },
+        {
+          "nl": "door",
+          "en": "on",
+          "ar": "on",
+          "article": null
+        }
+      ],
+      "gistQuestion": {
+        "question": "Wanneer werken ze buiten?",
+        "answer": "Tenzij het regent, werken we buiten."
+      },
+      "checks": [
+        {
+          "before": "Hoewel het",
+          "after": "is, geven we niet op.",
+          "options": [
+            "moeilijk",
+            "makkelijk",
+            "leuk"
+          ],
+          "answer": "moeilijk"
+        }
+      ]
+    },
+    "listening": {
+      "title": "Werkbeleid",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Werken jullie buiten?",
+          "translation": "Do you work outside?"
+        },
+        {
+          "speaker": "B",
+          "text": "Tenzij het regent.",
+          "translation": "Unless it rains."
+        },
+        {
+          "speaker": "A",
+          "text": "En als het moeilijk is?",
+          "translation": "And if it is difficult?"
+        },
+        {
+          "speaker": "B",
+          "text": "Dan geven we niet op.",
+          "translation": "Then we do not give up."
+        }
+      ],
+      "gistQuestion": {
+        "question": "Wanneer werken ze niet buiten?",
+        "options": [
+          "Als het regent.",
+          "Als het droog is.",
+          "Als het warm is."
+        ],
+        "answerIndex": 0
+      },
+      "dictation": {
+        "audioText": "Tenzij het regent.",
+        "hint": "When not outside?",
+        "translation": "Unless it rains."
+      },
+      "minimalPairs": []
+    }
+  },
+  "84": {
+    "reading": {
+      "title": "Formeel en informeel",
+      "text": "Beste meneer De Vries, ik schrijf u omdat ik een vraag heb. Kunt u mij helpen? Met vriendelijke groet, Sam. Hé Sam, hoe gaat het? Alles goed?",
+      "vocab": [
+        {
+          "nl": "beste",
+          "en": "dear",
+          "ar": "dear",
+          "article": null
+        },
+        {
+          "nl": "meneer",
+          "en": "mister",
+          "ar": "mister",
+          "article": "de"
+        },
+        {
+          "nl": "schrijf",
+          "en": "write",
+          "ar": "write",
+          "article": null
+        },
+        {
+          "nl": "u",
+          "en": "you (formal)",
+          "ar": "you (formal)",
+          "article": null
+        },
+        {
+          "nl": "omdat",
+          "en": "because",
+          "ar": "because",
+          "article": null
+        },
+        {
+          "nl": "ik",
+          "en": "I",
+          "ar": "I",
+          "article": null
+        },
+        {
+          "nl": "vraag",
+          "en": "question",
+          "ar": "question",
+          "article": "de"
+        },
+        {
+          "nl": "heb",
+          "en": "have",
+          "ar": "have",
+          "article": null
+        },
+        {
+          "nl": "kunt",
+          "en": "can",
+          "ar": "can",
+          "article": null
+        },
+        {
+          "nl": "mij",
+          "en": "me",
+          "ar": "me",
+          "article": null
+        },
+        {
+          "nl": "helpen",
+          "en": "help",
+          "ar": "help",
+          "article": null
+        },
+        {
+          "nl": "met",
+          "en": "with",
+          "ar": "with",
+          "article": null
+        },
+        {
+          "nl": "vriendelijke",
+          "en": "kind",
+          "ar": "kind",
+          "article": null
+        },
+        {
+          "nl": "groet",
+          "en": "greeting",
+          "ar": "greeting",
+          "article": "de"
+        },
+        {
+          "nl": "hé",
+          "en": "hey",
+          "ar": "hey",
+          "article": null
+        },
+        {
+          "nl": "hoe",
+          "en": "how",
+          "ar": "how",
+          "article": null
+        },
+        {
+          "nl": "gaat",
+          "en": "goes",
+          "ar": "goes",
+          "article": null
+        },
+        {
+          "nl": "het",
+          "en": "it",
+          "ar": "it",
+          "article": "het"
+        },
+        {
+          "nl": "alles",
+          "en": "everything",
+          "ar": "everything",
+          "article": null
+        },
+        {
+          "nl": "goed",
+          "en": "good",
+          "ar": "good",
+          "article": null
+        }
+      ],
+      "gistQuestion": {
+        "question": "Hoe schrijft hij de formele brief?",
+        "answer": "Beste meneer De Vries, ik schrijf u omdat ik een vraag heb."
+      },
+      "checks": [
+        {
+          "before": "Kunt",
+          "after": "mij helpen?",
+          "options": [
+            "u",
+            "je",
+            "jij"
+          ],
+          "answer": "u"
+        }
+      ]
+    },
+    "listening": {
+      "title": "Formeel en informeel",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Goedemiddag, heeft u een afspraak?",
+          "translation": "Good afternoon, do you have an appointment?"
+        },
+        {
+          "speaker": "B",
+          "text": "Nee, ik wil me inschrijven.",
+          "translation": "No, I want to register."
+        },
+        {
+          "speaker": "A",
+          "text": "Vult u dit formulier in.",
+          "translation": "Please fill in this form."
+        },
+        {
+          "speaker": "B",
+          "text": "Dank u wel.",
+          "translation": "Thank you."
+        }
+      ],
+      "gistQuestion": {
+        "question": "Wat wil hij?",
+        "options": [
+          "Zich inschrijven.",
+          "Een afspraak.",
+          "Een formulier."
+        ],
+        "answerIndex": 0
+      },
+      "dictation": {
+        "audioText": "Nee, ik wil me inschrijven.",
+        "hint": "What does he want?",
+        "translation": "No, I want to register."
+      },
+      "minimalPairs": []
+    }
+  },
+  "85": {
+    "reading": {
+      "title": "Een opstel",
+      "text": "Ik vind dat iedereen een nieuwe taal zou moeten leren. Ten eerste opent het deuren. Bovendien word je er creatiever van. Daarom oefen ik elke dag.",
+      "vocab": [
+        {
+          "nl": "vind",
+          "en": "think / find",
+          "ar": "think / find",
+          "article": null
+        },
+        {
+          "nl": "dat",
+          "en": "that",
+          "ar": "that",
+          "article": null
+        },
+        {
+          "nl": "iedereen",
+          "en": "everyone",
+          "ar": "everyone",
+          "article": null
+        },
+        {
+          "nl": "nieuwe",
+          "en": "new",
+          "ar": "new",
+          "article": null
+        },
+        {
+          "nl": "taal",
+          "en": "language",
+          "ar": "language",
+          "article": "de"
+        },
+        {
+          "nl": "zou",
+          "en": "would",
+          "ar": "would",
+          "article": null
+        },
+        {
+          "nl": "moeten",
+          "en": "must",
+          "ar": "must",
+          "article": null
+        },
+        {
+          "nl": "leren",
+          "en": "learn",
+          "ar": "learn",
+          "article": null
+        },
+        {
+          "nl": "ten",
+          "en": "at",
+          "ar": "at",
+          "article": null
+        },
+        {
+          "nl": "eerste",
+          "en": "first",
+          "ar": "first",
+          "article": null
+        },
+        {
+          "nl": "opent",
+          "en": "opens",
+          "ar": "opens",
+          "article": null
+        },
+        {
+          "nl": "deuren",
+          "en": "doors",
+          "ar": "doors",
+          "article": "de"
+        },
+        {
+          "nl": "bovendien",
+          "en": "moreover",
+          "ar": "moreover",
+          "article": null
+        },
+        {
+          "nl": "word",
+          "en": "become",
+          "ar": "become",
+          "article": null
+        },
+        {
+          "nl": "je",
+          "en": "you",
+          "ar": "you",
+          "article": null
+        },
+        {
+          "nl": "er",
+          "en": "there",
+          "ar": "there",
+          "article": null
+        },
+        {
+          "nl": "creatiever",
+          "en": "more creative",
+          "ar": "more creative",
+          "article": null
+        },
+        {
+          "nl": "van",
+          "en": "from",
+          "ar": "from",
+          "article": null
+        },
+        {
+          "nl": "daarom",
+          "en": "therefore",
+          "ar": "therefore",
+          "article": null
+        },
+        {
+          "nl": "scholen",
+          "en": "schools",
+          "ar": "schools",
+          "article": "de"
+        },
+        {
+          "nl": "meer",
+          "en": "more",
+          "ar": "more",
+          "article": null
+        },
+        {
+          "nl": "talen",
+          "en": "languages",
+          "ar": "languages",
+          "article": "de"
+        },
+        {
+          "nl": "aanbieden",
+          "en": "offer",
+          "ar": "offer",
+          "article": null
+        }
+      ],
+      "gistQuestion": {
+        "question": "Wat vindt hij?",
+        "answer": "Ik vind dat iedereen een nieuwe taal zou moeten leren."
+      },
+      "checks": [
+        {
+          "before": "Bovendien word je er",
+          "after": "van.",
+          "options": [
+            "creatiever",
+            "slimmer",
+            "rijker"
+          ],
+          "answer": "creatiever"
+        }
+      ]
+    },
+    "listening": {
+      "title": "Een opstel",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Wat schrijf je?",
+          "translation": "What are you writing?"
+        },
+        {
+          "speaker": "B",
+          "text": "Een opstel over talen.",
+          "translation": "An essay about languages."
+        },
+        {
+          "speaker": "A",
+          "text": "Waarom?",
+          "translation": "Why?"
+        },
+        {
+          "speaker": "B",
+          "text": "Omdat talen leuk zijn.",
+          "translation": "Because languages are fun."
+        }
+      ],
+      "gistQuestion": {
+        "question": "Wat schrijft hij?",
+        "options": [
+          "Een opstel.",
+          "Een brief.",
+          "Een verslag."
+        ],
+        "answerIndex": 0
+      },
+      "dictation": {
+        "audioText": "Een opstel over talen.",
+        "hint": "What is he writing?",
+        "translation": "An essay about languages."
+      },
+      "minimalPairs": []
+    }
+  },
+  "86": {
+    "reading": {
+      "title": "Luistervaardigheid",
+      "text": "Luister eerst naar de hoofdgedachte. Daarna noteer je de details. Controleer je antwoord met de tekst.",
+      "vocab": [
+        {
+          "nl": "luister",
+          "en": "listen",
+          "ar": "listen",
+          "article": null
+        },
+        {
+          "nl": "eerst",
+          "en": "first",
+          "ar": "first",
+          "article": null
+        },
+        {
+          "nl": "naar",
+          "en": "to",
+          "ar": "to",
+          "article": null
+        },
+        {
+          "nl": "hoofdgedachte",
+          "en": "main idea",
+          "ar": "main idea",
+          "article": "de"
+        },
+        {
+          "nl": "daarna",
+          "en": "after that",
+          "ar": "after that",
+          "article": null
+        },
+        {
+          "nl": "noteer",
+          "en": "note",
+          "ar": "note",
+          "article": null
+        },
+        {
+          "nl": "je",
+          "en": "you",
+          "ar": "you",
+          "article": null
+        },
+        {
+          "nl": "details",
+          "en": "details",
+          "ar": "details",
+          "article": "de"
+        },
+        {
+          "nl": "controleer",
+          "en": "check",
+          "ar": "check",
+          "article": null
+        },
+        {
+          "nl": "antwoord",
+          "en": "answer",
+          "ar": "answer",
+          "article": "het"
+        },
+        {
+          "nl": "met",
+          "en": "with",
+          "ar": "with",
+          "article": null
+        },
+        {
+          "nl": "tekst",
+          "en": "text",
+          "ar": "text",
+          "article": "de"
+        }
+      ],
+      "gistQuestion": {
+        "question": "Wat doe je eerst?",
+        "answer": "Luister eerst naar de hoofdgedachte."
+      },
+      "checks": [
+        {
+          "before": "Daarna noteer je de",
+          "after": ".",
+          "options": [
+            "details",
+            "woorden",
+            "zinnen"
+          ],
+          "answer": "details"
+        }
+      ]
+    },
+    "listening": {
+      "title": "Luisteren",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Wat doe je eerst?",
+          "translation": "What do you do first?"
+        },
+        {
+          "speaker": "B",
+          "text": "Ik luister naar de hoofdgedachte.",
+          "translation": "I listen to the main idea."
+        },
+        {
+          "speaker": "A",
+          "text": "En daarna?",
+          "translation": "And after that?"
+        },
+        {
+          "speaker": "B",
+          "text": "Ik noteer de details.",
+          "translation": "I note the details."
+        }
+      ],
+      "gistQuestion": {
+        "question": "Wat doe je eerst?",
+        "options": [
+          "Luisteren.",
+          "Schrijven.",
+          "Lezen."
+        ],
+        "answerIndex": 0
+      },
+      "dictation": {
+        "audioText": "Ik luister naar de hoofdgedachte.",
+        "hint": "What first?",
+        "translation": "I listen to the main idea."
+      },
+      "minimalPairs": []
+    }
+  },
+  "87": {
+    "reading": {
+      "title": "Leesvaardigheid",
+      "text": "Lees eerst de vraag. Daarna zoek je de zin met het antwoord. Controleer het antwoord altijd in de tekst. Kijk ook naar de titel en de eerste zin van elke alinea. Dat helpt je om snel te zien waar de tekst over gaat. Let op woorden zoals maar, want en daarom: ze vertellen hoe de zinnen bij elkaar horen. Als je een woord niet kent, kijk dan naar de woorden om het woord heen. Vaak kun je de betekenis dan raden. Beantwoord eerst de makkelijke vragen. Kom daarna terug naar de moeilijke vragen. Zo houd je genoeg tijd over om je antwoorden nog één keer te controleren.",
+      "vocab": [
+        {
+          "nl": "altijd",
+          "en": "always",
+          "ar": "always",
+          "article": null
+        },
+        {
+          "nl": "titel",
+          "en": "title",
+          "ar": "title",
+          "article": "de"
+        },
+        {
+          "nl": "alinea",
+          "en": "paragraph",
+          "ar": "paragraph",
+          "article": "de"
+        },
+        {
+          "nl": "betekenis",
+          "en": "meaning",
+          "ar": "meaning",
+          "article": "de"
+        },
+        {
+          "nl": "raden",
+          "en": "guess",
+          "ar": "guess",
+          "article": null
+        },
+        {
+          "nl": "moeilijke",
+          "en": "difficult",
+          "ar": "difficult",
+          "article": null
+        },
+        {
+          "nl": "makkelijke",
+          "en": "easy",
+          "ar": "easy",
+          "article": null
+        },
+        {
+          "nl": "genoeg",
+          "en": "enough",
+          "ar": "enough",
+          "article": null
+        },
+        {
+          "nl": "keer",
+          "en": "time (once)",
+          "ar": "time",
+          "article": "de"
+        },
+        {
+          "nl": "vertellen",
+          "en": "tell",
+          "ar": "tell",
+          "article": null
+        },
+        {
+          "nl": "horen",
+          "en": "belong / hear",
+          "ar": "belong",
+          "article": null
+        },
+        {
+          "nl": "terug",
+          "en": "back",
+          "ar": "back",
+          "article": null
+        },
+        {
+          "nl": "houden",
+          "en": "keep",
+          "ar": "keep",
+          "article": null
+        },
+        {
+          "nl": "lees",
+          "en": "read",
+          "ar": "read",
+          "article": null
+        },
+        {
+          "nl": "eerst",
+          "en": "first",
+          "ar": "first",
+          "article": null
+        },
+        {
+          "nl": "vraag",
+          "en": "question",
+          "ar": "question",
+          "article": "de"
+        },
+        {
+          "nl": "daarna",
+          "en": "after that",
+          "ar": "after that",
+          "article": null
+        },
+        {
+          "nl": "zoek",
+          "en": "search",
+          "ar": "search",
+          "article": null
+        },
+        {
+          "nl": "je",
+          "en": "you",
+          "ar": "you",
+          "article": null
+        },
+        {
+          "nl": "zin",
+          "en": "sentence",
+          "ar": "sentence",
+          "article": "de"
+        },
+        {
+          "nl": "met",
+          "en": "with",
+          "ar": "with",
+          "article": null
+        },
+        {
+          "nl": "antwoord",
+          "en": "answer",
+          "ar": "answer",
+          "article": "het"
+        },
+        {
+          "nl": "controleer",
+          "en": "check",
+          "ar": "check",
+          "article": null
+        },
+        {
+          "nl": "het",
+          "en": "the",
+          "ar": "the",
+          "article": "het"
+        },
+        {
+          "nl": "in",
+          "en": "in",
+          "ar": "in",
+          "article": null
+        },
+        {
+          "nl": "tekst",
+          "en": "text",
+          "ar": "text",
+          "article": "de"
+        },
+        {
+          "nl": "beantwoord",
+          "en": "answer",
+          "ar": "answer",
+          "article": null
+        },
+        {
+          "nl": "houd",
+          "en": "keep",
+          "ar": "keep",
+          "article": null
+        },
+        {
+          "nl": "raad",
+          "en": "guess",
+          "ar": "guess",
+          "article": null
+        },
+        {
+          "nl": "mij",
+          "en": "me / to me",
+          "ar": "me / to me",
+          "article": null
+        },
+        {
+          "nl": "onderwerp",
+          "en": "subject / topic",
+          "ar": "subject / topic",
+          "article": "het"
+        },
+        {
+          "nl": "vinden",
+          "en": "to find",
+          "ar": "to find",
+          "article": null
+        }
+      ],
+      "gistQuestion": {
+        "question": "Wat doe je eerst?",
+        "answer": "Lees eerst de vraag."
+      },
+      "checks": [
+        {
+          "before": "Daarna zoek je de",
+          "after": "met het antwoord.",
+          "options": [
+            "zin",
+            "woord",
+            "alinea"
+          ],
+          "answer": "zin"
+        }
+      ]
+    },
+    "listening": {
+      "title": "Lezen",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Wat doe je eerst bij een tekst?",
+          "translation": "What do you do first with a text?"
+        },
+        {
+          "speaker": "B",
+          "text": "Ik lees de vraag.",
+          "translation": "I read the question."
+        },
+        {
+          "speaker": "A",
+          "text": "En daarna?",
+          "translation": "And after that?"
+        },
+        {
+          "speaker": "B",
+          "text": "Ik zoek de zin met het antwoord.",
+          "translation": "I look for the sentence with the answer."
+        },
+        {
+          "speaker": "A",
+          "text": "Wat doe je met woorden die je niet kent?",
+          "translation": "What do you do with words you do not know?"
+        },
+        {
+          "speaker": "B",
+          "text": "Ik kijk naar de woorden om het woord heen en dan raad ik de betekenis.",
+          "translation": "I look at the words around it and then I guess the meaning."
+        },
+        {
+          "speaker": "A",
+          "text": "Lees je ook de titel?",
+          "translation": "Do you also read the title?"
+        },
+        {
+          "speaker": "B",
+          "text": "Ja, de titel helpt mij om het onderwerp te vinden.",
+          "translation": "Yes, the title helps me to find the topic."
+        }
+      ],
+      "gistQuestion": {
+        "question": "Wat doe je eerst?",
+        "options": [
+          "De vraag lezen.",
+          "De tekst lezen.",
+          "Het antwoord schrijven."
+        ],
+        "answerIndex": 0
+      },
+      "dictation": {
+        "audioText": "Ik lees de vraag.",
+        "hint": "What first?",
+        "translation": "I read the question."
+      },
+      "minimalPairs": []
+    }
+  },
+  "88": {
+    "reading": {
+      "title": "Luisterexamens",
+      "text": "Luister naar de spreker. Noteer de belangrijkste woorden. Beantwoord de vraag na het fragment. Let op de cijfers, de namen en de tijden. Je hoeft niet elk woord te begrijpen. Luister eerst naar de algemene betekenis en dan naar de details. Doe dit ook bij een moeilijk fragment. Als je een vraag mist, luister dan nog een keer naar het begin. Schrijf kort op wat je hoort, want dat helpt je geheugen. Controleer je antwoorden pas na het hele fragment. Zo blijf je rustig en mis je geen belangrijke informatie.",
+      "vocab": [
+        {
+          "nl": "cijfers",
+          "en": "numbers",
+          "ar": "numbers",
+          "article": null
+        },
+        {
+          "nl": "namen",
+          "en": "names",
+          "ar": "names",
+          "article": null
+        },
+        {
+          "nl": "tijden",
+          "en": "times",
+          "ar": "times",
+          "article": null
+        },
+        {
+          "nl": "kort",
+          "en": "short",
+          "ar": "short",
+          "article": null
+        },
+        {
+          "nl": "rustig",
+          "en": "calm",
+          "ar": "calm",
+          "article": null
+        },
+        {
+          "nl": "informatie",
+          "en": "information",
+          "ar": "information",
+          "article": "de"
+        },
+        {
+          "nl": "geheugen",
+          "en": "memory",
+          "ar": "memory",
+          "article": "het"
+        },
+        {
+          "nl": "begin",
+          "en": "start / beginning",
+          "ar": "beginning",
+          "article": "het"
+        },
+        {
+          "nl": "mis",
+          "en": "miss",
+          "ar": "miss",
+          "article": null
+        },
+        {
+          "nl": "blijf",
+          "en": "stay",
+          "ar": "stay",
+          "article": null
+        },
+        {
+          "nl": "helpt",
+          "en": "helps",
+          "ar": "helps",
+          "article": null
+        },
+        {
+          "nl": "luister",
+          "en": "listen",
+          "ar": "listen",
+          "article": null
+        },
+        {
+          "nl": "naar",
+          "en": "to",
+          "ar": "to",
+          "article": null
+        },
+        {
+          "nl": "spreker",
+          "en": "speaker",
+          "ar": "speaker",
+          "article": "de"
+        },
+        {
+          "nl": "noteer",
+          "en": "note",
+          "ar": "note",
+          "article": null
+        },
+        {
+          "nl": "belangrijkste",
+          "en": "most important",
+          "ar": "most important",
+          "article": null
+        },
+        {
+          "nl": "woorden",
+          "en": "words",
+          "ar": "words",
+          "article": "het"
+        },
+        {
+          "nl": "beantwoord",
+          "en": "answer",
+          "ar": "answer",
+          "article": null
+        },
+        {
+          "nl": "vraag",
+          "en": "question",
+          "ar": "question",
+          "article": "de"
+        },
+        {
+          "nl": "na",
+          "en": "after",
+          "ar": "after",
+          "article": null
+        },
+        {
+          "nl": "het",
+          "en": "the",
+          "ar": "the",
+          "article": "het"
+        },
+        {
+          "nl": "fragment",
+          "en": "clip",
+          "ar": "clip",
+          "article": "het"
+        },
+        {
+          "nl": "rest",
+          "en": "rest",
+          "ar": "rest",
+          "article": "de"
+        }
+      ],
+      "gistQuestion": {
+        "question": "Wat doe je na het fragment?",
+        "answer": "Beantwoord de vraag na het fragment."
+      },
+      "checks": [
+        {
+          "before": "Noteer de",
+          "after": "woorden.",
+          "options": [
+            "belangrijkste",
+            "moeilijkste",
+            "langste"
+          ],
+          "answer": "belangrijkste"
+        }
+      ]
+    },
+    "listening": {
+      "title": "Luisterexamen",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Waar gaat het over?",
+          "translation": "What is it about?"
+        },
+        {
+          "speaker": "B",
+          "text": "Over het openbaar vervoer.",
+          "translation": "About public transport."
+        },
+        {
+          "speaker": "A",
+          "text": "Wat is het slechte nieuws?",
+          "translation": "What is the bad news?"
+        },
+        {
+          "speaker": "B",
+          "text": "De prijzen gaan omhoog.",
+          "translation": "The prices go up."
+        },
+        {
+          "speaker": "A",
+          "text": "En wanneer begint dat?",
+          "translation": "And when does that start?"
+        },
+        {
+          "speaker": "B",
+          "text": "Volgende maand.",
+          "translation": "Next month."
+        },
+        {
+          "speaker": "A",
+          "text": "Wat noteer je tijdens het luisteren?",
+          "translation": "What do you note down while listening?"
+        },
+        {
+          "speaker": "B",
+          "text": "De cijfers, de namen en de tijden.",
+          "translation": "The numbers, the names and the times."
+        },
+        {
+          "speaker": "A",
+          "text": "En als je een woord niet kent?",
+          "translation": "And if you do not know a word?"
+        },
+        {
+          "speaker": "B",
+          "text": "Dan luister ik naar de rest van de zin.",
+          "translation": "Then I listen to the rest of the sentence."
+        }
+      ],
+      "gistQuestion": {
+        "question": "Wat is het slechte nieuws?",
+        "options": [
+          "De prijzen gaan omhoog.",
+          "De treinen rijden sneller.",
+          "Er zijn meer bussen."
+        ],
+        "answerIndex": 0
+      },
+      "dictation": {
+        "audioText": "De prijzen gaan omhoog.",
+        "hint": "Bad news?",
+        "translation": "The prices go up."
+      },
+      "minimalPairs": []
+    }
+  },
+  "89": {
+    "reading": {
+      "title": "Schrijfexamen",
+      "text": "Schrijf een korte tekst. Gebruik een inleiding, een kern en een conclusie. Controleer je spelling. Gebruik korte zinnen en signaalwoorden zoals ten eerste, bovendien en daarom. Lees je tekst na afloop nog één keer goed door. Begin met een duidelijke vraag of stelling. Geef daarna twee of drie argumenten. Gebruik in elke alinea een voorbeeld uit het dagelijks leven. Sluit af met je eigen mening in de conclusie. Let op de werkwoorden: in een bijzin staat het werkwoord aan het eind. Gebruik ook afwisseling tussen korte en lange zinnen. Gebruik niet steeds dezelfde woorden.",
+      "vocab": [
+        {
+          "nl": "stelling",
+          "en": "statement",
+          "ar": "statement",
+          "article": "de"
+        },
+        {
+          "nl": "argumenten",
+          "en": "arguments",
+          "ar": "arguments",
+          "article": null
+        },
+        {
+          "nl": "voorbeeld",
+          "en": "example",
+          "ar": "example",
+          "article": "het"
+        },
+        {
+          "nl": "dagelijks",
+          "en": "daily",
+          "ar": "daily",
+          "article": null
+        },
+        {
+          "nl": "mening",
+          "en": "opinion",
+          "ar": "opinion",
+          "article": "de"
+        },
+        {
+          "nl": "werkwoorden",
+          "en": "verbs",
+          "ar": "verbs",
+          "article": null
+        },
+        {
+          "nl": "bijzin",
+          "en": "subordinate clause",
+          "ar": "subordinate clause",
+          "article": "de"
+        },
+        {
+          "nl": "afwisseling",
+          "en": "variation",
+          "ar": "variation",
+          "article": "de"
+        },
+        {
+          "nl": "lange",
+          "en": "long",
+          "ar": "long",
+          "article": null
+        },
+        {
+          "nl": "duidelijke",
+          "en": "clear",
+          "ar": "clear",
+          "article": null
+        },
+        {
+          "nl": "sluit",
+          "en": "close / end",
+          "ar": "end",
+          "article": null
+        },
+        {
+          "nl": "geef",
+          "en": "give",
+          "ar": "give",
+          "article": null
+        },
+        {
+          "nl": "staat",
+          "en": "stands / is placed",
+          "ar": "stands",
+          "article": null
+        },
+        {
+          "nl": "eind",
+          "en": "end",
+          "ar": "end",
+          "article": "het"
+        },
+        {
+          "nl": "schrijf",
+          "en": "write",
+          "ar": "write",
+          "article": null
+        },
+        {
+          "nl": "korte",
+          "en": "short",
+          "ar": "short",
+          "article": null
+        },
+        {
+          "nl": "tekst",
+          "en": "text",
+          "ar": "text",
+          "article": "de"
+        },
+        {
+          "nl": "gebruik",
+          "en": "use",
+          "ar": "use",
+          "article": null
+        },
+        {
+          "nl": "inleiding",
+          "en": "introduction",
+          "ar": "introduction",
+          "article": "de"
+        },
+        {
+          "nl": "kern",
+          "en": "body",
+          "ar": "body",
+          "article": "de"
+        },
+        {
+          "nl": "conclusie",
+          "en": "conclusion",
+          "ar": "conclusion",
+          "article": "de"
+        },
+        {
+          "nl": "controleer",
+          "en": "check",
+          "ar": "check",
+          "article": null
+        },
+        {
+          "nl": "spelling",
+          "en": "spelling",
+          "ar": "spelling",
+          "article": "de"
+        },
+        {
+          "nl": "dezelfde",
+          "en": "the same",
+          "ar": "the same",
+          "article": null
+        },
+        {
+          "nl": "steeds",
+          "en": "constantly / always",
+          "ar": "constantly / always",
+          "article": null
+        }
+      ],
+      "gistQuestion": {
+        "question": "Wat moet je controleren?",
+        "answer": "Controleer je spelling."
+      },
+      "checks": [
+        {
+          "before": "Gebruik een inleiding, een",
+          "after": "en een conclusie.",
+          "options": [
+            "kern",
+            "titel",
+            "foto"
+          ],
+          "answer": "kern"
+        }
+      ]
+    },
+    "listening": {
+      "title": "Schrijven",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Wat schrijf je?",
+          "translation": "What are you writing?"
+        },
+        {
+          "speaker": "B",
+          "text": "Een korte tekst.",
+          "translation": "A short text."
+        },
+        {
+          "speaker": "A",
+          "text": "Hoe bouw je hem op?",
+          "translation": "How do you structure it?"
+        },
+        {
+          "speaker": "B",
+          "text": "Inleiding, kern en conclusie.",
+          "translation": "Introduction, body and conclusion."
+        },
+        {
+          "speaker": "A",
+          "text": "Hoeveel woorden moet je schrijven?",
+          "translation": "How many words do you have to write?"
+        },
+        {
+          "speaker": "B",
+          "text": "Ongeveer honderd woorden.",
+          "translation": "About a hundred words."
+        },
+        {
+          "speaker": "A",
+          "text": "Welke signaalwoorden gebruik je?",
+          "translation": "Which linking words do you use?"
+        },
+        {
+          "speaker": "B",
+          "text": "Ten eerste, bovendien en daarom.",
+          "translation": "First of all, moreover and therefore."
+        },
+        {
+          "speaker": "A",
+          "text": "Controleer je de tekst daarna?",
+          "translation": "Do you check the text after that?"
+        },
+        {
+          "speaker": "B",
+          "text": "Ja, ik lees de tekst nog één keer goed door.",
+          "translation": "Yes, I read the text through once more."
+        }
+      ],
+      "gistQuestion": {
+        "question": "Hoe bouwt hij de tekst op?",
+        "options": [
+          "Inleiding, kern, conclusie.",
+          "Alleen een conclusie.",
+          "Alleen een inleiding."
+        ],
+        "answerIndex": 0
+      },
+      "dictation": {
+        "audioText": "Inleiding, kern en conclusie.",
+        "hint": "Structure?",
+        "translation": "Introduction, body and conclusion."
+      },
+      "minimalPairs": []
+    }
+  },
+  "90": {
+    "reading": {
+      "title": "Mondeling examen",
+      "text": "Ik vind dat fietsen beter is dan de auto, omdat het gezond is. Hoewel het in de winter vaak regent, ga ik toch bijna elke dag op de fiets. Daarom kies ik voor de fiets. Ten eerste is fietsen goedkoop. Ten tweede ben ik buiten in de frisse lucht. Bovendien sta ik nooit in de file. Natuurlijk is de fiets niet altijd handig. Als ik zware boodschappen moet doen, neem ik liever de bus. Maar voor mijn werk is de fiets het beste vervoer. Daarom kies ik voor de fiets, ook als het regent.",
+      "vocab": [
+        {
+          "nl": "auto",
+          "en": "car",
+          "ar": "car",
+          "article": "de"
+        },
+        {
+          "nl": "winter",
+          "en": "winter",
+          "ar": "winter",
+          "article": "de"
+        },
+        {
+          "nl": "bijna",
+          "en": "almost",
+          "ar": "almost",
+          "article": null
+        },
+        {
+          "nl": "goedkoop",
+          "en": "cheap",
+          "ar": "cheap",
+          "article": null
+        },
+        {
+          "nl": "buiten",
+          "en": "outside",
+          "ar": "outside",
+          "article": null
+        },
+        {
+          "nl": "frisse",
+          "en": "fresh",
+          "ar": "fresh",
+          "article": null
+        },
+        {
+          "nl": "lucht",
+          "en": "air",
+          "ar": "air",
+          "article": "de"
+        },
+        {
+          "nl": "nooit",
+          "en": "never",
+          "ar": "never",
+          "article": null
+        },
+        {
+          "nl": "file",
+          "en": "traffic jam",
+          "ar": "traffic jam",
+          "article": "de"
+        },
+        {
+          "nl": "natuurlijk",
+          "en": "of course",
+          "ar": "of course",
+          "article": null
+        },
+        {
+          "nl": "handig",
+          "en": "handy / convenient",
+          "ar": "handy",
+          "article": null
+        },
+        {
+          "nl": "zware",
+          "en": "heavy",
+          "ar": "heavy",
+          "article": null
+        },
+        {
+          "nl": "boodschappen",
+          "en": "groceries",
+          "ar": "groceries",
+          "article": null
+        },
+        {
+          "nl": "liever",
+          "en": "rather",
+          "ar": "rather",
+          "article": null
+        },
+        {
+          "nl": "bus",
+          "en": "bus",
+          "ar": "bus",
+          "article": "de"
+        },
+        {
+          "nl": "beste",
+          "en": "best",
+          "ar": "best",
+          "article": null
+        },
+        {
+          "nl": "vervoer",
+          "en": "transport",
+          "ar": "transport",
+          "article": "het"
+        },
+        {
+          "nl": "nadeel",
+          "en": "disadvantage",
+          "ar": "disadvantage",
+          "article": "het"
+        },
+        {
+          "nl": "vind",
+          "en": "think",
+          "ar": "think",
+          "article": null
+        },
+        {
+          "nl": "dat",
+          "en": "that",
+          "ar": "that",
+          "article": null
+        },
+        {
+          "nl": "fietsen",
+          "en": "cycling",
+          "ar": "cycling",
+          "article": null
+        },
+        {
+          "nl": "beter",
+          "en": "better",
+          "ar": "better",
+          "article": null
+        },
+        {
+          "nl": "is",
+          "en": "is",
+          "ar": "is",
+          "article": null
+        },
+        {
+          "nl": "omdat",
+          "en": "because",
+          "ar": "because",
+          "article": null
+        },
+        {
+          "nl": "het",
+          "en": "it",
+          "ar": "it",
+          "article": "het"
+        },
+        {
+          "nl": "gezond",
+          "en": "healthy",
+          "ar": "healthy",
+          "article": null
+        },
+        {
+          "nl": "hoewel",
+          "en": "although",
+          "ar": "although",
+          "article": null
+        },
+        {
+          "nl": "regent",
+          "en": "rains",
+          "ar": "rains",
+          "article": null
+        },
+        {
+          "nl": "ga",
+          "en": "go",
+          "ar": "go",
+          "article": null
+        },
+        {
+          "nl": "ik",
+          "en": "I",
+          "ar": "I",
+          "article": null
+        },
+        {
+          "nl": "toch",
+          "en": "anyway",
+          "ar": "anyway",
+          "article": null
+        },
+        {
+          "nl": "op",
+          "en": "on",
+          "ar": "on",
+          "article": null
+        },
+        {
+          "nl": "de",
+          "en": "the",
+          "ar": "the",
+          "article": null
+        },
+        {
+          "nl": "fiets",
+          "en": "bike",
+          "ar": "bike",
+          "article": "de"
+        },
+        {
+          "nl": "daarom",
+          "en": "therefore",
+          "ar": "therefore",
+          "article": null
+        },
+        {
+          "nl": "kies",
+          "en": "choose",
+          "ar": "choose",
+          "article": null
+        },
+        {
+          "nl": "voor",
+          "en": "for",
+          "ar": "for",
+          "article": null
+        }
+      ],
+      "gistQuestion": {
+        "question": "Wat kiest hij?",
+        "answer": "Daarom kies ik voor de fiets."
+      },
+      "checks": [
+        {
+          "before": "Ik vind dat fietsen",
+          "after": "is, omdat het gezond is.",
+          "options": [
+            "beter",
+            "slechter",
+            "duurder"
+          ],
+          "answer": "beter"
+        }
+      ]
+    },
+    "listening": {
+      "title": "Mondeling",
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Wat vind je van fietsen?",
+          "translation": "What do you think about cycling?"
+        },
+        {
+          "speaker": "B",
+          "text": "Ik vind het beter dan de auto.",
+          "translation": "I think it is better than the car."
+        },
+        {
+          "speaker": "A",
+          "text": "Waarom?",
+          "translation": "Why?"
+        },
+        {
+          "speaker": "B",
+          "text": "Omdat het gezond is.",
+          "translation": "Because it is healthy."
+        },
+        {
+          "speaker": "A",
+          "text": "Wat is een nadeel van fietsen?",
+          "translation": "What is a disadvantage of cycling?"
+        },
+        {
+          "speaker": "B",
+          "text": "Bij zware boodschappen is de fiets niet handig.",
+          "translation": "With heavy groceries the bike is not handy."
+        },
+        {
+          "speaker": "A",
+          "text": "En wat doe je dan?",
+          "translation": "And what do you do then?"
+        },
+        {
+          "speaker": "B",
+          "text": "Dan neem ik liever de bus.",
+          "translation": "Then I prefer to take the bus."
+        },
+        {
+          "speaker": "A",
+          "text": "Ga je morgen weer op de fiets?",
+          "translation": "Will you go by bike again tomorrow?"
+        },
+        {
+          "speaker": "B",
+          "text": "Ja, als het niet regent.",
+          "translation": "Yes, if it does not rain."
+        }
+      ],
+      "gistQuestion": {
+        "question": "Waarom kiest hij de fiets?",
+        "options": [
+          "Omdat het gezond is.",
+          "Omdat het goedkoop is.",
+          "Omdat het snel is."
+        ],
+        "answerIndex": 0
+      },
+      "dictation": {
+        "audioText": "Omdat het gezond is.",
+        "hint": "Why?",
+        "translation": "Because it is healthy."
+      },
+      "minimalPairs": []
+    }
+  }
+}

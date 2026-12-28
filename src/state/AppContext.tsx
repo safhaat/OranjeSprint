@@ -1,6 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { db } from '../db/dexie';
-import { seedDatabase } from '../db/seed';
 import { LEMMAS } from '../curriculum/seedLemmas';
 import { countDue, countKnownWords, logError, type ErrorInput } from '../engines/fsrsEngine';
 import { feedback } from '../engines/feedback';
@@ -122,6 +121,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     let cancelled = false;
     (async () => {
       try {
+        // Seeding loads the 90 fixed lessons. Load it on demand so the first screen stays small.
+        const { seedDatabase } = await import('../db/seed');
         await seedDatabase();
       } catch (e) {
         console.error('Seeding failed', e);

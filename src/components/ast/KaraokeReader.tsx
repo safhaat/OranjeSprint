@@ -3,7 +3,7 @@ import { Ear, Eye, EyeOff, Pause, Play, RotateCcw, Volume2, X } from 'lucide-rea
 import type { ReadingVocab } from '../../types';
 import { speakDutch, speakWord, cancelSpeech, prefetchSpeech } from '../../ai/speech';
 import { cleanWord, lookupWord } from '../../curriculum/wordLookup';
-import { englishHint } from '../../utils/text';
+import { Gloss } from '../ui/Gloss';
 
 export interface KaraokeLine {
   speaker?: string;
@@ -31,6 +31,7 @@ interface WordInfo {
   word: string;
   en?: string;
   ar?: string;
+  pron?: string;
   article?: 'de' | 'het' | null;
   line: number;
 }
@@ -157,7 +158,7 @@ export function KaraokeReader({ lines, vocab = [], blindDefault = false, allowBl
 
   const lookup = (raw: string, lineIndex: number): WordInfo => {
     const info = lookupWord(raw, vocab);
-    return { word: info.nl, en: info.en, ar: info.ar, article: info.article ?? null, line: lineIndex };
+    return { word: info.nl, en: info.en, ar: info.ar, pron: info.pron, article: info.article ?? null, line: lineIndex };
   };
 
   const tapWord = (raw: string, lineIndex: number, wordIndex: number) => {
@@ -232,7 +233,7 @@ export function KaraokeReader({ lines, vocab = [], blindDefault = false, allowBl
               {popover.word}
             </p>
             {popover.en && <p className="text-xs font-bold text-ink/80">EN: {popover.en}</p>}
-            {englishHint(popover.ar) && <p className="text-xs font-bold text-ink/70">{englishHint(popover.ar)}</p>}
+            <Gloss ar={popover.ar} pron={popover.pron} />
             {!popover.en && !popover.ar && <p className="text-xs font-bold text-muted">No translation in the word list yet. Tap and listen closely.</p>}
           </div>
           <button type="button" aria-label="Close" onClick={() => setPopover(null)} className="rounded-full p-1 text-muted hover:bg-line">

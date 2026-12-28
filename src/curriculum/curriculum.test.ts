@@ -98,6 +98,33 @@ describe('curriculum Days 6-90 (offline kits + day extras)', () => {
     expect(DAYS[14].kit).toBe('review_a1');
   });
 
+  it('concept widgets and checks have no duplicate or empty rows', () => {
+    for (let day = 1; day <= 90; day++) {
+      const l = buildOfflineLesson(getDay(day));
+      for (const c of l.concepts) {
+        const w = c.visualWidget;
+        if (w.type === 'contrast_card') {
+          for (const r of w.rows) {
+            expect(r.wrong.trim(), `day ${day} ${c.badge}`).not.toBe('');
+            expect(r.right.trim(), `day ${day} ${c.badge}`).not.toBe('');
+            expect(r.wrong, `day ${day} ${c.badge} has equal wrong/right`).not.toBe(r.right);
+          }
+        }
+        if (c.check) {
+          expect(new Set(c.check.options).size, `day ${day}: ${c.check.question}`).toBe(c.check.options.length);
+        }
+      }
+    }
+  });
+
+  it('every day 6-90 has a day-specific focus concept', () => {
+    for (let day = 6; day <= 90; day++) {
+      expect(DAY_EXTRAS[day]?.length ?? 0, `day ${day} has no day-specific concept`).toBeGreaterThan(0);
+      const l = buildOfflineLesson(getDay(day));
+      expect(l.concepts.length, `day ${day} concepts`).toBeGreaterThanOrEqual(3);
+    }
+  });
+
   it('day-specific extras are added to the lessons they belong to', () => {
     expect(DAY_EXTRAS[49][0].ruleMicroText).toContain('gedaan worden');
     expect(buildOfflineLesson(getDay(49)).concepts.some((c) => c.badge === 'PASSIVE WITH MODALS')).toBe(true);
